@@ -1,0 +1,5 @@
+(define-fun-rec sizeT ((a treeOfInt)) Int (match a ((leaftreeOfInt 0) ((nodetreeOfInt v l r) (+ 1 (ite (>= (sizeT l) (sizeT r)) (sizeT l) (sizeT r)))))))
+(define-fun |height| ((u0 treeOfInt) (u1 Int)) Bool (= u1 (sizeT u0)))
+(define-fun |ff| () Bool false)
+(define-fun |nmax| ((u0 Int) (u1 Int) (u2 Int)) Bool (= u2 (ite (>= u0 u1) u0 u1)))
+(define-fun |mirror| ((u0 treeOfInt) (u1 treeOfInt)) Bool (= (sizeT u0) (sizeT u1)))

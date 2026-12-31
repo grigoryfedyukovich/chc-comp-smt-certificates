@@ -1,0 +1,6 @@
+(define-fun-rec lengthL ((a listOfInt)) Int (match a ((nillistOfInt 0) ((conslistOfInt h t) (+ 1 (lengthL t))))))
+(define-fun-rec elemL ((a listOfInt) (i Int)) Int (match a ((nillistOfInt 0) ((conslistOfInt h t) (ite (= i 0) h (elemL t (- i 1)))))))
+(define-fun agrees ((a listOfInt) (b listOfInt) (lo Int) (count Int) (offset Int)) Bool (forall ((i Int)) (=> (and (>= i 0) (< i count)) (= (elemL a (+ lo i)) (elemL b (+ offset i))))))
+(define-fun adt_new1 ((a listOfInt) (b listOfInt) (q Bool)) Bool (=> (and (= (lengthL a) (lengthL b)) (agrees a b 0 (lengthL a) 0) (=> (> (lengthL a) 0) (= (elemL a 0) (elemL b 0)))) q))
+(define-fun drop ((n Int) (a listOfInt) (b listOfInt)) Bool (and (= (lengthL b) (ite (and (>= n 0) (> (lengthL a) n)) (- (lengthL a) n) 0)) (agrees b a 0 (lengthL b) n)))
+(define-fun ff () Bool false)

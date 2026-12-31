@@ -1,0 +1,146 @@
+(set-logic ALL)
+
+
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |main@entry| () Bool true)
+(define-fun |sum@.split| ((x0 Int) (x1 Int) (x2 Int)) Bool (and (not (>= (+ x0 (* (- 1) x1) (* (- 1) x2)) 1)) (not (<= (+ x0 (* (- 1) x1) (* (- 1) x2)) (- 1)))))
+(define-fun |sum| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Int) (x4 Int) (x5 Int)) Bool (and (or x2 (not x0) (not (<= (+ x3 (* (- 1) x5) x4) (- 1)))) (or (not x0) (not (>= (+ x3 (* (- 1) x5) x4) 1)) x1)))
+(define-fun |sum@_call| ((x0 Int) (x1 Int)) Bool true)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (v_3 Bool) (v_4 Bool) (v_5 Bool) ) 
+    (=>
+      (and
+        (and true (= v_3 true) (= v_4 true) (= v_5 true))
+      )
+      (sum v_3 v_4 v_5 A B C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (v_3 Bool) (v_4 Bool) (v_5 Bool) ) 
+    (=>
+      (and
+        (and true (= v_3 false) (= v_4 true) (= v_5 true))
+      )
+      (sum v_3 v_4 v_5 A B C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (v_3 Bool) (v_4 Bool) (v_5 Bool) ) 
+    (=>
+      (and
+        (and true (= v_3 false) (= v_4 false) (= v_5 false))
+      )
+      (sum v_3 v_4 v_5 A B C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (v_3 Bool) (v_4 Bool) (v_5 Bool) ) 
+    (=>
+      (and
+        (sum@.split C A B)
+        (and (= v_3 true) (= v_4 false) (= v_5 false))
+      )
+      (sum v_3 v_4 v_5 A B C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) ) 
+    (=>
+      (and
+        true
+      )
+      (sum@_call A B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Bool) (E Bool) (F Int) (G Bool) (H Bool) (I Int) (J Bool) (K Bool) (L Int) (M Int) (N Int) (v_14 Bool) (v_15 Bool) ) 
+    (=>
+      (and
+        (sum@_call M N)
+        (sum E v_14 v_15 A B C)
+        (and (= v_14 false)
+     (= v_15 false)
+     (or (not G) (not E) (not D))
+     (or (not H) (not G) (= I N))
+     (or (not H) (not G) (= L I))
+     (or (not H) (not G) D)
+     (or (not J) (and J E) (and H G))
+     (or (not J) (not E) (= F C))
+     (or (not J) (not E) (= L F))
+     (or (not E) (= A (+ (- 1) M)))
+     (or (not E) (= B (+ 1 N)))
+     (or (not E) (and G E))
+     (or (not H) G)
+     (or (not K) (and K J))
+     (= K true)
+     (= D (= M 0)))
+      )
+      (sum@.split L M N)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (CHC_COMP_UNUSED Bool) ) 
+    (=>
+      (and
+        true
+      )
+      main@entry
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Bool) (F Bool) (G Bool) (H Bool) (I Bool) (v_9 Bool) (v_10 Bool) (v_11 Bool) ) 
+    (=>
+      (and
+        main@entry
+        (sum v_9 v_10 v_11 A B C)
+        (and (= v_9 true)
+     (= v_10 false)
+     (= v_11 false)
+     (= D (+ A B))
+     (or (not G) (and G F))
+     (or (not H) (and H G))
+     (or (not I) (and I H))
+     (not E)
+     (= I true)
+     (= E (= C D)))
+      )
+      main@verifier.error.split
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (CHC_COMP_UNUSED Bool) ) 
+    (=>
+      (and
+        main@verifier.error.split
+        true
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

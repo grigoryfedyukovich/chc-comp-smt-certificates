@@ -1,0 +1,66 @@
+(set-logic ALL)
+
+
+(declare-fun |INV_MAIN_42| ( Int Int Int Int Int Int Int Int ) Bool)
+
+(define-fun inst1 ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) Bool (=>
+      (and
+        (and (= E 0) (= D 0) (= C G) (= B 0) (= A F) (= H 0))
+      )
+      (INV_MAIN_42 A B C D E F G H)
+    )
+  )
+(define-fun inst2 ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) (K Int) (L Int) (M Int) ) Bool (=>
+      (and
+        (INV_MAIN_42 A I C J K L G M)
+        (and (= (+ M L) H)
+     (= L (+ (- 5) F))
+     (not (= K 10))
+     (= K (+ (- 1) E))
+     (= I (+ (- 1) B))
+     (>= (+ C (* (- 1) I)) 1)
+     (>= (+ G (* (- 1) K)) 1)
+     (= (+ J (* 5 I) A) D))
+      )
+      (INV_MAIN_42 A B C D E F G H)
+    )
+  )
+(define-fun inst3 ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) (K Int) (L Int) (M Int) ) Bool (=>
+      (and
+        (INV_MAIN_42 A I C J K M G L)
+        (and (= (+ L M) H)
+     (= K 10)
+     (= K (+ (- 1) E))
+     (= I (+ (- 1) B))
+     (= F 10)
+     (>= (+ C (* (- 1) I)) 1)
+     (>= (+ G (* (- 1) K)) 1)
+     (= (+ J (* 5 I) A) D))
+      )
+      (INV_MAIN_42 A B C D E F G H)
+    )
+  )
+(define-fun inst7 ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) Bool (=>
+      (and
+        (INV_MAIN_42 G F E A D H C B)
+        (let ((a!1 (not (>= (+ E (* (- 1) F)) 1))) (a!2 (not (>= (+ C (* (- 1) D)) 1))))
+  (and a!1 a!2 (not (= A B))))
+      )
+      false
+    )
+  )
+(assert (inst1 (- 30) 0 12 0 0 (- 30) 12 0))
+(assert (inst2 (- 30) 1 12 (- 30) 1 (- 25) 12 (- 30) 0 0 0 (- 30) 0))
+(assert (inst2 (- 30) 2 12 (- 55) 2 (- 20) 12 (- 55) 1 (- 30) 1 (- 25) (- 30)))
+(assert (inst2 (- 30) 3 12 (- 75) 3 (- 15) 12 (- 75) 2 (- 55) 2 (- 20) (- 55)))
+(assert (inst2 (- 30) 4 12 (- 90) 4 (- 10) 12 (- 90) 3 (- 75) 3 (- 15) (- 75)))
+(assert (inst2 (- 30) 5 12 (- 100) 5 (- 5) 12 (- 100) 4 (- 90) 4 (- 10) (- 90)))
+(assert (inst2 (- 30) 6 12 (- 105) 6 0 12 (- 105) 5 (- 100) 5 (- 5) (- 100)))
+(assert (inst2 (- 30) 7 12 (- 105) 7 5 12 (- 105) 6 (- 105) 6 0 (- 105)))
+(assert (inst2 (- 30) 8 12 (- 100) 8 10 12 (- 100) 7 (- 105) 7 5 (- 105)))
+(assert (inst2 (- 30) 9 12 (- 90) 9 15 12 (- 90) 8 (- 100) 8 10 (- 100)))
+(assert (inst2 (- 30) 10 12 (- 75) 10 20 12 (- 75) 9 (- 90) 9 15 (- 90)))
+(assert (inst3 (- 30) 11 12 (- 55) 11 10 12 (- 55) 10 (- 75) 10 (- 75) 20))
+(assert (inst2 (- 30) 12 12 (- 30) 12 15 12 (- 45) 11 (- 55) 11 10 (- 55)))
+(assert (inst7 (- 30) (- 45) 12 12 12 12 (- 30) 15))
+(check-sat)

@@ -1,0 +1,6 @@
+(define-fun-rec mem ((xs list_0) (z Nat_0)) Bool (match xs ((nil_0 false) ((cons_0 h t) (or (= h z) (mem t z))))))
+(define-fun |x_1| ((u0 Bool_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (= u0 true_0) (= u1 u2)))
+(define-fun |x_5| ((u0 list_0) (u1 list_0) (u2 list_0)) Bool (forall ((z Nat_0)) (= (mem u0 z) (or (mem u1 z) (mem u2 z)))))
+(define-fun |barbar_0| ((u0 Bool_0) (u1 Bool_0) (u2 Bool_0)) Bool (= (= u0 true_0) (or (= u1 true_0) (= u2 true_0))))
+(define-fun |diseqBool_0| ((u0 Bool_0) (u1 Bool_0)) Bool (distinct u0 u1))
+(define-fun |elem_0| ((u0 Bool_0) (u1 Nat_0) (u2 list_0)) Bool (= (= u0 true_0) (mem u2 u1)))

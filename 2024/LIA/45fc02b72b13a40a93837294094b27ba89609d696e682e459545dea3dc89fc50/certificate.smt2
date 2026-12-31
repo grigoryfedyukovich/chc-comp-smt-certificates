@@ -1,0 +1,5 @@
+(define-fun |main@entry| ((x0 Int)) Bool true)
+(define-fun |main@entry.split| () Bool false)
+(define-fun |id| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Int) (x4 Int)) Bool (or (not x0) (not (>= x4 3)) x1))
+(define-fun |id@UnifiedReturnBlock1.split| ((x0 Int) (x1 Int)) Bool (not (>= x0 3)))
+(define-fun |id@_tail| ((x0 Int)) Bool true)

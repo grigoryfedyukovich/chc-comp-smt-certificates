@@ -1,0 +1,7 @@
+(define-fun-rec pref ((x list_0) (y list_0)) Bool (match x ((nil_0 true) ((cons_0 h r) (and (distinct y nil_0) (= h (head_0 y)) (pref r (tail_0 y)))))))
+(define-fun-rec canSkip ((x list_0) (y list_0)) Bool (match x ((nil_0 true) ((cons_0 h r) (ite (= r nil_0) true (ite (= y nil_0) false (ite (= h (head_0 y)) (canSkip r (tail_0 y)) (pref r y))))))))
+(define-fun |isRelaxedPrefix_0| ((u0 Bool_0) (u1 list_0) (u2 list_0)) Bool (=> (= u0 false_0) (not (canSkip u1 u2))))
+(define-fun |diseqIt_0| ((u0 It_0) (u1 It_0)) Bool (distinct u0 u1))
+(define-fun |diseqBool_0| ((u0 Bool_0) (u1 Bool_0)) Bool (distinct u0 u1))
+(define-fun |isPrefix_0| ((u0 Bool_0) (u1 list_0) (u2 list_0)) Bool (=> (= u0 false_0) (not (pref u1 u2))))
+(define-fun |x_10| ((u0 list_0) (u1 list_0) (u2 list_0)) Bool (or false (and (pref u1 u0) (or (= u1 nil_0) (and (distinct u0 nil_0) (canSkip u1 (tail_0 u0)))))))

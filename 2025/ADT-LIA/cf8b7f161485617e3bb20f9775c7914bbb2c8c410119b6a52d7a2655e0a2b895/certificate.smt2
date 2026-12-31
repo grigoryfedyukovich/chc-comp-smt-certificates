@@ -1,0 +1,8 @@
+(define-fun-rec hyp_rank ((arg Nat_0)) Int (match arg ((Z_0 0) ((S_0 f0) (+ 1 (abs (hyp_rank f0)))))))
+(define-fun-rec hyp_power ((arg Nat_0) (z Int)) Int (match arg ((Z_0 1) ((S_0 f0) (* z (hyp_power f0 z))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (abs (hyp_rank u0)) (abs (hyp_rank u1))))
+(define-fun |x_2| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (abs (hyp_rank u0)) (* (abs (hyp_rank u1)) (abs (hyp_rank u2)))))
+(define-fun |qexp_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0) (u3 Nat_0)) Bool (= (abs (hyp_rank u0)) (* (abs (hyp_rank u3)) (hyp_power u2 (abs (hyp_rank u1))))))
+(define-fun |x_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (abs (hyp_rank u0)) (+ (abs (hyp_rank u1)) (abs (hyp_rank u2)))))
+(define-fun |exp_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (abs (hyp_rank u0)) (hyp_power u2 (abs (hyp_rank u1)))))
+(define-fun |one_0| ((u0 Nat_0)) Bool (= (abs (hyp_rank u0)) 1))

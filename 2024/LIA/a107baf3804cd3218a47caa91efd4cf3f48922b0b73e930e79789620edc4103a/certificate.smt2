@@ -1,0 +1,1 @@
+(define-fun |INV_MAIN_42| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int) (x9 Int) (x10 Int)) Bool (and (= x8 x3) (= x2 x7) (=> (= x9 (+ (* 4 x7) x6 (- 4))) (= x10 x1)) (=> (= x9 (+ (* 4 x7) x6 (- 8))) (= x10 x0))))

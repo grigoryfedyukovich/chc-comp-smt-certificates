@@ -1,0 +1,6 @@
+(define-fun |%linger_dec_bound.0| ((x0 Int) (x1 ~Mut<Int>) (x2 Int)) Bool (=> (= x0 x2) (and (<= 0 x0) (<= (~ret<Int> x1) (~cur<Int> x1)) (<= (~cur<Int> x1) (+ (~ret<Int> x1) (* 1 x0))))))
+(define-fun |%main.6| ((x0 Int) (x1 Int) (x2 Int) (x3 Bool) (x4 Bool)) Bool (= x3 x4))
+(define-fun |%main| ((x0 Bool)) Bool (not x0))
+(define-fun |%linger_dec_bound| ((x0 Int) (x1 ~Mut<Int>)) Bool (and (<= 0 x0) (<= (~ret<Int> x1) (~cur<Int> x1)) (<= (~cur<Int> x1) (+ (~ret<Int> x1) (* 1 x0)))))
+(define-fun |%linger_dec_bound.4| ((x0 Int) (x1 ~Mut<Int>) (x2 Int) (x3 Int) (x4 Bool)) Bool (and (<= 0 x3) (<= (~ret<Int> x1) (~cur<Int> x1)) (<= (~cur<Int> x1) (+ (~ret<Int> x1) (* 1 x3)))))
+(define-fun |%main.3| ((x0 Int) (x1 Int) (x2 Int) (x3 Bool) (x4 Bool)) Bool (=> (and (and (<= x1 x2) (<= x2 (+ x1 (* 1 x0)))) x3) (not x4)))

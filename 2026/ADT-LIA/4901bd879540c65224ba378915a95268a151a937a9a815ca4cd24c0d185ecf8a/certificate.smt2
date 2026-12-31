@@ -1,0 +1,6 @@
+(define-fun-rec lastval ((xs listOfInt)) Int (match xs ((nillistOfInt 0) ((conslistOfInt h t) (ite (= t nillistOfInt) h (lastval t))))))
+(define-fun-rec size ((xs listOfInt)) Int (match xs ((nillistOfInt 0) ((conslistOfInt h t) (+ 1 (size t))))))
+(define-fun |ff| () Bool false)
+(define-fun |drop| ((a Int) (b listOfInt) (c listOfInt)) Bool (=> (and (>= a 0) (< a (size b))) (and (= (lastval b) (lastval c)) (distinct c nillistOfInt))))
+(define-fun |len| ((a listOfInt) (b Int)) Bool (= (size a) b))
+(define-fun |last| ((a listOfInt) (b Int)) Bool (and (distinct a nillistOfInt) (= b (lastval a))))

@@ -1,0 +1,5 @@
+(define-fun |main@verifier.error.split| () Bool (forall ((z Int)) (> z 0)))
+(define-fun |main@entry| ((unused0 Int) (unused1 Int)) Bool true)
+(define-fun |main@bb12.i| ((unused0 Int) (unused1 Int) (unused2 Int) (unused3 (Array Int Int)) (unused4 Int)) Bool true)
+(define-fun |main@bb25.i| ((b Int) (n Int) (i Int) (a (Array Int Int))) Bool (and (<= 0 i) (forall ((z Int)) (=> (<= b z) (=> (< z (+ b i)) (= (select a z) (select a (- (- (+ b (div (* 16777216 n) 16777216)) 1) (- z b)))))))))
+(define-fun |main@bb45.i| ((b Int) (n Int) (a (Array Int Int)) (i Int)) Bool (and (<= 0 i) (forall ((z Int)) (=> (<= b z) (=> (< z (+ b (div (div (* 16777216 n) 16777216) 2))) (= (select a z) (select a (- (- (+ b (div (* 16777216 n) 16777216)) 1) (- z b)))))))))

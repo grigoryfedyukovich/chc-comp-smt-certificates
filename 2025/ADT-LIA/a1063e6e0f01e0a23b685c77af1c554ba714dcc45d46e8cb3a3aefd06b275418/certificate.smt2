@@ -1,0 +1,5 @@
+(define-fun-rec sizeT ((a treeOfInt)) Int (match a ((leaftreeOfInt 0) ((nodetreeOfInt v l r) (+ 1 (sizeT l) (sizeT r))))))
+(define-fun |tinsertall| ((u0 treeOfInt) (u1 listOfInt) (u2 treeOfInt)) Bool (>= (sizeT u2) (sizeT u0)))
+(define-fun |tsize| ((u0 treeOfInt) (u1 Int)) Bool (= u1 (sizeT u0)))
+(define-fun |ff| () Bool false)
+(define-fun |tinsert| ((u0 treeOfInt) (u1 Int) (u2 treeOfInt)) Bool (= (sizeT u2) (+ 1 (sizeT u0))))

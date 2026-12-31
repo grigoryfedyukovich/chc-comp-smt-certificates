@@ -1,0 +1,6 @@
+(define-fun |inv_main26| ((x0 Heap) (x1 Int) (x2 node)) Bool (and (not (>= (+ x1 (* (- 1) (HeapSize x0))) 1)) (not (<= x1 0)) ((_ is O_node) (select (HeapContents x0) x1))))
+(define-fun |inv_main16| ((x0 Heap) (x1 Int) (x2 Int)) Bool (and (not (<= x1 0)) (not (>= (+ x1 (* (- 1) (HeapSize x0))) 0)) ((_ is O_node) (select (HeapContents x0) x1))))
+(define-fun |inv_main25| ((x0 Heap) (x1 Int)) Bool (and ((_ is O_node) (select (HeapContents x0) x1)) (not (<= x1 0)) (not (>= (+ x1 (* (- 1) (HeapSize x0))) 1))))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |inv_main2| ((x0 Heap)) Bool (not (<= (HeapSize x0) (- 1))))
+(define-fun |inv_main14| ((x0 Heap) (x1 Int)) Bool (and (not (>= (+ x1 (* (- 1) (HeapSize x0))) 1)) (not (<= x1 0)) ((_ is O_node) (select (HeapContents x0) x1))))

@@ -1,0 +1,4 @@
+(define-fun |%take_max.0| ((x0 ~Mut<Int>) (x1 ~Mut<Int>) (x2 Bool) (x3 ~Mut<Int>)) Bool (or (and x2 (= (~ret<Int> x0) (~ret<Int> x3)) (= (~cur<Int> x0) (~cur<Int> x3)) (= (~cur<Int> x1) (~ret<Int> x1))) (and (not x2) (= (~ret<Int> x1) (~ret<Int> x3)) (= (~cur<Int> x1) (~cur<Int> x3)) (= (~cur<Int> x0) (~ret<Int> x0)))))
+(define-fun |%take_max| ((x0 ~Mut<Int>) (x1 ~Mut<Int>) (x2 ~Mut<Int>)) Bool (or (and (<= (~cur<Int> x1) (~cur<Int> x0)) (= (~ret<Int> x0) (~ret<Int> x2)) (= (~cur<Int> x0) (~cur<Int> x2)) (= (~cur<Int> x1) (~ret<Int> x1))) (and (not (<= (~cur<Int> x1) (~cur<Int> x0))) (= (~ret<Int> x1) (~ret<Int> x2)) (= (~cur<Int> x1) (~cur<Int> x2)) (= (~cur<Int> x0) (~ret<Int> x0)))))
+(define-fun |%main.3| ((x0 Int) (x1 Int) (x2 ~Mut<Int>) (x3 Bool) (x4 Bool)) Bool (and (= x3 x4) (= (~cur<Int> x2) (~ret<Int> x2))))
+(define-fun |%main| ((x0 Bool)) Bool (not x0))

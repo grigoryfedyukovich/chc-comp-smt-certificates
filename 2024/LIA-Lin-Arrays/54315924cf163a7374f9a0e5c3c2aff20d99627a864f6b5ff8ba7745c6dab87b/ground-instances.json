@@ -1,0 +1,1 @@
+{"index_base":1,"source_sha256":"54315924cf163a7374f9a0e5c3c2aff20d99627a864f6b5ff8ba7745c6dab87b","fields":["source_assertion","ordered_arguments_smtlib"],"instances":[[3,"(0 0 0 0 3 0 1 1 0 (store ((as const (Array Int Int)) 4) 6 7) (store ((as const (Array Int Int)) 4) 6 8))"],[12,"(false)"]]}

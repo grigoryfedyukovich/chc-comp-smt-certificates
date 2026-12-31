@@ -1,0 +1,1 @@
+(define-fun |state| ((x0 Int) (x1 Bool) (x2 Bool) (x3 Int) (x4 Bool) (x5 Bool) (x6 Bool) (x7 Bool) (x8 Bool) (x9 Bool) (x10 Bool) (x11 Bool) (x12 Int)) Bool (and (or (not (= x0 1)) x2) (not (>= x3 4)) (or (not x2) (not (<= x3 0))) x10 (not (<= x3 (- 1))) (or x1 (not (= x3 3))) (or (not x1) (not (<= x0 1)))))

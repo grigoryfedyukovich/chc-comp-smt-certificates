@@ -1,0 +1,5 @@
+(define-fun-rec hyp_join ((arg listOfInt) (p listOfInt)) listOfInt (match arg (((conslistOfInt f0 f1) (conslistOfInt f0 (ite (= p nillistOfInt) f1 (hyp_join f1 p)))) (nillistOfInt p))))
+(define-fun cat ((l listOfInt) (r listOfInt)) listOfInt (ite (= r nillistOfInt) l (hyp_join l r)))
+(define-fun |adt_new1| ((u0 listOfInt) (u1 listOfInt) (u2 Bool)) Bool (= u2 (= u0 u1)))
+(define-fun |append| ((u0 listOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (and (= (cat u2 nillistOfInt) (cat u0 (cat u1 nillistOfInt))) (forall ((z listOfInt)) (= (cat u2 z) (cat u0 (cat u1 z))))))
+(define-fun |ff| () Bool false)

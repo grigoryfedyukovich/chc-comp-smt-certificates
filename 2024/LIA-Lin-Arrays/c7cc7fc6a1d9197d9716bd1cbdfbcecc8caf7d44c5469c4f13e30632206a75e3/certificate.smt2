@@ -1,0 +1,5 @@
+(define-fun |main@.preheader| ((x0 Int) (x1 (Array Int Int)) (x2 Int) (x3 (Array Int Int)) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool true)
+(define-fun |main@precall.split| () Bool false)
+(define-fun |main@.lr.ph| ((x0 Int) (x1 (Array Int Int)) (x2 Int) (x3 (Array Int Int)) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int) (x9 Int)) Bool true)
+(define-fun |main@entry| ((x0 Int)) Bool true)
+(define-fun |main@_bb| ((x0 Int) (x1 (Array Int Int)) (x2 Int) (x3 (Array Int Int)) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool true)

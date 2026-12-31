@@ -1,0 +1,6 @@
+(define-fun emptyval () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec vals ((xs list_243)) (Seq Int) (match xs ((nil_273 emptyval) ((cons_243 h t) (seq.++ (seq.unit h) (vals t))))))
+(define-fun-rec mir ((xs list_243)) (Seq Int) (match xs ((nil_273 emptyval) ((cons_243 h t) (seq.++ (mir t) (seq.unit h))))))
+(define-fun |x_55287| ((a list_243) (b list_243) (c list_243)) Bool (and (= (vals a) (seq.++ (vals b) (vals c))) (= (mir a) (seq.++ (mir c) (mir b)))))
+(define-fun |rev_10| ((a list_243) (b list_243)) Bool (and (= (vals a) (mir b)) (= (mir a) (vals b))))
+(define-fun |diseqlist_243| ((a list_243) (b list_243)) Bool (distinct (vals a) (vals b)))

@@ -1,0 +1,7 @@
+(define-fun |fib_without_checking_1060$unknown:15| ((x0 Int) (x1 Int) (x2 Int)) Bool true)
+(define-fun |fail$unknown:3| ((x0 Int)) Bool false)
+(define-fun |fib_1030$unknown:11| ((x0 Int) (x1 Int) (x2 Int)) Bool (and (not (>= (+ x0 (* (- 1) x1)) 0)) (not (<= x0 0))))
+(define-fun |fib_1030$unknown:12| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool true)
+(define-fun |fib_1030$unknown:7| ((x0 Int) (x1 Int) (x2 Int)) Bool true)
+(define-fun |fib_without_checking_1060$unknown:16| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool true)
+(define-fun |fib_1030$unknown:8| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool true)

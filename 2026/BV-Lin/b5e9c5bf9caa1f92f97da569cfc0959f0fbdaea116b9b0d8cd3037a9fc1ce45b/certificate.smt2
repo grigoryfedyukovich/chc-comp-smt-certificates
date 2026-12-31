@@ -1,0 +1,1 @@
+(define-fun |INV1| ((a (_ BitVec 32)) (b (_ BitVec 32)) (c (_ BitVec 32)) (d (_ BitVec 32)) (e (_ BitVec 32)) (f (_ BitVec 32))) Bool (or (= a #x7fffffff) (and (= a d) (= b c) (= c f) (= e (bvsub a b)) (bvsge b #x00000000) (or (= b #x00000000) (bvsle b (bvadd a #x00000001))) (or (bvsge a #x00000000) (= b #x00000000)))))

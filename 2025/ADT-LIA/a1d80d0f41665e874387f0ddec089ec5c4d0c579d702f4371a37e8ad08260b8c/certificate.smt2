@@ -1,0 +1,8 @@
+(define-fun-rec hyp_Nat_0 ((arg Nat_0)) Int (match arg ((Z_1 0) ((Z_2 f0) (+ 1 (abs (hyp_Nat_0 f0)))))))
+(define-fun vac () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec hyp_fw ((arg list_0)) (Seq Int) (match arg ((nil_0 vac) ((cons_0 f0 f1) (seq.++ (seq.unit (abs (hyp_Nat_0 f0))) (hyp_fw f1))))))
+(define-fun-rec hyp_bw ((arg list_0)) (Seq Int) (match arg ((nil_0 vac) ((cons_0 f0 f1) (seq.++ (hyp_bw f1) (seq.unit (abs (hyp_Nat_0 f0))))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (abs (hyp_Nat_0 u0)) (abs (hyp_Nat_0 u1))))
+(define-fun |diseqlist_0| ((u0 list_0) (u1 list_0)) Bool (distinct (hyp_fw u0) (hyp_fw u1)))
+(define-fun |rev_0| ((u0 list_0) (u1 list_0)) Bool (and (= (hyp_fw u0) (hyp_bw u1)) (= (hyp_bw u0) (hyp_fw u1))))
+(define-fun |x_0| ((u0 list_0) (u1 list_0) (u2 list_0)) Bool (and (= (hyp_fw u0) (seq.++ (hyp_fw u1) (hyp_fw u2))) (= (hyp_bw u0) (seq.++ (hyp_bw u2) (hyp_bw u1)))))

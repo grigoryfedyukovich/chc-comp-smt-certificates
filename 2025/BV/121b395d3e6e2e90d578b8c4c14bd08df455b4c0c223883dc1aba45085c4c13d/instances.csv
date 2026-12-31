@@ -1,0 +1,124 @@
+step,trace_rule,source_assertion_1based,binder_1based,binder,sort,literal
+1,r0,1,1,A,Bool,false
+1,r0,1,2,B,(_ BitVec 32),#x00000000
+1,r0,1,3,C,(_ BitVec 32),#x00000000
+1,r0,1,4,D,(_ BitVec 32),#x00000000
+1,r0,1,5,E,(_ BitVec 32),#x00000000
+1,r0,1,6,F,(_ BitVec 32),#x00000000
+1,r0,1,7,G,(_ BitVec 32),#x00000000
+1,r0,1,8,H,Bool,false
+1,r0,1,9,I,Bool,false
+2,r1,2,1,A,Bool,false
+2,r1,2,2,B,Bool,true
+2,r1,2,3,C,Bool,false
+2,r1,2,4,D,Bool,false
+2,r1,2,5,E,(_ BitVec 32),#x00000000
+2,r1,2,6,F,(_ BitVec 32),#x00000000
+2,r1,2,7,G,(_ BitVec 32),#x00000000
+2,r1,2,8,H,(_ BitVec 32),#x00000000
+2,r1,2,9,I,(_ BitVec 32),#x00000000
+2,r1,2,10,J,(_ BitVec 32),#x40002401
+2,r1,2,11,K,(_ BitVec 32),#x00000000
+2,r1,2,12,L,(_ BitVec 32),#x20001200
+2,r1,2,13,M,(_ BitVec 32),#x00000000
+2,r1,2,14,N,(_ BitVec 32),#x00000000
+2,r1,2,15,O,(_ BitVec 32),#x00000000
+2,r1,2,16,P,(_ BitVec 32),#x40002401
+2,r1,2,17,Q,(_ BitVec 32),#x40002401
+2,r1,2,18,R,(_ BitVec 32),#x20001201
+2,r1,2,19,S,(_ BitVec 32),#x40002401
+2,r1,2,20,T,Bool,false
+2,r1,2,21,U,Bool,false
+3,r1,2,1,A,Bool,true
+3,r1,2,2,B,Bool,true
+3,r1,2,3,C,Bool,true
+3,r1,2,4,D,Bool,false
+3,r1,2,5,E,(_ BitVec 32),#x00000000
+3,r1,2,6,F,(_ BitVec 32),#x00000000
+3,r1,2,7,G,(_ BitVec 32),#x20001200
+3,r1,2,8,H,(_ BitVec 32),#x00000000
+3,r1,2,9,I,(_ BitVec 32),#x40002401
+3,r1,2,10,J,(_ BitVec 32),#x40002401
+3,r1,2,11,K,(_ BitVec 32),#x20001200
+3,r1,2,12,L,(_ BitVec 32),#x20001200
+3,r1,2,13,M,(_ BitVec 32),#x40002400
+3,r1,2,14,N,(_ BitVec 32),#x00000000
+3,r1,2,15,O,(_ BitVec 32),#x40002401
+3,r1,2,16,P,(_ BitVec 32),#x40002401
+3,r1,2,17,Q,(_ BitVec 32),#x00000000
+3,r1,2,18,R,(_ BitVec 32),#x00000000
+3,r1,2,19,S,(_ BitVec 32),#x00000000
+3,r1,2,20,T,Bool,false
+3,r1,2,21,U,Bool,false
+4,r1,2,1,A,Bool,true
+4,r1,2,2,B,Bool,true
+4,r1,2,3,C,Bool,true
+4,r1,2,4,D,Bool,false
+4,r1,2,5,E,(_ BitVec 32),#x00000000
+4,r1,2,6,F,(_ BitVec 32),#x00000000
+4,r1,2,7,G,(_ BitVec 32),#x40002400
+4,r1,2,8,H,(_ BitVec 32),#x20001200
+4,r1,2,9,I,(_ BitVec 32),#x40002401
+4,r1,2,10,J,(_ BitVec 32),#x40002401
+4,r1,2,11,K,(_ BitVec 32),#x20001200
+4,r1,2,12,L,(_ BitVec 32),#x20001200
+4,r1,2,13,M,(_ BitVec 32),#x80004800
+4,r1,2,14,N,(_ BitVec 32),#x40002400
+4,r1,2,15,O,(_ BitVec 32),#x40002401
+4,r1,2,16,P,(_ BitVec 32),#x40002401
+4,r1,2,17,Q,(_ BitVec 32),#x00000000
+4,r1,2,18,R,(_ BitVec 32),#x00000000
+4,r1,2,19,S,(_ BitVec 32),#x40002401
+4,r1,2,20,T,Bool,false
+4,r1,2,21,U,Bool,true
+5,r1,2,1,A,Bool,true
+5,r1,2,2,B,Bool,false
+5,r1,2,3,C,Bool,false
+5,r1,2,4,D,Bool,true
+5,r1,2,5,E,(_ BitVec 32),#x00000000
+5,r1,2,6,F,(_ BitVec 32),#x00000000
+5,r1,2,7,G,(_ BitVec 32),#x40002400
+5,r1,2,8,H,(_ BitVec 32),#x40002400
+5,r1,2,9,I,(_ BitVec 32),#x40002401
+5,r1,2,10,J,(_ BitVec 32),#x40002401
+5,r1,2,11,K,(_ BitVec 32),#x20001200
+5,r1,2,12,L,(_ BitVec 32),#x20001200
+5,r1,2,13,M,(_ BitVec 32),#x80004800
+5,r1,2,14,N,(_ BitVec 32),#x80004800
+5,r1,2,15,O,(_ BitVec 32),#x40002401
+5,r1,2,16,P,(_ BitVec 32),#x40002401
+5,r1,2,17,Q,(_ BitVec 32),#x00000001
+5,r1,2,18,R,(_ BitVec 32),#x7fff5000
+5,r1,2,19,S,(_ BitVec 32),#x40002401
+5,r1,2,20,T,Bool,false
+5,r1,2,21,U,Bool,true
+6,r1,2,1,A,Bool,false
+6,r1,2,2,B,Bool,true
+6,r1,2,3,C,Bool,false
+6,r1,2,4,D,Bool,true
+6,r1,2,5,E,(_ BitVec 32),#x00000000
+6,r1,2,6,F,(_ BitVec 32),#x00000000
+6,r1,2,7,G,(_ BitVec 32),#x40002400
+6,r1,2,8,H,(_ BitVec 32),#x40002400
+6,r1,2,9,I,(_ BitVec 32),#x40002401
+6,r1,2,10,J,(_ BitVec 32),#x40002401
+6,r1,2,11,K,(_ BitVec 32),#x20001200
+6,r1,2,12,L,(_ BitVec 32),#x20001200
+6,r1,2,13,M,(_ BitVec 32),#x80004800
+6,r1,2,14,N,(_ BitVec 32),#x80004800
+6,r1,2,15,O,(_ BitVec 32),#x40002401
+6,r1,2,16,P,(_ BitVec 32),#x40002401
+6,r1,2,17,Q,(_ BitVec 32),#x00000000
+6,r1,2,18,R,(_ BitVec 32),#x00000000
+6,r1,2,19,S,(_ BitVec 32),#x00000000
+6,r1,2,20,T,Bool,true
+6,r1,2,21,U,Bool,false
+7,r2,3,1,A,Bool,true
+7,r2,3,2,B,(_ BitVec 32),#x00000000
+7,r2,3,3,C,(_ BitVec 32),#x40002400
+7,r2,3,4,D,(_ BitVec 32),#x40002401
+7,r2,3,5,E,(_ BitVec 32),#x20001200
+7,r2,3,6,F,(_ BitVec 32),#x80004800
+7,r2,3,7,G,(_ BitVec 32),#x40002401
+7,r2,3,8,H,Bool,true
+7,r2,3,9,I,Bool,false

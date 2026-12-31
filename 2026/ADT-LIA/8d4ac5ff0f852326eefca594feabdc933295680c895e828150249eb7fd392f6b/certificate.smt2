@@ -1,0 +1,7 @@
+(define-fun-rec decode ((xs list_0) (after Bool)) list_0 (match xs ((nil_0 nil_0) ((cons_0 h t) (ite (and (not after) (= h ESC_0)) (decode t true) (cons_0 (ite after (ite (= h C_0) R_0 (ite (= h B_0) Q_0 (ite (= h A_0) P_0 h))) h) (decode t false)))))))
+(define-fun |code_0| ((u0 Token_0) (u1 Token_0)) Bool (= u0 (ite (= u1 R_0) C_0 (ite (= u1 Q_0) B_0 (ite (= u1 P_0) A_0 u1)))))
+(define-fun |diseqToken_0| ((u0 Token_0) (u1 Token_0)) Bool (distinct u0 u1))
+(define-fun |diseqlist_0| ((u0 list_0) (u1 list_0)) Bool (distinct u0 u1))
+(define-fun |diseqBool_0| ((u0 Bool_0) (u1 Bool_0)) Bool (distinct u0 u1))
+(define-fun |isSpecial_0| ((u0 Bool_0) (u1 Token_0)) Bool (= (= u0 true_0) (or (= u1 ESC_0) (= u1 P_0) (= u1 Q_0) (= u1 R_0))))
+(define-fun |escape_0| ((u0 list_0) (u1 list_0)) Bool (= (decode u0 false) u1))

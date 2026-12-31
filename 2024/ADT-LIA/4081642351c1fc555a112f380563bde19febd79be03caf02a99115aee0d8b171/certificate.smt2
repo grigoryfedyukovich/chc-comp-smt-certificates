@@ -1,0 +1,5 @@
+(define-fun-rec sz_Bool_62 ((a Bool_62)) Int (ite ((_ is false_62) a) 0 1))
+(define-fun-rec count_list_56 ((a list_56)(q Int)) Int (ite ((_ is cons_56) a) (+ (abs (count_list_56 (tail_112 a) q)) (ite (= (head_112 a) q) 1 0)) 0))
+(define-fun |x_3321| ((x0 Bool_62) (x1 Int) (x2 Int)) Bool (= (= (abs (sz_Bool_62 x0)) 1) (= x1 x2)))
+(define-fun |count_7| ((x0 Int) (x1 Int) (x2 list_56)) Bool (= x0 (abs (count_list_56 x2 x1))))
+(define-fun |x_3325| ((x0 Int) (x1 Int) (x2 Int)) Bool (= x0 (+ x1 x2)))

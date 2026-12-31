@@ -1,0 +1,7 @@
+(define-fun-rec num ((x Bin_0)) Int (match x ((One_0 1) ((ZeroAnd_0 y) (* 2 (num y))) ((OneAnd_0 z) (+ 1 (* 2 (num z)))))))
+(define-fun |plus_18| ((a Bin_0) (b Bin_0) (c Bin_0)) Bool (= (num a) (+ (num b) (num c))))
+(define-fun |s_190| ((a Bin_0) (b Bin_0)) Bool (= (num a) (+ (num b) 1)))
+(define-fun |times_2| ((a Bin_0) (b Bin_0) (c Bin_0)) Bool (= (num a) (* (num b) (num c))))
+(define-fun |toNat_0| ((a Int) (b Bin_0)) Bool (= a (num b)))
+(define-fun |add_116| ((a Int) (b Int) (c Int)) Bool (= a (+ b c)))
+(define-fun |mult_111| ((a Int) (b Int) (c Int)) Bool (= a (* b c)))

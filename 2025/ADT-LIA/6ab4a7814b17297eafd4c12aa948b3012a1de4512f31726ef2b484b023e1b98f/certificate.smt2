@@ -1,0 +1,8 @@
+(define-fun-rec num ((arg Nat_0)) Int (match arg (((S_0 f0) (+ 1 (ite (>= (num f0) 0) (num f0) 0))) (Z_0 0))))
+(define-fun-rec push ((arg list_0) (h Nat_0)) list_0 (match arg ((nil_0 (cons_0 h nil_0)) ((cons_0 f0 f1) (cons_0 f0 (push f1 h))))))
+(define-fun-rec move ((arg list_0)) list_0 (match arg ((nil_0 nil_0) ((cons_0 f0 f1) (push f1 f0)))))
+(define-fun-rec spin ((i Int) (xs list_0)) list_0 (ite (<= i 0) xs (spin (- i 1) (move xs))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct u0 u1))
+(define-fun |diseqlist_0| ((u0 list_0) (u1 list_0)) Bool (distinct u0 u1))
+(define-fun |rotate_0| ((u0 list_0) (u1 Nat_0) (u2 list_0)) Bool (and (= (= u0 nil_0) (= u2 nil_0)) (=> (distinct u2 nil_0) (and (forall ((j Int)) (! (=> (> j 0) (= (spin j u0) (spin (+ j (ite (>= (num u1) 0) (num u1) 0)) u2))) :pattern ((spin j u0)))) (= u0 (spin (ite (>= (num u1) 0) (num u1) 0) u2))))))
+(define-fun |x_0| ((u0 list_0) (u1 list_0) (u2 list_0)) Bool (=> (and (distinct u2 nil_0) (= (tail_0 u2) nil_0)) (= u0 (push u1 (head_0 u2)))))

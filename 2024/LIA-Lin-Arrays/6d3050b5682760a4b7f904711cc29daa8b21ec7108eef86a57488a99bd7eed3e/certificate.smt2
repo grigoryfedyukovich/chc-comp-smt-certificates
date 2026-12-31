@@ -1,0 +1,2 @@
+(define-fun |END_QUERY| () Bool false)
+(define-fun |INV_MAIN_42| ((x0 Int) (x1 Int) (x2 (Array Int Int)) (x3 Int) (x4 Int) (x5 (Array Int Int))) Bool (and (= x0 x3) (= x2 x5) (or (= x1 x4) (and (= x4 (+ x1 3)) (and (distinct (select x2 (+ x1 0)) 0) (distinct (select x2 (+ x1 0)) x0) (distinct (select x2 (+ x1 1)) 0) (distinct (select x2 (+ x1 1)) x0) (distinct (select x2 (+ x1 2)) 0) (distinct (select x2 (+ x1 2)) x0)) (or (= (select x2 x4) 0) (= (select x2 x4) x0))))))

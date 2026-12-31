@@ -1,0 +1,8 @@
+(define-fun-rec weight_%List ((a %List)) Int (ite ((_ is %List-0) a) (+ (%List-0.0 a) (weight_%List (%List-0.1 a))) 0))
+(define-fun |%sum.0| ((x0 %List) (x1 Int)) Bool (= (weight_%List x0) x1))
+(define-fun |%main| ((x0 Bool)) Bool (not x0))
+(define-fun |%take_some| ((x0 ~Mut<%List>) (x1 ~Mut<Int>)) Bool (= (- (weight_%List (~ret<%List> x0)) (weight_%List (~cur<%List> x0))) (- (~ret<Int> x1) (~cur<Int> x1))))
+(define-fun |%take_some.4| ((x0 ~Mut<%List>) (x1 ~Mut<Int>) (x2 ~Mut<%List>) (x3 Bool) (x4 ~Mut<Int>)) Bool (= (+ (- (weight_%List (~ret<%List> x0)) (weight_%List (~cur<%List> x0))) (- (~ret<Int> x1) (~cur<Int> x1)) (- (weight_%List (~ret<%List> x2)) (weight_%List (~cur<%List> x2)))) (- (~ret<Int> x4) (~cur<Int> x4))))
+(define-fun |%take_some.0| ((x0 ~Mut<%List>) (x1 ~Mut<Int>)) Bool (= (- (weight_%List (~ret<%List> x0)) (weight_%List (~cur<%List> x0))) (- (~ret<Int> x1) (~cur<Int> x1))))
+(define-fun |%sum| ((x0 %List) (x1 Int)) Bool (= (weight_%List x0) x1))
+(define-fun |%main.4| ((x0 %List) (x1 Int) (x2 ~Mut<Int>) (x3 Int) (x4 Bool) (x5 Bool)) Bool (and (= (~cur<Int> x2) (~ret<Int> x2)) (= x4 x5)))

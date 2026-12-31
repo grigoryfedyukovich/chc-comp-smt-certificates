@@ -1,0 +1,2 @@
+(define-fun |INV_MAIN_42| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int)) Bool (and (or (not (>= (+ x1 (* (- 1) x0)) 0)) (not (>= (+ x3 (* (- 1) x4)) 1))) (or (not (<= (+ x2 (* (- 1) x5)) (- 1))) (not (>= (+ x1 (* (- 1) x0)) 1))) (not (<= (+ x2 (* (- 1) x5)) (- 3))) (or (not (<= (+ x1 (* (- 1) x0)) 0)) (not (>= (+ x2 (* (- 1) x5)) (- 1)))) (or (not (>= (+ x3 x1 (* (- 1) x4) (* (- 1) x0)) 1)) (not (<= (+ x2 (* (- 1) x5)) (- 1)))) (not (>= (+ x2 (* (- 1) x5)) 1)) (not (<= (+ x3 x1 (* (- 1) x4) (* (- 1) x0)) (- 1)))))
+(define-fun |END_QUERY| () Bool false)

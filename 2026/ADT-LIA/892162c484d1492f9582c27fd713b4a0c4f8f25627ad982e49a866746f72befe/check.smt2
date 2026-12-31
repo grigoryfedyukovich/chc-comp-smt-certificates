@@ -1,0 +1,62 @@
+(declare-datatypes ((list_36 0)) (((nil_36) (cons_36 (head_72 Int) (tail_72 list_36)))))
+(define-fun-rec wd ((xs list_36)) Int (match xs ((nil_36 0) ((cons_36 h t) (+ 1 (abs (wd t)))))))
+(define-fun-rec at ((xs list_36)(i Int)) Int (match xs ((nil_36 0) ((cons_36 h t) (ite (= i 0) h (at t (- i 1)))))))
+(define-fun sz ((x list_36)) Int (abs (wd x)))
+(define-fun least ((x Int)(y Int)) Int (ite (< x y) x y))
+(define-fun nn ((x Int)) Int (ite (< x 0) 0 x))
+(define-fun-rec witness ((xs list_36)(ys list_36)) Int (match xs ((nil_36 0) ((cons_36 h t) (ite (or (= ys nil_36) (distinct h (head_72 ys))) 0 (+ 1 (abs (witness t (tail_72 ys)))))))))
+(define-fun |diseqlist_36| ((a list_36) (b list_36)) Bool (or (distinct (sz a) (sz b)) (let ((j (abs (witness a b)))) (and (< j (sz a)) (distinct (at a j) (at b j))))))
+(define-fun |drop_6| ((a list_36) (b Int) (c list_36)) Bool (and (= (sz a) (nn (- (sz c) (nn b)))) (forall ((i Int)) (=> (and (>= i 0) (< i (sz a))) (= (at a i) (at c (+ i (nn b))))))))
+(define-fun |x_2077| ((a Int) (b Int) (c Int)) Bool (= (nn a) (+ (nn b) (nn c))))
+
+
+(push 1)
+(assert (not (forall ((A list_36) (B Int) (C list_36) (v_3 list_36)) (=> (and (and (= A (cons_36 B C)) (= v_3 nil_36))) (diseqlist_36 v_3 A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_36) (B Int) (C list_36) (v_3 list_36)) (=> (and (and (= A (cons_36 B C)) (= v_3 nil_36))) (diseqlist_36 A v_3)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_36) (B list_36) (C Int) (D list_36) (E Int) (F list_36)) (=> (and (and (= A (cons_36 E F)) (not (= C E)) (= B (cons_36 C D)))) (diseqlist_36 B A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_36) (B list_36) (C Int) (D list_36) (E Int) (F list_36)) (=> (and (diseqlist_36 D F) (and (= A (cons_36 E F)) (= B (cons_36 C D)))) (diseqlist_36 B A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_36) (B Int) (C list_36) (D Int) (E list_36) (F Int)) (=> (and (drop_6 C F E) (and (= B (+ 1 F)) (>= F 0) (= A (cons_36 D E)))) (drop_6 C B A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Int) (v_1 list_36) (v_2 list_36)) (=> (and (and true (= v_1 nil_36) (= v_2 nil_36))) (drop_6 v_1 A v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Int) (B list_36) (v_2 list_36)) (=> (and (and (<= A 0) (= v_2 B))) (drop_6 B A v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Int) (B Int) (C Int) (D Int) (E Int)) (=> (and (x_2077 C D E) (and (= B (+ 1 C)) (>= D 0) (>= C 0) (= A (+ 1 D)))) (x_2077 B A E)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Int) (B Int) (v_2 Int)) (=> (and (and (<= A 0) (= v_2 B))) (x_2077 B A v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_36) (B list_36) (C Int) (D list_36) (E Int) (F Int) (G list_36)) (=> (and (drop_6 B E A) (drop_6 D C G) (x_2077 C E F) (diseqlist_36 B D) (drop_6 A F G) true) false))))
+(check-sat)
+(pop 1)
+(exit)

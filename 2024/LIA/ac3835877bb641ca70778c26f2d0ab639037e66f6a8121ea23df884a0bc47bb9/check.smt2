@@ -1,0 +1,45 @@
+(set-logic ALL)
+
+
+(declare-fun |NT21| ( Bool ) Bool)
+(declare-fun |NT3| ( Bool ) Bool)
+(declare-fun |NT17| ( Bool ) Bool)
+(declare-fun |NT14| ( Bool ) Bool)
+(declare-fun |NT6| ( Int ) Bool)
+(declare-fun |NT18| ( Int ) Bool)
+(declare-fun |NT22| ( Bool ) Bool)
+(declare-fun |NT1| ( Int ) Bool)
+(declare-fun |NT8| ( Bool ) Bool)
+(declare-fun |NT11| ( Int ) Bool)
+(declare-fun |Start| ( Int ) Bool)
+(declare-fun |NT13| ( Int ) Bool)
+(declare-fun |NT16| ( Bool ) Bool)
+(declare-fun |NT19| ( Int ) Bool)
+(declare-fun |NT20| ( Bool ) Bool)
+(declare-fun |NT5| ( Int ) Bool)
+(declare-fun |NT15| ( Bool ) Bool)
+(declare-fun |NT7| ( Bool ) Bool)
+(declare-fun |NT4| ( Bool ) Bool)
+(declare-fun |NT12| ( Int ) Bool)
+(declare-fun |NT10| ( Int ) Bool)
+(declare-fun |NT9| ( Int ) Bool)
+(declare-fun |NT2| ( Int ) Bool)
+
+(define-fun inst3 ( (v_0 Int) ) Bool (=>
+      (and
+        (and true (= 49 v_0))
+      )
+      (Start v_0)
+    )
+  )
+(define-fun inst243 ( (A Int) ) Bool (=>
+      (and
+        (Start A)
+        (= A 49)
+      )
+      false
+    )
+  )
+(assert (inst3 49))
+(assert (inst243 49))
+(check-sat)

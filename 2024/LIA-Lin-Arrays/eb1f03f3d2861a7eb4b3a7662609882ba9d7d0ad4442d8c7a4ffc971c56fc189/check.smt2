@@ -1,0 +1,98 @@
+(set-logic ALL)
+
+
+(define-fun |END_QUERY| () Bool false)
+(define-fun |INV_MAIN_42| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 (Array Int Int)) (x5 Int) (x6 Int) (x7 Int) (x8 Int) (x9 (Array Int Int))) Bool (and (= x4 x9) (= x2 x6) (= x3 x7) (= x5 (+ x0 (* 4 x1))) (= x8 (+ x3 (* 4 x1)))))
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D (Array Int Int)) (E Int) (F Int) (G Int) (H (Array Int Int)) (v_8 Int) (v_9 Int) ) 
+    (=>
+      (and
+        (and (= C G) (= B F) (= A E) (= D H) (= 0 v_8) (= v_9 G))
+      )
+      (INV_MAIN_42 A v_8 B C D E F G v_9 H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I (Array Int Int)) (J (Array Int Int)) ) 
+    (=>
+      (and
+        (INV_MAIN_42 A D E B I C H G F J)
+        (let ((a!1 (<= H (div (+ F (* (- 1) G)) 4))))
+  (and a!1 (<= E D) (not (= I J))))
+      )
+      END_QUERY
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A (Array Int Int)) (B Int) (C Int) (D (Array Int Int)) (E Int) (F Int) (G Int) (H (Array Int Int)) (I Int) (J Int) (K Int) (L Int) (M Int) (N (Array Int Int)) (O Int) ) 
+    (=>
+      (and
+        (INV_MAIN_42 G J F I H M K L O N)
+        (let ((a!1 (<= K (div (+ O (* (- 1) L)) 4)))
+      (a!2 (store H (+ G (* 4 J)) (select H (+ I (* 4 J))))))
+  (and (= A (store N M (select N O)))
+       (= E (+ 1 J))
+       (= C (+ 4 M))
+       (= B (+ 4 O))
+       (not (<= F J))
+       (not a!1)
+       (= D a!2)))
+      )
+      (INV_MAIN_42 G E F I D C K L B A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A (Array Int Int)) (B Int) (C Int) (D Int) (E (Array Int Int)) (F Int) (G Int) (H Int) (I Int) (J Int) (K Int) (L (Array Int Int)) ) 
+    (=>
+      (and
+        (INV_MAIN_42 D G C F E H I J K L)
+        (let ((a!1 (<= I (div (+ K (* (- 1) J)) 4)))
+      (a!2 (store E (+ D (* 4 G)) (select E (+ F (* 4 G))))))
+  (and (= B (+ 1 G)) (not (<= C G)) a!1 (= A a!2)))
+      )
+      (INV_MAIN_42 D B C F A H I J K L)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A (Array Int Int)) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H (Array Int Int)) (I Int) (J Int) (K Int) (L (Array Int Int)) (M Int) ) 
+    (=>
+      (and
+        (INV_MAIN_42 D E F G H K I J M L)
+        (let ((a!1 (<= I (div (+ M (* (- 1) J)) 4))))
+  (and (= C (+ 4 K))
+       (= B (+ 4 M))
+       (not a!1)
+       (<= F E)
+       (= A (store L K (select L M)))))
+      )
+      (INV_MAIN_42 D E F G H C I J B A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (CHC_COMP_UNUSED Bool) ) 
+    (=>
+      (and
+        END_QUERY
+        true
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

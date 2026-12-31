@@ -1,0 +1,7 @@
+(define-fun-rec hyp_nat ((n Nat_0)) Int (match n ((zero_0 0) ((succ_0 x) (+ 1 (abs (hyp_nat x)))))))
+(define-fun nv ((a Nat_0)) Int (abs (hyp_nat a)))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (nv u0) (nv u1)))
+(define-fun |formulapow_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (=> (= (nv u1) 1) (= (nv u0) 1)))
+(define-fun |plus_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (nv u0) (+ (nv u1) (nv u2))))
+(define-fun |times_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (nv u0) (* (nv u1) (nv u2))))
+(define-fun |CHC_COMP_FALSE| () Bool false)

@@ -1,0 +1,8 @@
+(define-fun emp () (Seq Nat_0) (as seq.empty (Seq Nat_0)))
+(define-fun-rec elems ((l list_2)) (Seq Nat_0) (match l ((nil_2 emp) ((cons_2 a b) (seq.++ (seq.unit a) (elems b))))))
+(define-fun-rec flatten ((l list_3)) (Seq Nat_0) (match l ((nil_3 emp) ((cons_3 a b) (seq.++ (elems a) (flatten b))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct u0 u1))
+(define-fun |concat_1| ((u0 list_2) (u1 list_3)) Bool (= (elems u0) (flatten u1)))
+(define-fun |weirdconcat_1| ((u0 list_2) (u1 list_3)) Bool (= (elems u0) (flatten u1)))
+(define-fun |diseqlist_2| ((u0 list_2) (u1 list_2)) Bool (distinct (elems u0) (elems u1)))
+(define-fun |x_5| ((u0 list_2) (u1 list_2) (u2 list_2)) Bool (= (elems u0) (seq.++ (elems u1) (elems u2))))

@@ -1,0 +1,8 @@
+(define-fun-rec prefix ((xs list_0)(y list_0)) Bool (match xs ((nil_0 true) ((cons_0 h t) (and (distinct y nil_0) (= h (head_0 y)) (prefix t (tail_0 y)))))))
+(define-fun-rec relax ((xs list_0)(y list_0)) Bool (match xs ((nil_0 true) ((cons_0 h t) (or (prefix t y) (and (distinct y nil_0) (= h (head_0 y)) (relax t (tail_0 y))))))))
+(define-fun-rec cat ((xs list_0)(y list_0)) list_0 (match xs ((nil_0 y) ((cons_0 h t) (cons_0 h (cat t y))))))
+(define-fun |isRelaxedPrefix_0| ((a Bool_0) (b list_0) (c list_0)) Bool (= (= a true_0) (relax b c)))
+(define-fun |diseqIt_0| ((a It_0) (b It_0)) Bool (distinct a b))
+(define-fun |diseqBool_0| ((a Bool_0) (b Bool_0)) Bool (distinct a b))
+(define-fun |isPrefix_0| ((a Bool_0) (b list_0) (c list_0)) Bool (= (= a true_0) (prefix b c)))
+(define-fun |x_10| ((a list_0) (b list_0) (c list_0)) Bool (and (= a (cat b c)) (prefix b a) (forall ((u list_0)) (=> (relax c u) (relax a (cat b u))))))

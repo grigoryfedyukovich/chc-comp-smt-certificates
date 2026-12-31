@@ -1,0 +1,6 @@
+(define-fun |inv_main3| ((x0 Heap) (x1 TData)) Bool (not (<= (HeapSize x0) (- 1))))
+(define-fun |inv_main12| ((x0 Heap) (x1 TData) (x2 Int)) Bool (and ((_ is O_Int) (select (HeapContents x0) (lo x1))) ((_ is O_Int) (select (HeapContents x0) (hi x1))) (not (<= (+ (HeapSize x0) (* (- 1) (hi x1))) (- 1))) (not (<= (lo x1) 0)) (not (<= (hi x1) 1)) (not (>= (+ (lo x1) (* (- 1) (HeapSize x0))) 1))))
+(define-fun |inv_main22| ((x0 Heap) (x1 TData) (x2 TData) (x3 Int) (x4 Int) (x5 Int)) Bool (and (not (<= x4 0)) ((_ is O_Int) (select (HeapContents x0) x4)) (not (>= (+ x4 (* (- 1) (HeapSize x0))) 1))))
+(define-fun |inv_main10| ((x0 Heap) (x1 TData) (x2 Int)) Bool (and (not (<= (hi x1) 1)) (not (>= (+ (hi x1) (* (- 1) (HeapSize x0))) 1)) ((_ is O_Int) (select (HeapContents x0) (hi x1))) ((_ is O_Int) (select (HeapContents x0) (lo x1))) (not (<= (+ (HeapSize x0) (* (- 1) (lo x1))) 0)) (not (<= (lo x1) 0))))
+(define-fun |inv_main18| ((x0 Heap) (x1 TData) (x2 TData) (x3 Int) (x4 Int)) Bool (and (not (<= x4 0)) (not (>= (+ x3 (* (- 1) (HeapSize x0))) 1)) ((_ is O_Int) (select (HeapContents x0) x3)) (not (<= x3 0)) ((_ is O_Int) (select (HeapContents x0) x4)) (not (>= (+ x4 (* (- 1) (HeapSize x0))) 1))))
+(define-fun |CHC_COMP_FALSE| () Bool false)

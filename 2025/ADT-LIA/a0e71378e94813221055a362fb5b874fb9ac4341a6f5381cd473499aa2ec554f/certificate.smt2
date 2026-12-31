@@ -1,0 +1,5 @@
+(define-fun-rec mem ((xs list_260) (z Int)) Bool (match xs ((nil_290 false) ((cons_260 h t) (or (= h z) (mem t z))))))
+(define-fun |barbar_12| ((u0 Bool_360) (u1 Bool_360) (u2 Bool_360)) Bool (= (= u0 true_360) (or (= u1 true_360) (= u2 true_360))))
+(define-fun |x_56259| ((u0 list_260) (u1 list_260) (u2 list_260)) Bool (forall ((z Int)) (= (mem u0 z) (or (mem u1 z) (mem u2 z)))))
+(define-fun |x_56255| ((u0 Bool_360) (u1 Int) (u2 Int)) Bool (= (= u0 true_360) (= u1 u2)))
+(define-fun |elem_24| ((u0 Bool_360) (u1 Int) (u2 list_260)) Bool (= (= u0 true_360) (mem u2 u1)))

@@ -1,0 +1,7 @@
+(define-fun |main@.lr.ph..lr.ph.split_crit_edge| ((a Int) (b Int)) Bool (and (> a 0) (> b 0)))
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |main@_bb| ((a Int) (b Int) (c Bool) (d Int)) Bool (and (> a 0) (> b 0) (> d 0) (exists ((u Int) (v Int)) (! (and (= a (+ (* b u) (* d v))) (>= (abs (+ (abs u) (abs (+ 100 v)))) 0) (>= (abs (+ (abs u) (abs (+ 100 (+ u v))))) 0) (>= (abs (+ (abs (+ u v)) (abs (+ 100 v)))) 0) (>= (abs (+ u u v)) 0) (>= (abs (+ u v v)) 0)) :pattern ((abs (+ (abs u) (abs (+ 100 v))))) :weight 10))))
+(define-fun |main@_bb1| ((a Int) (b Int)) Bool (and (> a 0) (> b 0)))
+(define-fun |main@entry| () Bool true)
+(define-fun |main@.lr.ph.i4| ((a Int) (b Int)) Bool (and (> a 0) (> b 0) (exists ((u Int)) (! (and (= a (* b u)) (>= (abs (- u 1)) 0)) :pattern ((abs u)) :weight 10))))
+(define-fun |main@.lr.ph.i| ((a Int) (b Int) (c Bool) (d Int)) Bool (and (> a 0) (> b 0) (> d 0) (exists ((u Int) (v Int)) (! (and (= a (+ (* b u) (* d v))) (>= (abs (+ (abs u) (abs (+ 100 v)))) 0) (>= (abs (+ (abs u) (abs (+ 100 (+ u v))))) 0) (>= (abs (+ (abs (+ u v)) (abs (+ 100 v)))) 0) (>= (abs (+ u u v)) 0) (>= (abs (+ u v v)) 0)) :pattern ((abs (+ (abs u) (abs (+ 100 v))))) :weight 10))))

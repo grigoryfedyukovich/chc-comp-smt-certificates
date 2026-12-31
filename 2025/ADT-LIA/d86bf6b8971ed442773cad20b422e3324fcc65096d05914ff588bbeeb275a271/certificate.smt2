@@ -1,0 +1,7 @@
+(define-fun-rec obs ((l list_232) (z Int)) Bool (match l ((nil_262 false) ((cons_232 a d) (or (= a z) (obs d z))))))
+(define-fun |x_54612| ((u0 Bool_327) (u1 Int) (u2 Int)) Bool true)
+(define-fun |x_54608| ((u0 Bool_327) (u1 Int) (u2 Int)) Bool (= (= u0 true_327) (= u1 u2)))
+(define-fun |elem_15| ((u0 Bool_327) (u1 Int) (u2 list_232)) Bool (= (= u0 true_327) (obs u2 u1)))
+(define-fun |barbar_3| ((u0 Bool_327) (u1 Bool_327) (u2 Bool_327)) Bool (= (= u0 true_327) (or (= u1 true_327) (= u2 true_327))))
+(define-fun |isort_30| ((u0 list_232) (u1 list_232)) Bool (forall ((z Int)) (= (obs u0 z) (obs u1 z))))
+(define-fun |insert_31| ((u0 list_232) (u1 Int) (u2 list_232)) Bool (forall ((z Int)) (= (obs u0 z) (or (obs u2 z) (= z u1)))))

@@ -1,0 +1,6 @@
+(define-fun |INV_REC_g^g| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (= x0 x1) (= (+ x2 x3) x4)))
+(define-fun |INV_REC_g__2_PRE| ((x0 Int) (x1 Int)) Bool false)
+(define-fun |INV_REC_g__1_PRE| ((x0 Int)) Bool false)
+(define-fun |INV_REC_g__1| ((x0 Int) (x1 Int)) Bool true)
+(define-fun |INV_REC_g__2| ((x0 Int) (x1 Int) (x2 Int)) Bool true)
+(define-fun |INV_REC_g^g_PRE| ((x0 Int) (x1 Int) (x2 Int)) Bool (= x0 x1))

@@ -1,0 +1,76 @@
+(declare-datatypes ((Nat_0 0)) (((Z_0) (S_0 (projS_0 Nat_0)))))
+(declare-datatypes ((list_0 0)) (((nil_0) (cons_0 (head_0 Nat_0) (tail_0 list_0)))))
+(declare-datatypes ((Bool_0 0)) (((false_0) (true_0))))
+(define-fun-rec has ((xs list_0)(v Nat_0)) Bool (match xs ((nil_0 false) ((cons_0 h t) (or (= h v) (has t v))))))
+(define-fun |x_1| ((a Bool_0) (b Nat_0) (c Nat_0)) Bool (= (= a true_0) (= b c)))
+(define-fun |x_5| ((a list_0) (b list_0) (c list_0)) Bool (forall ((v Nat_0)) (= (has a v) (or (has b v) (has c v)))))
+(define-fun |barbar_0| ((a Bool_0) (b Bool_0) (c Bool_0)) Bool (= (= a true_0) (or (= b true_0) (= c true_0))))
+(define-fun |diseqBool_0| ((a Bool_0) (b Bool_0)) Bool (distinct a b))
+(define-fun |elem_0| ((a Bool_0) (b Nat_0) (c list_0)) Bool (= (= a true_0) (has c b)))
+
+
+(push 1)
+(assert (not (forall ((v_0 Bool_0) (v_1 Bool_0)) (=> (and (and true (= v_0 false_0) (= v_1 true_0))) (diseqBool_0 v_0 v_1)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((v_0 Bool_0) (v_1 Bool_0)) (=> (and (and true (= v_0 true_0) (= v_1 false_0))) (diseqBool_0 v_0 v_1)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Bool_0) (v_1 Bool_0) (v_2 Bool_0)) (=> (and (and true (= v_1 true_0) (= v_2 true_0))) (barbar_0 v_1 v_2 A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Bool_0) (B Bool_0) (v_2 Bool_0) (v_3 Bool_0)) (=> (and (diseqBool_0 B v_2) (and (= v_2 true_0) (= v_3 A))) (barbar_0 A B v_3)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (C Bool_0) (D Nat_0) (E Nat_0)) (=> (and (x_1 C E D) (and (= B (S_0 E)) (= A (S_0 D)))) (x_1 C B A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (v_2 Bool_0) (v_3 Nat_0)) (=> (and (and (= A (S_0 B)) (= v_2 false_0) (= v_3 Z_0))) (x_1 v_2 A v_3)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (v_2 Bool_0) (v_3 Nat_0)) (=> (and (and (= A (S_0 B)) (= v_2 false_0) (= v_3 Z_0))) (x_1 v_2 v_3 A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((v_0 Bool_0) (v_1 Nat_0) (v_2 Nat_0)) (=> (and (and true (= v_0 true_0) (= v_1 Z_0) (= v_2 Z_0))) (x_1 v_0 v_1 v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_0) (B Bool_0) (C Bool_0) (D Bool_0) (E Nat_0) (F list_0) (G Nat_0)) (=> (and (barbar_0 B C D) (x_1 C G E) (elem_0 D G F) (= A (cons_0 E F))) (elem_0 B G A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (v_1 Bool_0) (v_2 list_0)) (=> (and (and true (= v_1 false_0) (= v_2 nil_0))) (elem_0 v_1 A v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_0) (B list_0) (C list_0) (D Nat_0) (E list_0) (F list_0)) (=> (and (x_5 C E F) (and (= B (cons_0 D C)) (= A (cons_0 D E)))) (x_5 B A F)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_0) (v_1 list_0) (v_2 list_0)) (=> (and (and true (= v_1 nil_0) (= v_2 A))) (x_5 A v_1 v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A list_0) (B Bool_0) (C Nat_0) (D list_0) (E list_0) (v_5 Bool_0) (v_6 Bool_0)) (=> (and (elem_0 v_5 C D) (elem_0 B C A) (x_5 A D E) (diseqBool_0 B v_6) (and (= v_5 true_0) (= v_6 true_0))) false))))
+(check-sat)
+(pop 1)
+(exit)

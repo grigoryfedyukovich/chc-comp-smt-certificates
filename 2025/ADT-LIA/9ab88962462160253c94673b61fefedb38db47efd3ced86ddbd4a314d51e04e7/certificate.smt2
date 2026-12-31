@@ -1,0 +1,7 @@
+(define-fun emptyN () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec unary ((n Nat_0)) (Seq Int) (match n ((zero_0 emptyN) ((succ_0 x) (seq.++ (seq.unit 0) (unary x))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (seq.len (unary u0)) (seq.len (unary u1))))
+(define-fun |plus_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (seq.len (unary u0)) (+ (seq.len (unary u1)) (seq.len (unary u2)))))
+(define-fun |mul_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0) (u3 Nat_0)) Bool (= (seq.len (unary u0)) (* (seq.len (unary u1)) (seq.len (unary u2)) (seq.len (unary u3)))))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |add_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0) (u3 Nat_0)) Bool (= (seq.len (unary u0)) (+ (seq.len (unary u1)) (seq.len (unary u2)) (seq.len (unary u3)))))

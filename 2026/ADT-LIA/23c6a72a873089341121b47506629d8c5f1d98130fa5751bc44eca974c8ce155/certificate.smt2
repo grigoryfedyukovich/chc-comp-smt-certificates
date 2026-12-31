@@ -1,0 +1,6 @@
+(define-fun-rec has ((xs list_0)(v Nat_0)) Bool (match xs ((nil_0 false) ((cons_0 h t) (or (= h v) (has t v))))))
+(define-fun |x_4| ((a Bool_0) (b Nat_0) (c Nat_0)) Bool true)
+(define-fun |x_0| ((a Bool_0) (b Nat_0) (c Nat_0)) Bool (= (= a true_0) (= b c)))
+(define-fun |diseqBool_0| ((a Bool_0) (b Bool_0)) Bool (distinct a b))
+(define-fun |ins_0| ((a list_0) (b Nat_0) (c list_0)) Bool (forall ((v Nat_0)) (= (has a v) (or (= b v) (has c v)))))
+(define-fun |elem_0| ((a Bool_0) (b Nat_0) (c list_0)) Bool (= (= a true_0) (has c b)))

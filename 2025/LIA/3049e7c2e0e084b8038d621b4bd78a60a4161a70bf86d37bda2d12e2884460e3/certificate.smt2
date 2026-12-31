@@ -1,0 +1,5 @@
+(define-fun INV_42_PRE ((x!0 Int) (x!1 Int)) Bool (let ((a!1 (exists ((x!2 Int)) (! (and (= x!1 (+ (- 1) x!2)) (not (<= x!2 0)) (= x!0 (+ (- 1) x!2))) :weight 0)))) (or a!1 (and (not (<= x!0 (- 1))) (= x!1 x!0)))))
+(define-fun INV_REC_tr^tr ((x!0 Int) (x!1 Int) (x!2 Int) (x!3 Int)) Bool (let ((a!1 (exists ((x!4 Int)) (! (and (= x!1 (+ (- 1) x!4)) (not (<= x!4 0)) (= x!0 (+ (- 1) x!4))) :weight 0)))) (or (and (<= x!0 0) (not (<= x!0 (- 1))) (= x!1 x!0) (= x!2 0) (= x!3 0)) (and a!1 (<= x!0 0) (not (<= x!0 (- 1))) (= x!1 x!0) (= x!2 0) (= x!3 0)))))
+(define-fun INV_42 ((x!0 Int) (x!1 Int) (x!2 Int) (x!3 Int)) Bool (and (<= x!0 0) (not (<= x!0 (- 1))) (= x!1 x!0) (= x!2 0) (= x!3 0)))
+(define-fun INV_REC_tr^tr_PRE ((x!0 Int) (x!1 Int)) Bool (exists ((x!2 Int)) (! (and (= x!1 (+ (- 1) x!2)) (not (<= x!2 0)) (= x!0 (+ (- 1) x!2))) :weight 0)))
+(define-fun END_QUERY () Bool false)

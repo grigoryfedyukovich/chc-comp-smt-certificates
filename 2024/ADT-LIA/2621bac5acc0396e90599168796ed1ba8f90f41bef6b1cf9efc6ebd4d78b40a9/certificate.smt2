@@ -1,0 +1,6 @@
+(define-fun |diseqNat_0| ((x0 Nat_0) (x1 Nat_0)) Bool (or (not ((_ is Z_0) x1)) (not ((_ is Z_0) x0))))
+(define-fun |minus_0| ((x0 Nat_0) (x1 Nat_0) (x2 Nat_0)) Bool (or (not ((_ is Z_0) x0)) (not ((_ is Z_1) x1))))
+(define-fun |add_0| ((x0 Nat_0) (x1 Nat_0) (x2 Nat_0)) Bool true)
+(define-fun |cubes_0| ((x0 Nat_0) (x1 Nat_0)) Bool (or (not ((_ is Z_0) x1)) (not ((_ is Z_1) x0))))
+(define-fun |mult_0| ((x0 Nat_0) (x1 Nat_0) (x2 Nat_0)) Bool (or (not ((_ is Z_0) x1)) (not ((_ is Z_1) x0))))
+(define-fun |sum_0| ((x0 Nat_0) (x1 Nat_0)) Bool (and ((_ is Z_0) x0) (not ((_ is Z_1) x1))))

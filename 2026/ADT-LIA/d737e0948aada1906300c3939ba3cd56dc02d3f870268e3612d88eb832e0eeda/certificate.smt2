@@ -1,0 +1,8 @@
+(define-fun-rec width ((l listOfInt)) Int (match l ((nillistOfInt 0) ((conslistOfInt h t) (+ 1 (abs (width t)))))))
+(define-fun-rec entries ((l listOfInt)) (Array Int Int) (match l ((nillistOfInt ((as const (Array Int Int)) 0)) ((conslistOfInt h t) (store (entries t) (abs (width t)) h)))))
+(define-fun-rec diff ((x listOfInt) (y listOfInt)) Int (match x ((nillistOfInt 0) ((conslistOfInt h t) (ite (= h (headlistOfInt y)) (diff t (taillistOfInt y)) (abs (width t)))))))
+(define-fun |adt_new1| ((u0 listOfInt) (u1 listOfInt) (u2 Bool)) Bool (= u2 (and (= (abs (width u0)) (abs (width u1))) (let ((i (diff u0 u1))) (=> (and (>= i 0) (< i (abs (width u0)))) (= (select (entries u0) i) (select (entries u1) i)))))))
+(define-fun |rotate| ((u0 Int) (u1 listOfInt) (u2 listOfInt)) Bool (or false (and (= (abs (width u2)) (abs (width u1))) (or (= (abs (width u1)) 0) (>= u0 0)) (=> (<= u0 (abs (width u1))) (and (= (abs (width u2)) (abs (width u1))) (forall ((j Int)) (=> (and (>= j 0) (< j (abs (width u1)))) (= (select (entries u2) j) (select (entries u1) (ite (>= j u0) (- j u0) (+ (- j u0) (abs (width u1)))))))))))))
+(define-fun |append| ((u0 listOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (or false (and (= (abs (width u2)) (+ (abs (width u0)) (abs (width u1)))) (forall ((j Int)) (=> (and (>= j 0) (< j (+ (abs (width u0)) (abs (width u1))))) (= (select (entries u2) j) (ite (< j (abs (width u1))) (select (entries u1) j) (select (entries u0) (- j (abs (width u1)))))))))))
+(define-fun |len| ((u0 listOfInt) (u1 Int)) Bool (= u1 (abs (width u0))))
+(define-fun |ff| () Bool false)

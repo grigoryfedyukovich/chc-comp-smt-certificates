@@ -1,0 +1,7 @@
+(define-fun-rec mag ((x Nat_0)) Int (match x ((Z_0 0) ((S_0 u) (+ 1 (abs (mag u)))))))
+(define-fun-rec occ ((xs list_0)(v Nat_0)) Int (match xs ((nil_0 0) ((cons_0 h t) (+ (ite (= h v) 1 0) (abs (occ t v)))))))
+(define-fun |x_4| ((a Bool_0) (b Nat_0) (c Nat_0)) Bool (= (= a true_0) (<= (abs (mag b)) (abs (mag c)))))
+(define-fun |x_0| ((a Bool_0) (b Nat_0) (c Nat_0)) Bool (= (= a true_0) (= b c)))
+(define-fun |x_7| ((a list_0) (b list_0) (c list_0)) Bool (forall ((v Nat_0)) (= (abs (occ a v)) (+ (abs (occ b v)) (abs (occ c v))))))
+(define-fun |diseqBool_0| ((a Bool_0) (b Bool_0)) Bool (distinct a b))
+(define-fun |count_0| ((a Nat_0) (b Nat_0) (c list_0)) Bool (= (abs (mag a)) (abs (occ c b))))

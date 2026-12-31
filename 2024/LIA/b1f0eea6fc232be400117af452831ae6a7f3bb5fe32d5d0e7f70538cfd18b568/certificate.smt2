@@ -1,0 +1,2 @@
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |Inv| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int) (x9 Int)) Bool (and (not (= x7 0)) (or (not (= x4 13)) (not (>= x5 11))) (or (not (= x1 0)) (not (= x7 6))) (or (not (= x6 0)) (not (= x4 7))) (or (not (= x7 13)) (not (>= x8 11))) (or (not (= x1 0)) (not (>= x4 8))) (or (not (= x7 7)) (not (= x9 0))) (not (= x4 1)) (or (not (= x1 0)) (not (>= x7 8))) (not (= x7 1)) (or (not (= x1 0)) (not (= x4 6))) (not (= x4 0))))

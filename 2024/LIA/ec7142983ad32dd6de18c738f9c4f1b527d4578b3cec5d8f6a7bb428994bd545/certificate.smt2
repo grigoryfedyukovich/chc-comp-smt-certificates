@@ -1,0 +1,5 @@
+(define-fun |f_1030$unknown:5| ((x0 Int) (x1 Int) (x2 Int)) Bool true)
+(define-fun |f_without_checking_1098$unknown:19| ((x0 Int) (x1 Int) (x2 Int)) Bool true)
+(define-fun |f_1030$unknown:12| ((x0 Int) (x1 Int) (x2 Int)) Bool (and (not (>= (+ x0 (* (- 1) x1)) 0)) (not (<= x0 (- 1)))))
+(define-fun |fail$unknown:24| ((x0 Int)) Bool false)
+(define-fun |main_1035$unknown:32| ((x0 Int) (x1 Int) (x2 Int)) Bool true)

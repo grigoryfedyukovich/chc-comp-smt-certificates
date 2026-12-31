@@ -1,0 +1,5 @@
+(define-fun-rec hyp_mem ((arg list_222) (z Int)) Bool (match arg ((nil_252 false) ((cons_222 f0 f1) (or (= f0 z) (hyp_mem f1 z))))))
+(define-fun |elem_13| ((u0 Bool_316) (u1 Int) (u2 list_222)) Bool (= (= u0 true_316) (hyp_mem u2 u1)))
+(define-fun |barbar_1| ((u0 Bool_316) (u1 Bool_316) (u2 Bool_316)) Bool (= (= u0 true_316) (or (= u1 true_316) (= u2 true_316))))
+(define-fun |intersect_0| ((u0 list_222) (u1 list_222) (u2 list_222)) Bool (forall ((z Int)) (= (hyp_mem u0 z) (and (hyp_mem u1 z) (hyp_mem u2 z)))))
+(define-fun |x_54025| ((u0 Bool_316) (u1 Int) (u2 Int)) Bool (= (= u0 true_316) (= u1 u2)))

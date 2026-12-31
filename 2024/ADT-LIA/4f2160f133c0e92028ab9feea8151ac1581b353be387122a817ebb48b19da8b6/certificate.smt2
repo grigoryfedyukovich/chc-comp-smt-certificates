@@ -1,0 +1,8 @@
+(define-fun |diseqNat_0| ((x0 Nat_0) (x1 Nat_0)) Bool (distinct x0 x1))
+(define-fun |main_0| ((x0 Bool)) Bool (not x0))
+(define-fun |curInt_1| ((x0 Nat_0) (x1 MutInt_0)) Bool (= x0 (curInt_0 x1)))
+(define-fun |not_0| ((x0 Bool) (x1 Bool)) Bool (= x0 (not x1)))
+(define-fun |retInt_1| ((x0 Nat_0) (x1 MutInt_0)) Bool (= x0 (retInt_0 x1)))
+(define-fun |main_1| ((x0 Bool) (x1 Bool)) Bool (= x0 x1))
+(define-fun |justrec_1| ((x0 MutInt_0) (x1 Bool)) Bool (= (curInt_0 x0) (retInt_0 x0)))
+(define-fun |justrec_0| ((x0 MutInt_0)) Bool (= (curInt_0 x0) (retInt_0 x0)))

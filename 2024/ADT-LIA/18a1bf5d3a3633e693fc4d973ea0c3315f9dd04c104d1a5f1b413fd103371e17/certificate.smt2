@@ -1,0 +1,12 @@
+(define-fun nat ((u Int)) Int (ite (> u 0) u 0))
+(define-fun-rec raw ((x list_26)) Int (match x ((nil_26 0) ((cons_26 vv ys) (+ 1 (nat (raw ys)))))))
+(define-fun sizeL ((x list_26)) Int (nat (raw x)))
+(define-fun-rec item ((x list_26) (j Int)) Int (match x ((nil_26 0) ((cons_26 vv ys) (ite (= j 0) vv (item ys (- j 1)))))))
+(define-fun slice ((x list_26) (y list_26) (start Int) (amount Int)) Bool
+(and (= (sizeL x) amount) (forall ((j Int)) (=> (and (<= 0 j) (< j amount)) (= (item x j) (item y (+ j start)))))))
+(define-fun pref ((x list_26) (n Int) (y list_26)) Bool (slice x y 0 (ite (< (nat n) (sizeL y)) (nat n) (sizeL y))))
+(define-fun |len_5| ((a Int) (b list_26)) Bool (= (nat a) (sizeL b)))
+(define-fun |take_6| ((a list_26) (b Int) (c list_26)) Bool (pref a b c))
+(define-fun |x_1366| ((a Int) (b Int) (c Int)) Bool (= (nat a) (nat (- (nat b) (nat c)))))
+(define-fun |diseqlist_26| ((a list_26) (b list_26)) Bool (not (slice a b 0 (sizeL b))))
+(define-fun |x_1369| ((a list_26) (b list_26) (c list_26)) Bool (and (= (sizeL a) (+ (sizeL b) (sizeL c))) (forall ((j Int)) (=> (and (<= 0 j) (< j (sizeL a))) (= (item a j) (ite (< j (sizeL b)) (item b j) (item c (- j (sizeL b)))))))))

@@ -1,0 +1,6 @@
+(define-fun-rec zipped ((xs list_0) (ys list_0)) list_1 (match xs ((nil_0 nil_1) ((cons_0 h t) (ite (= ys nil_0) nil_1 (cons_1 (pair_1 h (head_0 ys)) (ite (= (tail_0 ys) nil_0) nil_1 (zipped t (tail_0 ys)))))))))
+(define-fun resultZip ((xs list_0) (ys list_0)) list_1 (ite (= ys nil_0) nil_1 (zipped xs ys)))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct u0 u1))
+(define-fun |zip_0| ((u0 list_1) (u1 list_0) (u2 list_0)) Bool (= u0 (resultZip u1 u2)))
+(define-fun |diseqpair_0| ((u0 pair_0) (u1 pair_0)) Bool (distinct u0 u1))
+(define-fun |diseqlist_1| ((u0 list_1) (u1 list_1)) Bool (distinct u0 u1))

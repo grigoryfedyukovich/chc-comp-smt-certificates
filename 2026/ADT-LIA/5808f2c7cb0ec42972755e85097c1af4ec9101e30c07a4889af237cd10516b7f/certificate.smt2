@@ -1,0 +1,7 @@
+(define-fun-rec put ((t treeOfInt) (v Int)) treeOfInt (match t ((leaftreeOfInt (nodetreeOfInt v leaftreeOfInt leaftreeOfInt)) ((nodetreeOfInt w l r) (ite (<= v w) (nodetreeOfInt w (put l v) r) (nodetreeOfInt w l (put r v)))))))
+(define-fun-rec buildT ((xs listOfInt) (t treeOfInt)) treeOfInt (match xs ((nillistOfInt t) ((conslistOfInt h r) (put (buildT r t) h)))))
+(define-fun |tinsertall| ((u0 treeOfInt) (u1 listOfInt) (u2 treeOfInt)) Bool (= u2 (buildT u1 u0)))
+(define-fun |adt_equaltrees| ((u0 treeOfInt) (u1 treeOfInt) (u2 Bool)) Bool (= u2 (= u0 u1)))
+(define-fun |append| ((u0 listOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (forall ((t treeOfInt)) (= (buildT u2 t) (buildT u0 (buildT u1 t)))))
+(define-fun |ff| () Bool false)
+(define-fun |tinsert| ((u0 treeOfInt) (u1 Int) (u2 treeOfInt)) Bool (= u2 (put u0 u1)))

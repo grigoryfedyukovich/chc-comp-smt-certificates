@@ -1,0 +1,7 @@
+(define-fun |INV_REC_f^f| ((u0 Int) (u1 Int) (u2 Int) (u3 Int)) Bool (and (= u2 (ite (> u0 0) u0 0)) (= u3 (ite (> u1 0) u1 0))))
+(define-fun |INV_REC_f__2_PRE| ((u0 Int)) Bool true)
+(define-fun |INV_REC_f__2| ((u0 Int) (u1 Int)) Bool (= u1 (ite (> u0 0) u0 0)))
+(define-fun |INV_REC_f^f_PRE| ((u0 Int) (u1 Int)) Bool true)
+(define-fun |INV_REC_f__1| ((u0 Int) (u1 Int)) Bool (= u1 (ite (> u0 0) u0 0)))
+(define-fun |INV_REC_f__1_PRE| ((u0 Int)) Bool true)
+(define-fun |END_QUERY| () Bool false)

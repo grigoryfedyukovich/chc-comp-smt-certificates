@@ -1,0 +1,6 @@
+(define-fun |%main.12| ((a %T) (b %T) (c ~Mut<%T>) (d Bool) (e Bool)) Bool (and (= (~ret<%T> c) (~cur<%T> c)) (= d e)))
+(define-fun |%main.4| ((a %T) (b %T) (c ~Mut<%T>) (d Int) (e Bool)) Bool (and (= (~ret<%T> c) (~cur<%T> c)) (=> e (or (and (distinct d 88) (distinct (%T-0.0 a) 55)) (and (distinct (%T-0.0 b) 66) (distinct (%T-0.0 b) 99))))))
+(define-fun |%main| ((a Bool)) Bool (not a))
+(define-fun |%main.7| ((a %T) (b %T) (c ~Mut<%T>) (d Bool) (e Bool)) Bool (and (= (~ret<%T> c) (~cur<%T> c)) (=> e (or d (and (distinct (%T-0.0 b) 66) (distinct (%T-0.0 b) 99))))))
+(define-fun |%main.9| ((a %T) (b %T) (c ~Mut<%T>) (d Int) (e Bool)) Bool (and (= (~ret<%T> c) (~cur<%T> c)) (=> e (and (distinct d 66) (distinct (%T-0.0 b) 99)))))
+(define-fun |%main.1| ((a %T) (b %T) (c Bool) (d Bool)) Bool (=> (= (%T-0.0 a) 11) (=> (= (%T-0.0 b) 22) (not d))))

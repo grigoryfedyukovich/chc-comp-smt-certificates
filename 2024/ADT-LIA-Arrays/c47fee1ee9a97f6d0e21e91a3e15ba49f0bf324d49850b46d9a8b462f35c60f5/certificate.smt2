@@ -1,0 +1,8 @@
+(define-fun good ((h Heap)(a Int)) Bool (and (<= 0 a) (and (<= a (HeapSize h)) (forall ((i Int)) (=> (<= 1 i) (=> (<= i a) (= (select (HeapContents h) i) (O_node (node (- i 1))))))))))
+(define-fun |inv_main42| ((x0 Heap) (x1 Int) (x2 Int)) Bool false)
+(define-fun |inv_main39| ((x0 Heap) (x1 Int) (x2 Int) (x3 Int)) Bool (and (<= 1 x3) (good x0 x3)))
+(define-fun |inv_main3| ((x0 Heap) (x1 Int)) Bool (and (= (HeapSize x0) 0) (<= 0 x1)))
+(define-fun |inv_main11| ((x0 Heap) (x1 Int) (x2 Int) (x3 Int)) Bool (and (= x3 (HeapSize x0)) (and (<= 0 x2) (and (= x1 (+ x3 x2)) (good x0 x3)))))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |inv_main15| ((x0 Heap) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (= x4 (+ x3 1)) (and (<= 1 x2) (and (= x1 (+ x3 x2)) (and (good x0 x3) (and (= (HeapSize x0) x4) ((_ is O_node) (select (HeapContents x0) x4))))))))
+(define-fun |inv_main33| ((x0 Heap) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (= x2 x1) (and (<= 1 x3) (and (= (+ x3 x4) (+ x1 1)) (and (good x0 x2) (<= x3 x2))))))

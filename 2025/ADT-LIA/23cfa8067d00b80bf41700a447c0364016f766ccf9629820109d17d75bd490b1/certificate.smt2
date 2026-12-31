@@ -1,0 +1,8 @@
+(define-fun vac () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec hyp_fw ((arg listOfInt)) (Seq Int) (match arg (((conslistOfInt f0 f1) (seq.++ (seq.unit f0) (hyp_fw f1))) (nillistOfInt vac))))
+(define-fun-rec hyp_tree ((arg treeOfInt)) (Seq Int) (match arg (((nodetreeOfInt f0 f1 f2) (seq.++ (hyp_tree f1) (seq.unit f0) (hyp_tree f2))) (leaftreeOfInt vac))))
+(define-fun |qrevaflat| ((u0 treeOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (= (hyp_fw u2) (seq.++ (hyp_tree u0) (hyp_fw u1))))
+(define-fun |revflat| ((u0 treeOfInt) (u1 listOfInt)) Bool (= (hyp_fw u1) (hyp_tree u0)))
+(define-fun |adt_new1| ((u0 listOfInt) (u1 listOfInt) (u2 Bool)) Bool (=> (= (hyp_fw u0) (hyp_fw u1)) u2))
+(define-fun |append| ((u0 listOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (= (hyp_fw u2) (seq.++ (hyp_fw u0) (hyp_fw u1))))
+(define-fun |ff| () Bool false)

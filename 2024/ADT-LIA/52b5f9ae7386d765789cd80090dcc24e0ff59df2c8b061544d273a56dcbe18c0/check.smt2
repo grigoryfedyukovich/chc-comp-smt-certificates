@@ -1,0 +1,136 @@
+(set-logic ALL)
+
+(declare-datatypes ((listOfInt 0)) (((conslistOfInt  (headlistOfInt Int) (taillistOfInt listOfInt)) (nillistOfInt ))))
+
+(define-fun-rec count_listOfInt ((a listOfInt)(q Int)) Int (ite ((_ is conslistOfInt) a) (+ (abs (count_listOfInt (taillistOfInt a) q)) (ite (= (headlistOfInt a) q) 1 0)) 0))
+(define-fun |mem| ((x0 Int) (x1 listOfInt) (x2 Bool)) Bool (= x2 (> (abs (count_listOfInt x1 x0)) 0)))
+(define-fun |ff| () Bool false)
+(define-fun |drop| ((x0 Int) (x1 listOfInt) (x2 listOfInt)) Bool (forall ((qv Int)) (<= (abs (count_listOfInt x2 qv)) (abs (count_listOfInt x1 qv)))))
+(push)
+(assert (not (forall ( (A Int) (v_1 listOfInt) (v_2 listOfInt) ) 
+    (=>
+      (and
+        (and true (= v_1 nillistOfInt) (= v_2 nillistOfInt))
+      )
+      (drop A v_1 v_2)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B listOfInt) (v_2 listOfInt) ) 
+    (=>
+      (and
+        (and (= A 0) (= v_2 B))
+      )
+      (drop A B v_2)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A listOfInt) (B Int) (C Int) (D listOfInt) (E listOfInt) (F Int) ) 
+    (=>
+      (and
+        (drop F D E)
+        (and (= A (conslistOfInt C D)) (>= F 0) (= B (+ 1 F)))
+      )
+      (drop B A E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Bool) (v_2 listOfInt) ) 
+    (=>
+      (and
+        (and (not B) (= v_2 nillistOfInt))
+      )
+      (mem A v_2 B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A listOfInt) (B Int) (C listOfInt) (D Bool) ) 
+    (=>
+      (and
+        (and (= D true) (= A (conslistOfInt B C)))
+      )
+      (mem B A D)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A listOfInt) (B Int) (C Int) (D listOfInt) (E Bool) ) 
+    (=>
+      (and
+        (mem B D E)
+        (and (= E true) (= A (conslistOfInt C D)))
+      )
+      (mem B A E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A listOfInt) (B Int) (C Int) (D listOfInt) (E Bool) ) 
+    (=>
+      (and
+        (mem B D E)
+        (and (>= (+ C (* (- 1) B)) 1) (not E) (= A (conslistOfInt C D)))
+      )
+      (mem B A E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A listOfInt) (B Int) (C Int) (D listOfInt) (E Bool) ) 
+    (=>
+      (and
+        (mem B D E)
+        (and (<= (+ C (* (- 1) B)) (- 1)) (not E) (= A (conslistOfInt C D)))
+      )
+      (mem B A E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Bool) (B Bool) (C Int) (D Int) (E listOfInt) (F listOfInt) ) 
+    (=>
+      (and
+        (drop C E F)
+        (mem D F A)
+        (mem D E B)
+        (and (not B) (= A true) (>= C 0))
+      )
+      ff
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (CHC_COMP_UNUSED Bool) ) 
+    (=>
+      (and
+        ff
+        true
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

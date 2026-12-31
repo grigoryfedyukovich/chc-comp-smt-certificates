@@ -1,0 +1,8 @@
+(define-fun-rec upper ((a treeOfInt) (z Int)) Bool (match a ((leaftreeOfInt true) ((nodetreeOfInt x l r) (and (<= x z) (upper l z) (upper r z))))))
+(define-fun-rec lower ((a treeOfInt) (z Int)) Bool (match a ((leaftreeOfInt true) ((nodetreeOfInt x l r) (and (> x z) (lower l z) (lower r z))))))
+(define-fun-rec sortedT ((a treeOfInt)) Bool (match a ((leaftreeOfInt true) ((nodetreeOfInt x l r) (and (upper l x) (lower r x) (sortedT l) (sortedT r))))))
+(define-fun |tallleq| ((u0 treeOfInt) (u1 Int) (u2 Bool)) Bool (= u2 (upper u0 u1)))
+(define-fun |tallgt| ((u0 treeOfInt) (u1 Int) (u2 Bool)) Bool (= u2 (lower u0 u1)))
+(define-fun |tsorted| ((u0 treeOfInt) (u1 Bool)) Bool (= u1 (sortedT u0)))
+(define-fun |ff| () Bool false)
+(define-fun |tinsert| ((u0 treeOfInt) (u1 Int) (u2 treeOfInt)) Bool (and (=> (sortedT u0) (sortedT u2)) (forall ((z Int)) (and (=> (and (<= u1 z) (upper u0 z)) (upper u2 z)) (=> (and (> u1 z) (lower u0 z)) (lower u2 z))))))

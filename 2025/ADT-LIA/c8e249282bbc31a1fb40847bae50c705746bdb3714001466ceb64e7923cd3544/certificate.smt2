@@ -1,0 +1,7 @@
+(define-fun vac () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec hyp_fw ((arg list_217)) (Seq Int) (match arg ((nil_245 vac) ((cons_217 f0 f1) (seq.++ (seq.unit f0) (hyp_fw f1))))))
+(define-fun-rec hyp_tree ((arg Tree_9)) (Seq Int) (match arg (((Node_15 f0 f1 f2) (seq.++ (hyp_tree f0) (seq.unit f1) (hyp_tree f2))) (Nil_246 vac))))
+(define-fun |flatten_11| ((u0 list_217) (u1 Tree_9)) Bool (= (hyp_fw u0) (hyp_tree u1)))
+(define-fun |x_53655| ((u0 list_217) (u1 list_217) (u2 list_217)) Bool (= (hyp_fw u0) (seq.++ (hyp_fw u1) (hyp_fw u2))))
+(define-fun |flatten_10| ((u0 list_217) (u1 Tree_9)) Bool (= (hyp_fw u0) (hyp_tree u1)))
+(define-fun |diseqlist_217| ((u0 list_217) (u1 list_217)) Bool (distinct (hyp_fw u0) (hyp_fw u1)))

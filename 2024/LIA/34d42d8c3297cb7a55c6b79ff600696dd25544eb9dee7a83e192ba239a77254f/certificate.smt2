@@ -1,0 +1,2 @@
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |INV_MAIN_42| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int) (x9 Int) (x10 Int) (x11 Int)) Bool (and (= x0 x8) (= x7 x1) (= x2 x9) (= x5 x6) (distinct x5 0) (distinct x2 0) (=> (= x3 x10) (= x4 x11)) (=> (= x3 (+ x0 (- 1))) (= x4 x5)) (=> (= x3 (+ x1 (- 1))) (= x4 x5)) (=> (= x10 (+ x0 (- 1))) (= x11 x5)) (=> (= x10 (+ x1 (- 1))) (= x11 x5))))

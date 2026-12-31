@@ -1,0 +1,7 @@
+(define-fun-rec prefixok ((arg list_117) (ys list_117)) Bool (match arg ((nil_130 true) ((cons_117 f0 f1) (and (distinct ys nil_130) (= f0 (head_234 ys)) (prefixok f1 (tail_234 ys)))))))
+(define-fun-rec relaxed ((arg list_117) (ys list_117)) Bool (match arg ((nil_130 true) ((cons_117 f0 f1) (or (= f1 nil_130) (and (distinct ys nil_130) (ite (= f0 (head_234 ys)) (relaxed f1 (tail_234 ys)) (prefixok f1 ys))))))))
+(define-fun-rec cat ((arg list_117) (ys list_117)) list_117 (match arg ((nil_130 ys) ((cons_117 f0 f1) (cons_117 f0 (cat f1 ys))))))
+(define-fun |isRelaxedPrefix_1| ((u0 Bool_163) (u1 list_117) (u2 list_117)) Bool (=> (relaxed u1 u2) (= u0 true_163)))
+(define-fun |x_25339| ((u0 list_117) (u1 list_117) (u2 list_117)) Bool (and (= u0 (cat u1 u2)) (prefixok u1 u0) (forall ((v It_1)) (relaxed (cons_117 v u1) u0)) (forall ((x list_117)) (=> (relaxed x u2) (relaxed (cat u1 x) u0)))))
+(define-fun |isPrefix_1| ((u0 Bool_163) (u1 list_117) (u2 list_117)) Bool (=> (prefixok u1 u2) (= u0 true_163)))
+(define-fun |diseqIt_1| ((u0 It_1) (u1 It_1)) Bool (distinct u0 u1))

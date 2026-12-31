@@ -1,0 +1,406 @@
+(set-logic ALL)
+
+
+(declare-fun |funcmainStart__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT2__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT5__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT8__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT1__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT4__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT6__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT3__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcNT10__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |realizable| ( ) Bool)
+(declare-fun |funcNT7__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+(declare-fun |funcStart__syn| ( (Array Int Int) Int Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool Bool (Array Int Int) Int Bool Bool Bool Bool Bool Bool ) Bool)
+
+(define-fun inst1 ( (A Int) (B (Array Int Int)) (C Bool) (D Bool) (E Bool) (F Bool) (G Bool) (H Bool) (I (Array Int Int)) (J Int) (K (Array Int Int)) (L Int) (M Bool) (N Bool) (O Bool) (P Bool) (Q Bool) (R Bool) (S Bool) (T Bool) (U Bool) (V Bool) (W Bool) (X Bool) (Y Bool) (Z Bool) (A1 Bool) (B1 Bool) (C1 Bool) (D1 Bool) (E1 Bool) (F1 Bool) (G1 Bool) (H1 Bool) (I1 Bool) (J1 Bool) (K1 Bool) (L1 Bool) (M1 Bool) (v_39 Bool) (v_40 Bool) (v_41 Bool) (v_42 Bool) (v_43 Bool) (v_44 Bool) (v_45 Bool) (v_46 Bool) (v_47 Bool) (v_48 Bool) (v_49 Bool) (v_50 Bool) ) Bool (=>
+      (and
+        (funcStart__syn B
+                A
+                O
+                X
+                G1
+                N
+                Q
+                R
+                S
+                T
+                U
+                W
+                Z
+                A1
+                B1
+                C1
+                D1
+                F1
+                I1
+                J1
+                K1
+                L1
+                M1
+                K
+                L
+                M
+                P
+                V
+                Y
+                E1
+                H1)
+        (and (= B (store I J 0))
+     (= C (ite G1 H1 I1))
+     (= D (ite G1 E1 F1))
+     (= E (ite X Y Z))
+     (= F (ite X V W))
+     (= G (ite O P Q))
+     (= H (ite O M N))
+     (= A (+ 1 J))
+     (= v_39 R)
+     (= v_40 S)
+     (= v_41 T)
+     (= v_42 U)
+     (= v_43 A1)
+     (= v_44 B1)
+     (= v_45 C1)
+     (= v_46 D1)
+     (= v_47 J1)
+     (= v_48 K1)
+     (= v_49 L1)
+     (= v_50 M1))
+      )
+      (funcmainStart__syn
+  I
+  J
+  O
+  X
+  G1
+  N
+  Q
+  R
+  S
+  T
+  U
+  W
+  Z
+  A1
+  B1
+  C1
+  D1
+  F1
+  I1
+  J1
+  K1
+  L1
+  M1
+  K
+  L
+  H
+  G
+  v_39
+  v_40
+  v_41
+  v_42
+  F
+  E
+  v_43
+  v_44
+  v_45
+  v_46
+  D
+  C
+  v_47
+  v_48
+  v_49
+  v_50)
+    )
+  )
+(define-fun inst30 ( (A Int) (B (Array Int Int)) (C Bool) (D Bool) (E Bool) (F Bool) (G Bool) (H Bool) (I (Array Int Int)) (J Int) (K Bool) (L Bool) (M Bool) (N Bool) (O Bool) (P Bool) (Q (Array Int Int)) (R Int) (S Bool) (T Bool) (U Bool) (V Bool) (W Bool) (X Bool) (Y Bool) (Z Bool) (A1 Bool) (B1 Bool) (C1 Bool) (D1 Bool) (E1 Bool) (F1 Bool) (G1 Bool) (H1 Bool) (I1 Bool) (J1 Bool) (K1 Bool) (L1 Bool) (M1 Bool) (N1 (Array Int Int)) (O1 Int) (v_41 Bool) (v_42 Bool) (v_43 Bool) (v_44 Bool) (v_45 Bool) (v_46 Bool) ) Bool (=>
+      (and
+        (funcNT1__syn I
+              J
+              S
+              T
+              U
+              V
+              W
+              X
+              Y
+              Z
+              A1
+              B1
+              C1
+              D1
+              E1
+              F1
+              G1
+              H1
+              I1
+              J1
+              K1
+              L1
+              M1
+              N1
+              O1
+              K
+              L
+              M
+              N
+              O
+              P)
+        (funcNT1__syn B
+              A
+              S
+              T
+              U
+              V
+              W
+              X
+              Y
+              Z
+              A1
+              B1
+              C1
+              D1
+              E1
+              F1
+              G1
+              H1
+              I1
+              J1
+              K1
+              L1
+              M1
+              I
+              J
+              C
+              D
+              E
+              F
+              G
+              H)
+        (and (= B (store Q R 10))
+     (= A (+ 1 R))
+     (= v_41 true)
+     (= v_42 true)
+     (= v_43 true)
+     (= v_44 true)
+     (= v_45 true)
+     (= v_46 true))
+      )
+      (funcStart__syn Q
+                R
+                S
+                T
+                U
+                V
+                W
+                X
+                Y
+                Z
+                A1
+                B1
+                C1
+                D1
+                E1
+                F1
+                G1
+                H1
+                I1
+                J1
+                K1
+                L1
+                M1
+                N1
+                O1
+                v_41
+                v_42
+                v_43
+                v_44
+                v_45
+                v_46)
+    )
+  )
+(define-fun inst50 ( (A (Array Int Int)) (B Int) (C Bool) (D Bool) (E Bool) (F Bool) (G Bool) (H Bool) (I Bool) (J Bool) (K Bool) (L Bool) (M Bool) (N Bool) (O Bool) (P Bool) (Q Bool) (R (Array Int Int)) (S Int) (T Bool) (U Bool) (V Bool) (W Bool) (X Bool) (Y Bool) (v_25 Bool) (v_26 Bool) (v_27 Bool) (v_28 Bool) (v_29 Bool) (v_30 Bool) ) Bool (=>
+      (and
+        (and (= (store A B 24) R)
+     (= B (+ (- 1) S))
+     (= v_25 T)
+     (= v_26 U)
+     (= v_27 V)
+     (= v_28 W)
+     (= v_29 X)
+     (= v_30 Y))
+      )
+      (funcNT1__syn A
+              B
+              C
+              D
+              E
+              F
+              G
+              H
+              I
+              T
+              U
+              J
+              K
+              L
+              M
+              V
+              W
+              N
+              O
+              P
+              Q
+              X
+              Y
+              R
+              S
+              v_25
+              v_26
+              v_27
+              v_28
+              v_29
+              v_30)
+    )
+  )
+(define-fun inst52 ( (A (Array Int Int)) (B Int) (C Bool) (D Bool) (E Bool) (F Bool) (G Bool) (H Bool) (I Bool) (J Bool) (K Bool) (L Bool) (M Bool) (N Bool) (O Bool) (P Bool) (Q Bool) (R Bool) (S Bool) (T Bool) (U Bool) (V Bool) (W Bool) (X (Array Int Int)) (Y Int) (v_25 Bool) (v_26 Bool) (v_27 Bool) (v_28 Bool) (v_29 Bool) (v_30 Bool) ) Bool (=>
+      (and
+        (and (= (store A B 28) X)
+     (= B (+ (- 1) Y))
+     (= v_25 false)
+     (= v_26 false)
+     (= v_27 false)
+     (= v_28 false)
+     (= v_29 false)
+     (= v_30 false))
+      )
+      (funcNT1__syn A
+              B
+              C
+              D
+              E
+              F
+              G
+              H
+              I
+              J
+              K
+              L
+              M
+              N
+              O
+              P
+              Q
+              R
+              S
+              T
+              U
+              V
+              W
+              X
+              Y
+              v_25
+              v_26
+              v_27
+              v_28
+              v_29
+              v_30)
+    )
+  )
+(define-fun inst61 ( (A Bool) (B Bool) (C Bool) (D Bool) (E Bool) (F Bool) (G Bool) (H Bool) (I Bool) (J (Array Int Int)) (K (Array Int Int)) (L Int) (M Bool) (N Bool) (O Bool) (P Bool) (Q Bool) (R Bool) (S Bool) (T Bool) (U Bool) (V Bool) (W Bool) (X Bool) (Y Bool) (Z Bool) (A1 Bool) (B1 Bool) (C1 Bool) (D1 Bool) (E1 Bool) (F1 Bool) (G1 Bool) (H1 Bool) (I1 Bool) (J1 Bool) (v_36 Int) (v_37 Bool) (v_38 Bool) (v_39 Bool) (v_40 Bool) (v_41 Bool) (v_42 Bool) (v_43 Bool) (v_44 Bool) (v_45 Bool) (v_46 Bool) (v_47 Bool) (v_48 Bool) (v_49 Bool) (v_50 Bool) (v_51 Bool) (v_52 Bool) (v_53 Bool) (v_54 Bool) (v_55 Bool) (v_56 Bool) (v_57 Bool) ) Bool (=>
+      (and
+        (funcmainStart__syn
+  J
+  v_36
+  v_37
+  v_38
+  v_39
+  v_40
+  v_41
+  v_42
+  v_43
+  v_44
+  v_45
+  v_46
+  v_47
+  v_48
+  v_49
+  v_50
+  v_51
+  v_52
+  v_53
+  v_54
+  v_55
+  v_56
+  v_57
+  K
+  L
+  I
+  N
+  H
+  Q
+  G
+  T
+  F
+  V
+  E
+  Y
+  D
+  B1
+  C
+  D1
+  B
+  G1
+  A
+  J1)
+        (and (= 0 v_36)
+     (= v_37 true)
+     (= v_38 true)
+     (= v_39 true)
+     (= v_40 true)
+     (= v_41 false)
+     (= v_42 false)
+     (= v_43 false)
+     (= v_44 false)
+     (= v_45 false)
+     (= v_46 true)
+     (= v_47 false)
+     (= v_48 false)
+     (= v_49 false)
+     (= v_50 false)
+     (= v_51 false)
+     (= v_52 true)
+     (= v_53 false)
+     (= v_54 true)
+     (= v_55 false)
+     (= v_56 false)
+     (= v_57 false)
+     (= B (ite G1 E1 F1))
+     (= C (or (not D1) C1))
+     (= D (ite B1 Z A1))
+     (= E (ite Y W X))
+     (= F (or (not V) U))
+     (= G (ite T R S))
+     (= H (ite Q O P))
+     (= I (and N M))
+     (= A (ite J1 H1 I1)))
+      )
+      realizable
+    )
+  )
+(define-fun inst62 ( (CHC_COMP_UNUSED Bool) ) Bool (=>
+      (and
+        realizable
+        true
+      )
+      false
+    )
+  )
+(assert (inst52 (store (store (store ((as const (Array Int Int)) 5) 2 24) 1 10) 0 0) 3 true true true true false false false false false true false false false false false true false true false false false (store (store (store (store ((as const (Array Int Int)) 5) 2 24) 1 10) 0 0) 3 28) 4 false false false false false false))
+(assert (inst50 (store (store ((as const (Array Int Int)) 5) 0 0) 1 10) 2 true true true true false false false true false false false true false true false (store (store (store ((as const (Array Int Int)) 5) 2 24) 1 10) 0 0) 3 false false false false false false false false false false false false))
+(assert (inst30 2 (store (store ((as const (Array Int Int)) 5) 0 0) 1 10) false false false false false false (store (store (store ((as const (Array Int Int)) 5) 2 24) 1 10) 0 0) 3 false false false false false false (store ((as const (Array Int Int)) 5) 0 0) 1 true true true true false false false false false true false false false false false true false true false false false (store (store (store (store ((as const (Array Int Int)) 5) 2 24) 1 10) 0 0) 3 28) 4 true true true true true true))
+(assert (inst1 1 (store ((as const (Array Int Int)) 5) 0 0) true true true true true true ((as const (Array Int Int)) 5) 0 (store (store (store (store ((as const (Array Int Int)) 5) 2 24) 1 10) 0 0) 3 28) 4 true true true true false false false false false true true true true false false false false false true true true true false true false false false false false false false false false false false true false false false))
+(assert (inst61 false true true false false true false false true ((as const (Array Int Int)) 5) (store (store (store (store ((as const (Array Int Int)) 5) 2 24) 1 10) 0 0) 3 28) 4 true true false false false false false false true true false false false false false false true true false true false false false false 0 true true true true false false false false false true false false false false false true false true false false false))
+(assert (inst62 false))
+(check-sat)

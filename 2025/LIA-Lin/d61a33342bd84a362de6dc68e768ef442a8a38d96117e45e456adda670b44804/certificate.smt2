@@ -1,0 +1,7 @@
+(define-fun-rec digits ((u Int)) Int (ite (<= u 0) 0 (+ 1 (digits (div u 10)))))
+(define-fun inv_main9 ((a Int)(b Int)(c Int)(d Int)(e Int)(f Int)(g Int)) Bool (= (+ b (digits c)) (ite (= f 0) g (+ e (digits (div d 10))))))
+(define-fun inv_main26 ((a Int)(b Int)(c Int)(d Int)(e Int)(f Int)(g Int)) Bool (= b g))
+(define-fun inv_main11 ((a Int)(b Int)(c Int)(d Int)(e Int)(f Int)(g Int)) Bool (and (> c 0) (= (+ b (digits c)) (ite (= f 0) g (+ e (digits (div d 10)))))))
+(define-fun CHC_COMP_FALSE () Bool (forall ((w Int)) (> w 0)))
+(define-fun inv_main10 ((a Int)(b Int)(c Int)(d Int)(e Int)(f Int)(g Int)) Bool (and (<= c 0) (= (+ b (digits c)) (ite (= f 0) g (+ e (digits (div d 10)))))))
+(define-fun inv_main4 ((a Int)(b Int)) Bool (= b 1))

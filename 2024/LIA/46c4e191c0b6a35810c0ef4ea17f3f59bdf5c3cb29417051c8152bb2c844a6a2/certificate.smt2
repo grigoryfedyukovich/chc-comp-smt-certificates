@@ -1,0 +1,5 @@
+(define-fun |NT1| ((x0 Int) (x1 Int)) Bool (and (not (= x0 2)) (not (>= x0 7)) (not (= x0 (- 5))) (or (not (<= x1 13)) (not (>= x1 2))) (not (>= x1 19))))
+(define-fun |NT3| ((x0 Int) (x1 Int)) Bool (not (= x1 20)))
+(define-fun |NT7| ((x0 Bool) (x1 Bool)) Bool true)
+(define-fun |NT4| ((x0 Bool) (x1 Bool)) Bool true)
+(define-fun |Start| ((x0 Int) (x1 Int)) Bool (not (= x1 20)))

@@ -1,0 +1,8 @@
+(define-fun-rec hyp_bag_list_130 ((arg list_130) (z Int)) Int (match arg ((nil_144 0) ((cons_130 f0 f1) (+ (ite (= z f0) 1 0) (hyp_bag_list_130 f1 z))))))
+(define-fun-rec hyp_bag_pair_50 ((arg pair_50) (z Int)) Int (match arg (((pair_51 f0 f1) (hyp_bag_list_130 f1 z)))))
+(define-fun |bubble_3| ((u0 pair_50) (u1 list_130)) Bool (forall ((z Int)) (= (hyp_bag_pair_50 u0 z) (hyp_bag_list_130 u1 z))))
+(define-fun |count_20| ((u0 Int) (u1 Int) (u2 list_130)) Bool (= u0 (hyp_bag_list_130 u2 u1)))
+(define-fun |gt_186| ((u0 Int) (u1 Int)) Bool true)
+(define-fun |le_184| ((u0 Int) (u1 Int)) Bool true)
+(define-fun |bubsort_3| ((u0 list_130) (u1 list_130)) Bool (forall ((z Int)) (= (hyp_bag_list_130 u0 z) (hyp_bag_list_130 u1 z))))
+(define-fun |add_197| ((u0 Int) (u1 Int) (u2 Int)) Bool (= u0 (+ u1 u2)))

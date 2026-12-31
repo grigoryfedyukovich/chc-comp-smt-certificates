@@ -1,0 +1,5 @@
+(define-fun |main@entry| ((a Int) (b Int)) Bool (forall ((k Int)) (= k k)))
+(define-fun |main@precall.split| () Bool (forall ((k Int)) (> k 0)))
+(define-fun |main@.lr.ph| ((a Int) (b Int) (c Int) (d Int) (e Bool) (f Int) (g (Array Int Int))) Bool (and e (>= f 1) (<= f c) (forall ((k Int)) (! (=> (and (< a k) (< k (+ a (* 4 c))) (= (mod (- k a) 4) 0)) (<= (select g (- k 4)) (select g k))) :pattern ((select g k)))) (=> (< f c) (and (<= (select g (+ a (* 4 (- c 1)))) (select g (+ a (* 4 c)))) (= (select g (+ a (* 4 f))) (select g (+ a (* 4 (+ f 1))))) (<= b (select g (+ a (* 4 f))))))))
+(define-fun |main@.lr.ph9| ((a Int) (b (Array Int Int)) (c Int) (d Int) (e Int) (f Bool)) Bool (and (>= d 1) f (forall ((k Int)) (! (=> (and (< a k) (< k (+ a (* 4 d))) (= (mod (- k a) 4) 0)) (<= (select b (- k 4)) (select b k))) :pattern ((select b k))))))
+(define-fun |main@postcall| ((a Int) (b Bool) (c Int) (d Int) (e (Array Int Int)) (f Int)) Bool (and (not b) (>= c 1) (>= d 0) (= f (select e (+ a (* 4 c)))) (forall ((k Int)) (! (=> (and (< a k) (< k (+ a (* 4 d))) (= (mod (- k a) 4) 0)) (<= (select e (- k 4)) (select e k))) :pattern ((select e k))))))

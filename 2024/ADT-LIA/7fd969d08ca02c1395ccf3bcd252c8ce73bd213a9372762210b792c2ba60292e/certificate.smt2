@@ -1,0 +1,6 @@
+(define-fun-rec sz_list_2 ((a list_2)) Int (ite ((_ is nil_2) a) 0 (+ 1 (abs (sz_list_2 (tail_2 a))))))
+(define-fun-rec sz_list_3 ((a list_3)) Int (ite ((_ is nil_3) a) 0 (+ 1 (abs (sz_list_3 (tail_3 a))))))
+(define-fun |diseqNat_0| ((x0 Nat_0) (x1 Nat_0)) Bool true)
+(define-fun |diseqpair_1| ((x0 pair_2) (x1 pair_2)) Bool true)
+(define-fun |zip_1| ((x0 list_2) (x1 list_3) (x2 list_0)) Bool (<= (abs (sz_list_2 x0)) (abs (sz_list_3 x1))))
+(define-fun |diseqlist_2| ((x0 list_2) (x1 list_2)) Bool (> (+ (abs (sz_list_2 x0)) (abs (sz_list_2 x1))) 0))

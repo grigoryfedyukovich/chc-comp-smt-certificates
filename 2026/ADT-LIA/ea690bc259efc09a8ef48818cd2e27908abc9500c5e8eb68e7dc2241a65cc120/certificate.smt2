@@ -1,0 +1,5 @@
+(define-fun-rec hyp_bin ((arg Bin_11)) Int (match arg ((One_12 1) ((ZeroAnd_11 f0) (+ 0 (* 2 (+ 1 (abs (- (hyp_bin f0) 1)))))) ((OneAnd_11 f0) (+ 1 (* 2 (+ 1 (abs (- (hyp_bin f0) 1)))))))))
+(define-fun |plus_100| ((u0 Bin_11) (u1 Bin_11) (u2 Bin_11)) Bool (= (+ 1 (abs (- (hyp_bin u0) 1))) (+ (+ 1 (abs (- (hyp_bin u1) 1))) (+ 1 (abs (- (hyp_bin u2) 1))))))
+(define-fun |s_348| ((u0 Bin_11) (u1 Bin_11)) Bool (= (+ 1 (abs (- (hyp_bin u0) 1))) (+ (+ 1 (abs (- (hyp_bin u1) 1))) 1)))
+(define-fun |times_24| ((u0 Bin_11) (u1 Bin_11) (u2 Bin_11)) Bool (= (+ 1 (abs (- (hyp_bin u0) 1))) (* (+ 1 (abs (- (hyp_bin u1) 1))) (+ 1 (abs (- (hyp_bin u2) 1))))))
+(define-fun |diseqBin_11| ((u0 Bin_11) (u1 Bin_11)) Bool (distinct (+ 1 (abs (- (hyp_bin u0) 1))) (+ 1 (abs (- (hyp_bin u1) 1)))))

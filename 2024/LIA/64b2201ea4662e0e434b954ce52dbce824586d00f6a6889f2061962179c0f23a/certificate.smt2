@@ -1,0 +1,8 @@
+(define-fun |bin_without_checking_1089$unknown:26| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool true)
+(define-fun |main_1033$unknown:37| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int)) Bool true)
+(define-fun |bin_1030$unknown:18| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool true)
+(define-fun |bin_without_checking_1089$unknown:27| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool true)
+(define-fun |bin_1030$unknown:9| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool true)
+(define-fun |bin_1030$unknown:17| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (>= (+ x0 (* (- 1) x1)) 0)) (not (<= x0 (- 1)))))
+(define-fun |bin_1030$unknown:8| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool true)
+(define-fun |fail$unknown:30| ((x0 Int)) Bool false)

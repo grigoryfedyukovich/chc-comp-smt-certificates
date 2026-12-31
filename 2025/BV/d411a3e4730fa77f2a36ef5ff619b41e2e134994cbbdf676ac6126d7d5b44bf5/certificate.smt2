@@ -1,0 +1,4 @@
+(define-fun REC__f ((x!0 (_ BitVec 32)) (x!1 (_ BitVec 32))) Bool true)
+(define-fun REC_f_ ((x!0 (_ BitVec 32)) (x!1 (_ BitVec 32))) Bool true)
+(define-fun CHC_COMP_FALSE () Bool (let ((a!1 (exists ((x!1 (_ BitVec 32)) (x!2 (_ BitVec 32))) (! (let ((a!1 (not (bvsle #x00000000 (bvadd #x0000006f (bvmul #xffffffff x!2)))))) (and a!1 (not (bvsle #x00000000 (bvadd #xffffff90 x!2))) (not (= x!1 (bvadd #xffffffeb x!2))))) :weight 0))) (a!2 (exists ((x!1 (_ BitVec 32)) (x!2 (_ BitVec 32))) (! (and (bvsle #x00000000 (bvadd #x0000006f (bvmul #xffffffff x!2))) (bvsle #x00000000 (bvadd #xffffff90 x!2)) (not (= x!2 (bvadd #x00000015 x!1)))) :weight 0)))) (or a!1 a!2)))
+(define-fun REC_f_f ((x!0 (_ BitVec 32)) (x!1 (_ BitVec 32)) (x!2 (_ BitVec 32)) (x!3 (_ BitVec 32))) Bool (or (not (= x!2 x!0)) (= x!1 x!3)))

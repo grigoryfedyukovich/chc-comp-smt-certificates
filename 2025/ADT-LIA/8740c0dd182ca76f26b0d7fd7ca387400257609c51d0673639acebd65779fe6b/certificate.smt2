@@ -1,0 +1,7 @@
+(define-fun-rec hyp_mem ((arg list_104) (z Int)) Bool (match arg ((nil_114 false) ((cons_104 f0 f1) (or (= f0 z) (hyp_mem f1 z))))))
+(define-fun-rec hyp_tree ((arg Tree_4) (z Int)) Bool (match arg (((Node_5 f0 f1 f2) (or (= f1 z) (hyp_tree f0 z) (hyp_tree f2 z))) (Nil_115 false))))
+(define-fun |x_21349| ((u0 list_104) (u1 list_104) (u2 list_104)) Bool (forall ((z Int)) (= (hyp_mem u0 z) (or (hyp_mem u1 z) (hyp_mem u2 z)))))
+(define-fun |swap_0| ((u0 Tree_4) (u1 Int) (u2 Int) (u3 Tree_4)) Bool (and (=> (hyp_tree u3 u1) (hyp_tree u0 u2)) (=> (hyp_tree u3 u2) (hyp_tree u0 u1))))
+(define-fun |elem_8| ((u0 Bool_141) (u1 Int) (u2 list_104)) Bool (= (= u0 true_141) (hyp_mem u2 u1)))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |flatten_4| ((u0 list_104) (u1 Tree_4)) Bool (forall ((z Int)) (= (hyp_mem u0 z) (hyp_tree u1 z))))

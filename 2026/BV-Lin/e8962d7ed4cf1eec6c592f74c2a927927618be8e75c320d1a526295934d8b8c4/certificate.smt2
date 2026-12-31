@@ -1,0 +1,1 @@
+(define-fun |state| ((a Bool) (b Bool) (c Bool) (d Bool) (e (_ BitVec 32)) (f (_ BitVec 32)) (g (_ BitVec 32)) (h (_ BitVec 32)) (i (_ BitVec 32)) (j (_ BitVec 32)) (k (_ BitVec 32))) Bool (or (and (not a) (not b) (not c) (not d) true) (and a (not b) (not c) (not d) (and (bvsgt k #x00000001) (bvsgt j k) (= g i) (bvsge g #x00000000) (= k (bvadd f #x00000002)) (bvsle g f)))))

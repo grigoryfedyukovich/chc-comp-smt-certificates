@@ -1,0 +1,8 @@
+(define-fun emptyWord () (Seq Nat_0) (as seq.empty (Seq Nat_0)))
+(define-fun-rec word ((xs list_0)) (Seq Nat_0) (match xs ((nil_0 emptyWord) ((cons_0 h t) (seq.++ (seq.unit h) (word t))))))
+(define-fun-rec inorder ((xs Tree_0)) (Seq Nat_0) (match xs (((Node_0 l h r) (seq.++ (inorder l) (seq.unit h) (inorder r))) (Nil_1 emptyWord))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct u0 u1))
+(define-fun |x_1| ((u0 list_0) (u1 list_0) (u2 list_0)) Bool (= (word u0) (seq.++ (word u1) (word u2))))
+(define-fun |diseqlist_0| ((u0 list_0) (u1 list_0)) Bool (distinct (word u0) (word u1)))
+(define-fun |flatten_1| ((u0 list_0) (u1 Tree_0)) Bool (= (word u0) (inorder u1)))
+(define-fun |flatten_0| ((u0 list_0) (u1 Tree_0) (u2 list_0)) Bool (= (word u0) (seq.++ (inorder u1) (word u2))))

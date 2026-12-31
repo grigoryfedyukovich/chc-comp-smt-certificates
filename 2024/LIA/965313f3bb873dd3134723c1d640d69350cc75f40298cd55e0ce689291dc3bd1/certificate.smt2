@@ -1,0 +1,5 @@
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |main@entry| () Bool true)
+(define-fun |sum@.split| ((x0 Int) (x1 Int) (x2 Int)) Bool (= x0 (+ x1 x2)))
+(define-fun |sum| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Int) (x4 Int) (x5 Int)) Bool (=> (and x0 (not x1) (not x2)) (= x5 (+ x3 x4))))
+(define-fun |sum@_call| ((x0 Int) (x1 Int)) Bool true)

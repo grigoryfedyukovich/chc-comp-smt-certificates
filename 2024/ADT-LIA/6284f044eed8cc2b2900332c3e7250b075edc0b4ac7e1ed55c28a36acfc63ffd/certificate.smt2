@@ -1,0 +1,5 @@
+(define-fun-rec sz_list_49 ((a list_49)) Int (ite ((_ is nil_49) a) 0 (+ 1 (abs (sz_list_49 (tail_98 a))))))
+(define-fun |sort_1| ((x0 list_49) (x1 list_49)) Bool (= (abs (sz_list_49 x0)) (abs (sz_list_49 x1))))
+(define-fun |x_2883| ((x0 Bool_54) (x1 Int) (x2 Int)) Bool true)
+(define-fun |len_9| ((x0 Int) (x1 list_49)) Bool (= x0 (abs (sz_list_49 x1))))
+(define-fun |insort_2| ((x0 list_49) (x1 Int) (x2 list_49)) Bool (= (abs (sz_list_49 x0)) (+ (abs (sz_list_49 x2)) 1)))

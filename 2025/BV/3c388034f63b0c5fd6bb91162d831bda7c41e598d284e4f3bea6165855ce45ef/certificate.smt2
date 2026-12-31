@@ -1,0 +1,1 @@
+(define-fun state ((x!0 Bool) (x!1 Bool) (x!2 Bool) (x!3 (_ BitVec 32)) (x!4 (_ BitVec 32)) (x!5 (_ BitVec 32)) (x!6 (_ BitVec 32)) (x!7 (_ BitVec 32)) (x!8 (_ BitVec 32)) (x!9 (_ BitVec 32)) (x!10 (_ BitVec 32))) Bool (or (not x!1) (not x!2)))

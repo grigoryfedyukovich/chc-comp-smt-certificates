@@ -1,0 +1,1 @@
+{"index_base":1,"source_sha256":"a8991e17d06747e97dd14c1d75aca6ad7baf6c1bdceaac53bb1a4d4876d09112","fields":["source_assertion","ordered_arguments_smtlib"],"instances":[[6,"(0 0 (- 1) 1 1 (- 1))"],[25,"(0 0 0)"],[8,"((- 1) 1 (- 2) 2 2 (- 2))"],[27,"(0 0 1 (- 1) 0)"],[9,"((- 1) 1 2 2 (- 2) 0 (- 2))"],[33,"(false)"]]}

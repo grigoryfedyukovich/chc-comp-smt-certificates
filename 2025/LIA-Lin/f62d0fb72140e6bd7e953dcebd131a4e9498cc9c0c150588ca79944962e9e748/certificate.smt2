@@ -1,0 +1,5 @@
+(define-fun |inv_main26| ((u0 Int) (u1 Int) (u2 Int)) Bool (= u1 u2))
+(define-fun |inv_main13| ((u0 Int) (u1 Int) (u2 Int) (u3 Int)) Bool (and (= u0 u1) (and (>= u3 (ite (< u1 0) u1 0)) (= (+ u2 (* u1 (ite (> u3 0) u3 0))) (ite (>= u1 0) (* u1 u1) 0)))))
+(define-fun |inv_main3| ((u0 Int)) Bool true)
+(define-fun |inv_main22| ((u0 Int) (u1 Int) (u2 Int) (u3 Int) (u4 Int)) Bool (and (= u0 u2) (= u1 (ite (>= u0 0) (* u0 u0) 0)) (and (>= u4 (ite (< u2 0) u2 0)) (= (+ u3 (* u2 (ite (> u4 0) u4 0))) (ite (>= u2 0) (* u2 u2) 0)))))
+(define-fun |inv_main8| ((u0 Int) (u1 Int) (u2 Int) (u3 Int)) Bool (= u0 u1))

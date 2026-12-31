@@ -1,0 +1,5 @@
+(define-fun-rec mag ((x Nat_0)) Int (match x ((zero_0 0) ((succ_0 u) (+ 1 (abs (mag u)))))))
+(define-fun |diseqNat_0| ((a Nat_0) (b Nat_0)) Bool (distinct (abs (mag a)) (abs (mag b))))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |altmul_0| ((a Nat_0) (b Nat_0) (c Nat_0)) Bool (= (abs (mag a)) (* (abs (mag b)) (abs (mag c)))))
+(define-fun |plus_0| ((a Nat_0) (b Nat_0) (c Nat_0)) Bool (= (abs (mag a)) (+ (abs (mag b)) (abs (mag c)))))

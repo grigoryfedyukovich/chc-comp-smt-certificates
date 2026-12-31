@@ -1,0 +1,7 @@
+(define-fun-rec hyp_nat ((arg Nat_0)) Int (match arg ((Z_0 0) ((S_0 f0) (+ 1 (abs (hyp_nat f0)))))))
+(define-fun-rec hyp_bag_list_0 ((arg list_0) (z Int)) Int (match arg ((nil_0 0) ((cons_0 f0 f1) (+ (ite (= z (abs (hyp_nat f0))) 1 0) (hyp_bag_list_0 f1 z))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (abs (hyp_nat u0)) (abs (hyp_nat u1))))
+(define-fun |x_0| ((u0 Bool_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (= u0 true_0) (= (abs (hyp_nat u1)) (abs (hyp_nat u2)))))
+(define-fun |diseqBool_0| ((u0 Bool_0) (u1 Bool_0)) Bool (distinct u0 u1))
+(define-fun |count_0| ((u0 Nat_0) (u1 Nat_0) (u2 list_0)) Bool (= (abs (hyp_nat u0)) (hyp_bag_list_0 u2 (abs (hyp_nat u1)))))
+(define-fun |x_4| ((u0 list_0) (u1 list_0) (u2 list_0)) Bool (forall ((z Int)) (= (hyp_bag_list_0 u0 z) (+ (hyp_bag_list_0 u1 z) (hyp_bag_list_0 u2 z)))))

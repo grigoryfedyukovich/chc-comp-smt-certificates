@@ -1,0 +1,8 @@
+(define-fun live ((a (Array Int Int))(p Int)(i Int)) Bool (and (>= i 0) (forall ((j Int)) (=> (and (<= 0 j) (< j i)) (distinct (select a (+ p j)) 0)))))
+(define-fun lastAt ((a (Array Int Int))(p Int)(i Int)) Bool (and (live a p i) (= (select a (+ p i)) 0)))
+(define-fun-rec total ((a (Array Int Int))(p Int)(i Int)) Int (ite (<= i 0) 0 (+ (total a p (- i 1)) (ite (= (select a (+ p (- i 1))) 65) 1 0) (ite (= (select a (+ p (- i 1))) 97) 1 0))))
+(define-fun |main@.preheader2| ((p Int) (a (Array Int Int)) (f Int) (x Int) (i Int) (c Int) (n Int)) Bool (and (= f (select a p)) (distinct f 0) (= x (select a (+ p i))) (lastAt a p n) (<= 0 i) (< i n) (= c (total a p i))))
+(define-fun |main@_bb| ((p Int) (a (Array Int Int)) (f Int) (x Int) (i Int)) Bool (and (= f (select a p)) (= x (select a (+ p i))) (live a p i)))
+(define-fun |main@precall.split| () Bool false)
+(define-fun |main@.preheader| ((s Int) (x Int) (c Int) (i Int) (p Int) (a (Array Int Int))) Bool (and (forall ((n Int)) (=> (lastAt a p n) (= s (total a p n)))) (= x (select a (+ p i))) (live a p i) (distinct x 0) (= c (total a p i))))
+(define-fun |main@entry| ((v Int)) Bool true)

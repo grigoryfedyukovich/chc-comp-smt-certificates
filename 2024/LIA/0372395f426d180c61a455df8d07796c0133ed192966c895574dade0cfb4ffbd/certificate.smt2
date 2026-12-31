@@ -1,0 +1,5 @@
+(define-fun |INV_42_PRE| ((x0 Int) (x1 Int)) Bool true)
+(define-fun |INV_42| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (not (>= x2 1)) (not (<= x3 (- 1))) (not (<= (+ x2 (* (- 1) x3)) (- 1)))))
+(define-fun |INV_REC_tr^tr_PRE| ((x0 Int) (x1 Int)) Bool true)
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |INV_REC_tr^tr| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (not (>= x2 1)) (not (>= (+ x3 (* (- 1) x2)) 1)) (not (<= x3 (- 1)))))

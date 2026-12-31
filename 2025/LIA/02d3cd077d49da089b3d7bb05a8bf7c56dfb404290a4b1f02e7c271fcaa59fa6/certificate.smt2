@@ -1,0 +1,7 @@
+(define-fun INV_REC_f^f ((x!0 Int) (x!1 Int) (x!2 Int) (x!3 Int)) Bool (let ((a!1 (not (>= (+ x!2 (* (- 1) x!3)) 1))) (a!2 (not (<= (+ x!2 (* (- 1) x!3)) (- 1)))) (a!3 (not (>= (+ x!0 (* (- 1) x!3)) 1)))) (and (or (not (= x!0 x!1)) a!1) (or (not (= x!0 x!1)) a!2) (or (not (= x!0 x!1)) a!3))))
+(define-fun INV_REC_f__2_PRE ((x!0 Int)) Bool true)
+(define-fun INV_REC_f__2 ((x!0 Int) (x!1 Int)) Bool true)
+(define-fun INV_REC_f^f_PRE ((x!0 Int) (x!1 Int)) Bool true)
+(define-fun INV_REC_f__1 ((x!0 Int) (x!1 Int)) Bool true)
+(define-fun INV_REC_f__1_PRE ((x!0 Int)) Bool true)
+(define-fun END_QUERY () Bool (exists ((x!1 Int) (x!2 Int) (x!3 Int)) (! (let ((a!1 (not (= (+ x!2 x!1) (ite (>= x!3 0) (+ x!2 x!3) x!3)))) (a!2 (not (>= (+ x!1 (* (- 1) x!3)) 1))) (a!3 (not (<= (+ x!1 (* (- 1) x!3)) (- 1)))) (a!4 (not (>= (+ x!2 (* (- 1) x!3)) 2)))) (and a!1 a!2 a!3 a!4 (not (<= x!2 1)))) :weight 0)))

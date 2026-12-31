@@ -1,0 +1,2 @@
+(define-fun |INV_MAIN_0| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int)) Bool (and (or (not (= x1 (- 9))) (not (<= (+ x5 (* (- 1) x0) (* (- 1) x2) x3) (- 1))) (not (= x4 (- 9)))) (or (not (= (+ x4 (* (- 1) x1)) 0)) (not (>= (+ x5 (* (- 1) x2)) 1))) (or (not (<= (+ x5 (* (- 1) x2)) (- 1))) (not (= (+ x4 (* (- 1) x1)) 0))) (or (not (= x1 (- 9))) (not (= x4 (- 9))) (not (>= (+ x5 (* (- 1) x0) (* (- 1) x2) x3) 1)))))
+(define-fun |CHC_COMP_FALSE| () Bool false)

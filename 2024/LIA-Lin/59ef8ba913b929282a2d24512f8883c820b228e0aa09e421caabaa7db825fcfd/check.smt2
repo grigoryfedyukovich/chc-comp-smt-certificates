@@ -1,0 +1,471 @@
+(set-logic ALL)
+
+
+(define-fun |h4| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (= x4 0) (= x5 0) (= x6 0) (= x7 x3)))
+(define-fun |h19| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (<= (+ x4 (* (- 1) x6)) (- 1))))
+(define-fun |h20| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (>= (+ x4 (* (- 1) x6)) 0)) (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (<= (+ x4 (* (- 1) x6)) (- 2)))))
+(define-fun |h15| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (= x7 0)))
+(define-fun |h26| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool false)
+(define-fun |h14| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (= x7 0)))
+(define-fun |h24| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (= x6 x4)))
+(define-fun |h6| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (= x4 0) (= x5 0) (= x6 0) (= x7 x3)) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (<= x7 (- 1))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (>= x7 1))))
+(define-fun |h25| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (= x6 x4)))
+(define-fun |h21| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (>= (+ x4 (* (- 1) x6)) 1)))
+(define-fun |h2| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (= x4 0) (= x5 0) (= x6 0) (= x7 x3)) (and (= x6 0) (= x7 x3) (= x4 0) (= x5 0))))
+(define-fun |h18| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1))))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |h22| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (= x6 x4)))
+(define-fun |h1| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (= x4 x0) (= x5 x1) (= x6 x2) (= x7 x3)))
+(define-fun |h27| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool false)
+(define-fun |h8| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1)))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (<= x7 (- 1))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (>= x7 1))))
+(define-fun |h13| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (= x7 0)))
+(define-fun |h12| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (= x7 0)))
+(define-fun |h10| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (<= x7 (- 1))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (>= x7 1))))
+(define-fun |h23| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (= x6 x4)))
+(define-fun |h7| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1)))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (<= x7 (- 1))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (>= x7 1))))
+(define-fun |h17| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)) (>= (+ x4 (* (- 1) x6)) 0)) (and (not (<= (+ x5 (* (- 1) x4)) (- 1))) (not (>= (+ x5 (* (- 1) x4)) 1)))))
+(define-fun |h16| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (= x7 0)))
+(define-fun |h3| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (= x4 0) (= x5 0) (= x6 0) (= x7 x3)))
+(define-fun |h9| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (or (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1)))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (<= x7 (- 1))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (>= x7 1))) (<= x7 (- 1))))
+(define-fun |h11| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (and (or (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1)))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (<= x7 (- 1))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (>= x7 1))) (>= x7 1)))
+(define-fun |h5| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int)) Bool (or (and (= x4 0) (= x5 0) (= x6 0) (= x7 x3)) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (<= x7 (- 1))) (and (not (>= (+ x5 (* (- 1) x4)) 1)) (not (<= (+ x5 (* (- 1) x4)) (- 1))) (>= x7 1))))
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (v_4 Int) (v_5 Int) (v_6 Int) (v_7 Int) ) 
+    (=>
+      (and
+        (and true (= v_4 A) (= v_5 B) (= v_6 C) (= v_7 D))
+      )
+      (h1 A B C D v_4 v_5 v_6 v_7)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) (K Int) ) 
+    (=>
+      (and
+        (h1 A B C D I J K H)
+        (and (= F 0) (= E 0) (= G 0))
+      )
+      (h2 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h2 A B C D E F G H)
+        true
+      )
+      (h3 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h3 A B C D E F G H)
+        true
+      )
+      (h4 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h4 A B C D E F G H)
+        true
+      )
+      (h5 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h10 A B C D E F G H)
+        true
+      )
+      (h5 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h5 A B C D E F G H)
+        true
+      )
+      (h6 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h6 A B C D E F G H)
+        true
+      )
+      (h7 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h7 A B C D E F G H)
+        true
+      )
+      (h8 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h8 A B C D E F G H)
+        (<= H (- 1))
+      )
+      (h9 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) ) 
+    (=>
+      (and
+        (h9 A B C D I J G H)
+        (and (= I (+ (- 1) E)) (= J (+ (- 1) F)))
+      )
+      (h10 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) ) 
+    (=>
+      (and
+        (h11 A B C D I J G H)
+        (and (= I (+ (- 1) E)) (= J (+ (- 1) F)))
+      )
+      (h10 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h8 A B C D E F G H)
+        (>= H 1)
+      )
+      (h11 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h8 A B C D E F G H)
+        (= H 0)
+      )
+      (h12 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h12 A B C D E F G H)
+        true
+      )
+      (h13 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h13 A B C D E F G H)
+        true
+      )
+      (h14 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h14 A B C D E F G H)
+        true
+      )
+      (h15 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h15 A B C D E F G H)
+        true
+      )
+      (h16 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h16 A B C D E F G H)
+        true
+      )
+      (h17 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h20 A B C D E F G H)
+        true
+      )
+      (h17 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h17 A B C D E F G H)
+        true
+      )
+      (h18 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h18 A B C D E F G H)
+        (<= (+ E (* (- 1) G)) (- 1))
+      )
+      (h19 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) ) 
+    (=>
+      (and
+        (h19 A B C D I J G H)
+        (and (= I (+ 1 E)) (= J (+ 1 F)))
+      )
+      (h20 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) ) 
+    (=>
+      (and
+        (h21 A B C D I J G H)
+        (and (= I (+ 1 E)) (= J (+ 1 F)))
+      )
+      (h20 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h18 A B C D E F G H)
+        (>= (+ E (* (- 1) G)) 1)
+      )
+      (h21 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h18 A B C D E F G H)
+        (= E G)
+      )
+      (h22 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h22 A B C D E F G H)
+        true
+      )
+      (h23 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h23 A B C D E F G H)
+        true
+      )
+      (h24 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h24 A B C D E F G H)
+        true
+      )
+      (h25 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h25 A B C D E F G H)
+        (<= (+ F (* (- 1) G)) (- 1))
+      )
+      (h26 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h25 A B C D E F G H)
+        (>= (+ F (* (- 1) G)) 1)
+      )
+      (h27 A B C D E F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h26 A B C D E F G H)
+        true
+      )
+      CHC_COMP_FALSE
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (h27 A B C D E F G H)
+        true
+      )
+      CHC_COMP_FALSE
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (CHC_COMP_UNUSED Bool) ) 
+    (=>
+      (and
+        CHC_COMP_FALSE
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

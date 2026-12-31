@@ -1,0 +1,67 @@
+(declare-fun tri ((_ BitVec 32)) (_ BitVec 32))
+(assert (forall ((v (_ BitVec 32))) (! (= (tri v) (ite (bvsle v #x00000000) v (bvadd v (tri (bvsub v #x00000001))))) :pattern ((tri v)))))
+(assert (forall ((v (_ BitVec 32))) (! (=> (bvsgt v #x00000001) (= (tri v) (bvadd v (bvadd (bvsub v #x00000001) (tri (bvsub (bvsub v #x00000001) #x00000001)))))) :pattern ((tri v)))))
+(define-fun |REC__f| ((a (_ BitVec 32)) (b (_ BitVec 32))) Bool (= b (tri a)))
+(define-fun |REC_f_| ((a (_ BitVec 32)) (b (_ BitVec 32))) Bool (= b (tri a)))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |REC_f_f| ((a (_ BitVec 32)) (b (_ BitVec 32)) (c (_ BitVec 32)) (d (_ BitVec 32))) Bool (and (= b (tri a)) (= d (tri c)) (=> (and (= a (bvadd #x00000001 c)) (bvsge a #x00000001)) (= b (bvadd a d)))))
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32)) (E (_ BitVec 32)) (v_5 (_ BitVec 32))) (=> (and (REC__f E D) (and (not (bvsle B #x00000001)) (= (bvadd (bvmul #x00000002 B) D) (bvadd #x00000001 C)) (= B (bvadd #x00000002 E)) (bvsle A #x00000001) (= v_5 A))) (REC_f_f A v_5 B C)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (v_2 (_ BitVec 32)) (v_3 (_ BitVec 32))) (=> (and (and (bvsle A #x00000001) (bvsle B #x00000001) (= v_2 A) (= v_3 B))) (REC_f_f A v_2 B v_3)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32)) (E (_ BitVec 32)) (F (_ BitVec 32)) (G (_ BitVec 32)) (H (_ BitVec 32))) (=> (and (REC_f_f G E H F) (and (not (bvsle C #x00000001)) (= (bvadd (bvmul #x00000002 C) F) (bvadd #x00000001 D)) (= (bvadd A E) B) (= A (bvadd #x00000001 G)) (= C (bvadd #x00000002 H)) (not (bvsle A #x00000001)))) (REC_f_f A B C D)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32)) (E (_ BitVec 32)) (v_5 (_ BitVec 32))) (=> (and (REC_f_ E D) (and (bvsle C #x00000001) (= (bvadd A D) B) (= A (bvadd #x00000001 E)) (not (bvsle A #x00000001)) (= v_5 C))) (REC_f_f A B C v_5)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (v_1 (_ BitVec 32))) (=> (and (and (bvsle A #x00000001) (= v_1 A))) (REC_f_ A v_1)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32))) (=> (and (REC_f_ D C) (and (= (bvadd A C) B) (= A (bvadd #x00000001 D)) (not (bvsle A #x00000001)))) (REC_f_ A B)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (v_1 (_ BitVec 32))) (=> (and (and (bvsle A #x00000001) (= v_1 A))) (REC__f A v_1)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32))) (=> (and (REC__f D C) (and (= (bvadd (bvmul #x00000002 A) C) (bvadd #x00000001 B)) (= A (bvadd #x00000002 D)) (not (bvsle A #x00000001)))) (REC__f A B)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32))) (=> (and (REC_f_ D B) (and (not (bvsle A #x00000001)) (not (= (bvadd A B) C)) (= A (bvadd #x00000001 D)) (= A C) (bvsle C #x00000001))) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32)) (E (_ BitVec 32)) (F (_ BitVec 32))) (=> (and (REC_f_f E B F D) (let ((a!1 (not (= (bvadd A B) (bvadd #xffffffff (bvmul #x00000002 C) D))))) (and (not (bvsle C #x00000001)) a!1 (= A (bvadd #x00000001 E)) (= A C) (= C (bvadd #x00000002 F)) (not (bvsle A #x00000001))))) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A (_ BitVec 32)) (B (_ BitVec 32)) (C (_ BitVec 32)) (D (_ BitVec 32))) (=> (and (REC__f D C) (let ((a!1 (not (= A (bvadd #xffffffff (bvmul #x00000002 B) C))))) (and (bvsle A #x00000001) (= B (bvadd #x00000002 D)) a!1 (= A B) (not (bvsle B #x00000001))))) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((CHC_COMP_UNUSED Bool)) (=> (and CHC_COMP_FALSE) false))))
+(check-sat)
+(pop 1)

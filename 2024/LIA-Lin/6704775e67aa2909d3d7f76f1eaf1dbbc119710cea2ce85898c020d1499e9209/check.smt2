@@ -1,0 +1,82 @@
+(set-logic ALL)
+
+
+(define-fun |%main| ((x0 Bool)) Bool (not x0))
+(define-fun |%main.3| ((x0 Int) (x1 Int) (x2 Bool) (x3 Bool)) Bool (or (not x3) x2))
+(define-fun |%main.2| ((x0 Int) (x1 Int) (x2 Bool) (x3 Bool)) Bool (or (not x3) (not (>= x1 1)) (not (>= x0 1))))
+(push)
+(assert (not (forall ( (A Bool) (B Bool) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (%main.2 v_2 v_3 B A)
+        (and (= 1 v_2) (= 1 v_3))
+      )
+      (%main A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Bool) (B Int) (C Int) (D Bool) (v_4 Bool) ) 
+    (=>
+      (and
+        (%main.3 B C A D)
+        (and (not (= (>= C 1) A)) (= v_4 false))
+      )
+      (%main.2 B C v_4 D)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Bool) (F Bool) (v_6 Bool) ) 
+    (=>
+      (and
+        (%main.2 B A F E)
+        (and (= B (+ C D)) (= A (+ C D)) (= v_6 true))
+      )
+      (%main.2 C D v_6 E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Bool) (v_3 Bool) ) 
+    (=>
+      (and
+        (and (not C) (= v_3 false))
+      )
+      (%main.3 A B v_3 C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Bool) (v_3 Bool) ) 
+    (=>
+      (and
+        (and (= C true) (= v_3 true))
+      )
+      (%main.3 A B v_3 C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (v_0 Bool) ) 
+    (=>
+      (and
+        (%main v_0)
+        (= v_0 true)
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

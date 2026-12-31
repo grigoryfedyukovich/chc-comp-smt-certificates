@@ -1,0 +1,71 @@
+(set-logic ALL)
+
+
+(define-fun |PRE| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (= (+ x0 x2 x3) x1))
+(define-fun |POST| ((x0 Int) (x1 Int) (x2 Int)) Bool (= x0 (+ x1 x2)))
+(push)
+(assert (not (forall ( (A Int) (v_1 Int) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (and (>= A 0) (= v_1 A) (= 0 v_2) (= 0 v_3))
+      )
+      (PRE A v_1 v_2 v_3)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) ) 
+    (=>
+      (and
+        (PRE A E B C)
+        (let ((a!1 (or (and (= G C) (= F (+ 1 B))) (and (= G (+ 1 C)) (= F B)))))
+  (and (not (<= A 0)) a!1 (= D (+ (- 1) A))))
+      )
+      (PRE D E F G)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (PRE A B C D)
+        (= A 0)
+      )
+      (POST B C D)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) ) 
+    (=>
+      (and
+        (POST A B C)
+        (let ((a!1 (or (and (= F C) (= E (+ (- 1) B))) (and (= F (+ (- 1) C)) (= E B)))))
+  (and (not (<= A 0)) a!1 (= D (+ (- 1) A))))
+      )
+      (POST D E F)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) ) 
+    (=>
+      (and
+        (POST C A B)
+        (and (= A 0) (not (= C 0)) (= B 0))
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

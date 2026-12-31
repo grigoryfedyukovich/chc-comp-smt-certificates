@@ -1,0 +1,91 @@
+(set-logic ALL)
+
+
+(define-fun |Start| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (>= x0 0) (<= x0 x1) (<= x0 x2) (>= x1 0) (>= x2 0) (<= x3 x0) (<= x3 x1) (<= x3 x2)))
+(push)
+(assert (not (forall ( (v_0 Int) (v_1 Int) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (and true (= 0 v_0) (= 1 v_1) (= 0 v_2) (= 0 v_3))
+      )
+      (Start v_0 v_1 v_2 v_3)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (v_0 Int) (v_1 Int) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (and true (= 0 v_0) (= 0 v_1) (= 1 v_2) (= (- 1) v_3))
+      )
+      (Start v_0 v_1 v_2 v_3)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (v_0 Int) (v_1 Int) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (and true (= 0 v_0) (= 0 v_1) (= 0 v_2) (= 0 v_3))
+      )
+      (Start v_0 v_1 v_2 v_3)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (v_0 Int) (v_1 Int) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (and true (= 0 v_0) (= 0 v_1) (= 0 v_2) (= 0 v_3))
+      )
+      (Start v_0 v_1 v_2 v_3)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (v_0 Int) (v_1 Int) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (and true (= 1 v_0) (= 1 v_1) (= 1 v_2) (= 1 v_3))
+      )
+      (Start v_0 v_1 v_2 v_3)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) (K Int) (L Int) ) 
+    (=>
+      (and
+        (Start I J K L)
+        (Start E F G H)
+        (and (= B (+ G K)) (= C (+ F J)) (= D (+ E I)) (= A (+ H L)))
+      )
+      (Start D C B A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (Start A B C D)
+        (and (= C 1) (= B 1) (= A 0) (= D 1))
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

@@ -1,0 +1,6 @@
+(define-fun main@entry ((u Int) (v Int)) Bool true)
+(define-fun main@verifier.error.split () Bool (forall ((z Int)) (> z 0)))
+(define-fun main@bb13.i ((u Int) (a Int) (i Int) (A (Array Int Int)) (b Int) (B (Array Int Int)) (c Int) (n Int) (C (Array Int Int))) Bool true)
+(define-fun main@bb28.i ((a Int) (A (Array Int Int)) (b Int) (B (Array Int Int)) (i Int) (f Int) (c Int) (C (Array Int Int)) (n Int)) Bool (and (forall ((z Int)) (=> (and (<= 0 z) (< z i)) (= (select A (+ a z)) (select C (+ c z))))) (=> (distinct f 0) (forall ((z Int)) (=> (and (<= 0 z) (< z i)) (= (select A (+ a z)) (select B (+ b z))))))))
+(define-fun main@bb55.i ((a Int) (A (Array Int Int)) (b Int) (B (Array Int Int)) (c Int) (C (Array Int Int)) (n Int) (i Int)) Bool (and (>= i 0) (forall ((z Int)) (=> (and (<= 0 z) (< z n)) (= (select A (+ a z)) (select B (+ b z))))) (forall ((z Int)) (=> (and (<= 0 z) (< z n)) (= (select A (+ a z)) (select C (+ c z)))))))
+(define-fun main@bb78.i ((a Int) (A (Array Int Int)) (c Int) (C (Array Int Int)) (i Int) (n Int)) Bool (and (>= i 0) (forall ((z Int)) (=> (and (<= 0 z) (< z n)) (= (select A (+ a z)) (select C (+ c z)))))))

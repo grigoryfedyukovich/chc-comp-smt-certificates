@@ -1,0 +1,6 @@
+(define-fun |inv_main15| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool (= x0 (+ x1 (* 2 (ite (>= 0 x8) 0 x8)))))
+(define-fun |inv_main12| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool (= x0 (+ x1 (ite (<= 1 x5) (ite (>= 0 x4) 0 x4) 0) (* 2 (ite (>= 0 x8) 0 x8)))))
+(define-fun |inv_main7| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool (= (+ x0 (* 2 (ite (>= 0 x7) 0 x7))) (+ x1 (ite (<= 1 x5) (ite (>= 0 x4) 0 x4) 0) (* 2 (ite (>= 0 x8) 0 x8)))))
+(define-fun |inv_main20| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool (= x0 x1))
+(define-fun |inv_main3| ((x0 Int) (x1 Int)) Bool (= x0 x1))
+(define-fun |inv_main8| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int)) Bool (and (= (+ x0 (ite (>= 0 x3) 0 x3)) (+ x1 (ite (<= 1 x5) (ite (>= 0 x4) 0 x4) 0))) (= x7 x8)))

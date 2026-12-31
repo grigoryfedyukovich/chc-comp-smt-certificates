@@ -1,0 +1,8 @@
+(define-fun-rec wd ((xs list_239)) Int (match xs ((nil_269 0) ((cons_239 h t) (+ 1 (abs (wd t)))))))
+(define-fun-rec at ((xs list_239)(i Int)) Int (match xs ((nil_269 0) ((cons_239 h t) (ite (= i 0) h (at t (- i 1)))))))
+(define-fun sz ((x list_239)) Int (abs (wd x)))
+(define-fun least ((x Int)(y Int)) Int (ite (< x y) x y))
+(define-fun nn ((x Int)) Int (ite (< x 0) 0 x))
+(define-fun-rec witness ((xs list_239)(ys list_239)) Int (match xs ((nil_269 0) ((cons_239 h t) (ite (or (= ys nil_269) (distinct h (head_478 ys))) 0 (+ 1 (abs (witness t (tail_478 ys)))))))))
+(define-fun |drop_54| ((a list_239) (b Int) (c list_239)) Bool (and (= (sz a) (nn (- (sz c) (ite (< b 0) (sz  c) b)))) (forall ((i Int)) (=> (and (>= i 0) (< i (sz a))) (= (at a i) (at c (+ i (ite (< b 0) (sz  c) b))))))))
+(define-fun |diseqlist_239| ((a list_239) (b list_239)) Bool (or (distinct (sz a) (sz b)) (let ((j (abs (witness a b)))) (and (< j (sz a)) (distinct (at a j) (at b j))))))

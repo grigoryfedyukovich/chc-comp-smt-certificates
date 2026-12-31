@@ -1,0 +1,5 @@
+(define-fun-rec fw_list_248 ((a list_248)) (Seq Int) (ite ((_ is nil_278) a) (as seq.empty (Seq Int)) (seq.++ (seq.unit (head_496 a)) (fw_list_248 (tail_496 a)))))
+(define-fun-rec rv_list_248 ((a list_248)) (Seq Int) (ite ((_ is nil_278) a) (as seq.empty (Seq Int)) (seq.++ (rv_list_248 (tail_496 a)) (seq.unit (head_496 a)))))
+(define-fun |diseqlist_248| ((x0 list_248) (x1 list_248)) Bool (distinct (fw_list_248 x0) (fw_list_248 x1)))
+(define-fun |x_55514| ((x0 list_248) (x1 list_248) (x2 list_248)) Bool (and (= (fw_list_248 x0) (seq.++ (fw_list_248 x1) (fw_list_248 x2))) (= (rv_list_248 x0) (seq.++ (rv_list_248 x2) (rv_list_248 x1)))))
+(define-fun |rev_13| ((x0 list_248) (x1 list_248)) Bool (and (= (fw_list_248 x0) (rv_list_248 x1)) (= (fw_list_248 x1) (rv_list_248 x0))))

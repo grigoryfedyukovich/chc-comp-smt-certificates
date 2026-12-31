@@ -1,0 +1,7 @@
+(define-fun |realizable| () Bool false)
+(define-fun |funcmainStart__syn| ((x0 (Array Int Int)) (x1 Int) (x2 Bool) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 (Array Int Int)) (x8 Int) (x9 Int) (x10 Int) (x11 Int) (x12 Int)) Bool (or (not x2) (not (<= x5 (- 11))) (not (= x6 20)) (not (<= x4 (- 18))) (not (= x9 22))))
+(define-fun |funcStart__syn| ((x0 (Array Int Int)) (x1 Int) (x2 Bool) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 (Array Int Int)) (x8 Int) (x9 Int)) Bool (or (not (<= x5 (- 11))) (not (= x6 20)) (not (<= x4 (- 18))) (not (= x9 22))))
+(define-fun |funcNT3__syn| ((x0 (Array Int Int)) (x1 Int) (x2 Bool) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 (Array Int Int)) (x8 Int) (x9 Int)) Bool (or (not (<= x5 (- 11))) (not (= x6 20)) (not (<= x4 (- 18))) (not (= x9 22))))
+(define-fun |funcNT7__syn| ((x0 (Array Int Int)) (x1 Int) (x2 Bool) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 (Array Int Int)) (x8 Int) (x9 Bool)) Bool true)
+(define-fun |funcNT4__syn| ((x0 (Array Int Int)) (x1 Int) (x2 Bool) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 (Array Int Int)) (x8 Int) (x9 Bool)) Bool true)
+(define-fun |funcNT1__syn| ((x0 (Array Int Int)) (x1 Int) (x2 Bool) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 (Array Int Int)) (x8 Int) (x9 Int)) Bool (and (or (not (<= x5 (- 11))) (not (<= x4 (- 18))) (not (= x9 2)) (not (>= x6 20))) (or (= x9 x5) (not (>= x9 2)) (= x9 x6) (= x9 x4)) (or (not (<= x5 (- 11))) (not (<= x6 20)) (not (>= x9 22)) (not (<= x4 (- 18))))))

@@ -1,0 +1,8 @@
+(define-fun |__VERIFIER_assert@_ret| ((@arg0 Int)) Bool true)
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |main@_bb2| ((u0 Int) (u1 (Array Int Int)) (u2 Int) (u3 Int) (u4 Int) (u5 Int)) Bool (and (>= u4 1) (>= u2 0) (<= u2 u4) (forall ((j Int)) (=> (and (< 0 j) (< j u4)) (<= (select u1 (+ u0 (* 4 (- j 1)))) (select u1 (+ u0 (* 4 j)))))) (=> (< u2 u4) (and (<= (select u1 (+ u0 (* 4 (- u4 1)))) (select u1 (+ u0 (* 4 u4)))) (= (select u1 (+ u0 (* 4 u2))) (select u1 (+ u0 (* 4 (+ u2 1))))) (<= u3 (select u1 (+ u0 (* 4 u2))))))))
+(define-fun |__VERIFIER_assert@_call| ((@arg0 Int)) Bool true)
+(define-fun |main@_bb| ((u0 Int) (u1 Int) (u2 (Array Int Int)) (u3 Int)) Bool (and (>= u1 1) (forall ((j Int)) (=> (and (< 0 j) (< j u1)) (<= (select u2 (+ u0 (* 4 (- j 1)))) (select u2 (+ u0 (* 4 j))))))))
+(define-fun |main@_bb5| ((u0 Int) (u1 (Array Int Int)) (u2 Int) (u3 Int)) Bool (and (>= u3 0) (>= u2 1) (forall ((j Int)) (=> (and (< 0 j) (< j u3)) (<= (select u1 (+ u0 (* 4 (- j 1)))) (select u1 (+ u0 (* 4 j))))))))
+(define-fun |__VERIFIER_assert| ((@arg0 Bool) (@arg1 Bool) (@arg2 Bool) (@arg3 Int)) Bool true)
+(define-fun |main@entry| ((@arg0 Int)) Bool true)

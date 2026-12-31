@@ -1,0 +1,5 @@
+(define-fun-rec sz_list_255 ((a list_255)) Int (ite ((_ is nil_285) a) 0 (+ 1 (abs (sz_list_255 (tail_510 a))))))
+(define-fun |length_50| ((x0 Int) (x1 list_255)) Bool (= x0 (abs (sz_list_255 x1))))
+(define-fun |insert_33| ((x0 list_255) (x1 Int) (x2 list_255)) Bool (= (abs (sz_list_255 x0)) (+ (abs (sz_list_255 x2)) 1)))
+(define-fun |isort_31| ((x0 list_255) (x1 list_255)) Bool (= (abs (sz_list_255 x0)) (abs (sz_list_255 x1))))
+(define-fun |x_55974| ((x0 Bool_355) (x1 Int) (x2 Int)) Bool true)

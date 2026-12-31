@@ -1,0 +1,7 @@
+(define-fun |INV_REC_g^g| ((u0 Int) (u1 Int) (u2 Int) (u3 Int) (u4 Int)) Bool (and (= u0 u1) (= u4 (+ u2 u3))))
+(define-fun |INV_REC_g__2_PRE| ((u0 Int) (u1 Int)) Bool false)
+(define-fun |END_QUERY| () Bool false)
+(define-fun |INV_REC_g__1_PRE| ((u0 Int)) Bool false)
+(define-fun |INV_REC_g__1| ((u0 Int) (u1 Int)) Bool false)
+(define-fun |INV_REC_g__2| ((u0 Int) (u1 Int) (u2 Int)) Bool false)
+(define-fun |INV_REC_g^g_PRE| ((u0 Int) (u1 Int) (u2 Int)) Bool (= u0 u1))

@@ -1,0 +1,7 @@
+(define-fun |INV_REC_f__1_PRE| ((x0 Int) (x1 Int)) Bool (= x0 0))
+(define-fun |INV_REC_f^f_PRE| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (= x0 x2) (= x1 x3)))
+(define-fun |INV_REC_f__1| ((x0 Int) (x1 Int) (x2 Int)) Bool (and (= x1 x2) (= x0 0)))
+(define-fun |INV_REC_f__2| ((x0 Int) (x1 Int) (x2 Int)) Bool false)
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |INV_REC_f^f| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int)) Bool (and (= x0 x2) (= x1 x3) (= x4 x5) (>= x0 0) (<= x1 x4) (<= x1 x5) (>= x2 0) (<= x3 x4) (<= x3 x5)))
+(define-fun |INV_REC_f__2_PRE| ((x0 Int) (x1 Int)) Bool false)

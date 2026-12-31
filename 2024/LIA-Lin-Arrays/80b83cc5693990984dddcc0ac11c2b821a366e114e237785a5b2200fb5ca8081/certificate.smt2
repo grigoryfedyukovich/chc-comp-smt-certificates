@@ -1,0 +1,6 @@
+(define-fun main@entry ((u Int) (v Int)) Bool true)
+(define-fun main@verifier.error.split () Bool (forall ((z Int)) (> z 0)))
+(define-fun main@bb10.i ((u Int) (a Int) (i Int) (A (Array Int Int)) (v Int) (n Int) (w Int)) Bool true)
+(define-fun main@bb22.i ((a Int) (A (Array Int Int)) (i Int) (v Int) (f Int) (p Int) (n Int)) Bool (and (>= i 0) (=> (= f 0) (forall ((z Int)) (=> (and (<= 0 z) (< z i)) (distinct (select A (+ a z)) v)))) (=> (distinct f 0) (and (>= p 0) (< p i) (forall ((z Int)) (=> (and (<= 0 z) (< z p)) (distinct (select A (+ a z)) v)))))))
+(define-fun main@bb51.i ((a Int) (v Int) (f Int) (p Int) (i Int) (A (Array Int Int)) (n Int)) Bool (and (<= p i) (forall ((z Int)) (=> (and (<= 0 z) (< z p)) (distinct (select A (+ a z)) v)))))
+(define-fun main@bb71.i ((a Int) (v Int) (p Int) (A (Array Int Int)) (i Int)) Bool (and (>= i 0) (forall ((z Int)) (=> (and (<= 0 z) (< z p)) (distinct (select A (+ a z)) v)))))

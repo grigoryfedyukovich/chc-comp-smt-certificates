@@ -1,0 +1,157 @@
+(set-logic ALL)
+
+
+(define-fun |f$unknown:2| ((x0 Int) (x1 Int)) Bool (= x0 x1))
+(define-fun |zip$unknown:13| ((x0 Int) (x1 Int)) Bool (= x0 x1))
+(define-fun |unzip$unknown:7| ((x0 Int)) Bool true)
+(define-fun |f$unknown:5| ((x0 Int) (x1 Int)) Bool (= x0 x1))
+(define-fun |unzip$unknown:9| ((x0 Int) (x1 Int) (x2 Int)) Bool (= x0 x1))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(push)
+(assert (not (forall ( (A Int) ) 
+    (=>
+      (and
+        true
+      )
+      (|unzip$unknown:7| A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) ) 
+    (=>
+      (and
+        (|unzip$unknown:7| A)
+        (and (= 0 B) (= C (+ (- 1) A)) (not (= (= 0 B) (= A 0))))
+      )
+      (|unzip$unknown:7| C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (|f$unknown:2| A C)
+        (|unzip$unknown:7| B)
+        (and (= 0 D) (not (= (= 0 D) (= B 0))))
+      )
+      (|unzip$unknown:9| A C B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (|unzip$unknown:7| A)
+        (and (not (= 0 D)) (= B 0) (= C 0) (not (= (= 0 D) (= A 0))))
+      )
+      (|unzip$unknown:9| C B A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (|f$unknown:5| B A)
+        (and (= D (+ 1 B)) (= C (+ 1 A)))
+      )
+      (|f$unknown:2| D C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) ) 
+    (=>
+      (and
+        (|unzip$unknown:7| B)
+        (|unzip$unknown:9| A D E)
+        (and (= 0 C) (= E (+ (- 1) B)) (not (= (= 0 C) (= B 0))))
+      )
+      (|f$unknown:5| A D)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) ) 
+    (=>
+      (and
+        (|unzip$unknown:9| A C B)
+        true
+      )
+      (|zip$unknown:13| A C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) ) 
+    (=>
+      (and
+        (|zip$unknown:13| B A)
+        (and (not (= (= 0 C) (= A 0)))
+     (= 0 D)
+     (= 0 C)
+     (= E (+ (- 1) A))
+     (= F (+ (- 1) B))
+     (not (= (= 0 D) (= B 0))))
+      )
+      (|zip$unknown:13| F E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (|zip$unknown:13| B A)
+        (and (not (= (= 0 D) (= B 0))) (not (= 0 C)) (= 0 D) (not (= (= 0 C) (= A 0))))
+      )
+      CHC_COMP_FALSE
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (|zip$unknown:13| B A)
+        (and (not (= (= 0 D) (= B 0))) (= 0 C) (not (= 0 D)) (not (= (= 0 C) (= A 0))))
+      )
+      CHC_COMP_FALSE
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (CHC_COMP_UNUSED Bool) ) 
+    (=>
+      (and
+        CHC_COMP_FALSE
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

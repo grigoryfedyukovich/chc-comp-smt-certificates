@@ -1,0 +1,6 @@
+(define-fun-rec hyp_nat ((arg Nat_0)) Int (match arg ((Z_0 0) ((S_0 f0) (+ 1 (abs (hyp_nat f0)))))))
+(define-fun-rec hyp_ht ((arg Tree_0)) Int (match arg ((Leaf_0 0) ((Node_0 f0 f1 f2) (+ 1 (ite (> (hyp_ht f0) (hyp_ht f2)) (hyp_ht f0) (hyp_ht f2)))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (abs (hyp_nat u0)) (abs (hyp_nat u1))))
+(define-fun |max_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (abs (hyp_nat u0)) (ite (>= (abs (hyp_nat u1)) (abs (hyp_nat u2))) (abs (hyp_nat u1)) (abs (hyp_nat u2)))))
+(define-fun |mirror_0| ((u0 Tree_0) (u1 Tree_0)) Bool (= (hyp_ht u0) (hyp_ht u1)))
+(define-fun |height_0| ((u0 Nat_0) (u1 Tree_0)) Bool (= (abs (hyp_nat u0)) (hyp_ht u1)))

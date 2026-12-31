@@ -1,0 +1,3 @@
+(define-fun |INV_MAIN_23| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (not (<= x4 (- 1))) (not (>= x3 1)) (not (>= (+ x2 (* (- 1) x0)) 1)) (not (<= (+ x2 (* (- 1) x0)) (- 1))) (not (>= x4 1))))
+(define-fun |INV_MAIN_13| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (not (>= (+ x3 (* (- 1) x1)) 1)) (not (>= (+ x2 (* (- 1) x0)) 1)) (not (<= (+ x2 (* (- 1) x0)) (- 1))) (not (<= (+ x3 (* (- 1) x1)) (- 1)))))
+(define-fun |INV_MAIN_42| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int)) Bool (and (not (<= (+ x2 (* (- 1) x6)) (- 1))) (not (>= (+ x2 (* (- 1) x6)) 1)) (not (>= (+ x1 (* (- 1) x4)) 1)) (not (<= (+ x1 (* (- 1) x4)) (- 1))) (not (>= (+ x3 (* (- 1) x0)) 1)) (not (<= (+ x3 (* (- 1) x0)) (- 1))) (not (<= x5 0))))

@@ -1,0 +1,86 @@
+(set-logic ALL)
+
+(declare-datatypes ((Nat_0 0)) (((zero_0 ) (succ_0  (p_0 Nat_0)))))
+
+(define-fun-rec sz_Nat_0 ((a Nat_0)) Int (ite ((_ is zero_0) a) 0 (+ 1 (abs (sz_Nat_0 (p_0 a))))))
+(define-fun |diseqNat_0| ((x0 Nat_0) (x1 Nat_0)) Bool (distinct (abs (sz_Nat_0 x0)) (abs (sz_Nat_0 x1))))
+(define-fun |accplus_0| ((x0 Nat_0) (x1 Nat_0) (x2 Nat_0)) Bool (= (abs (sz_Nat_0 x0)) (+ (abs (sz_Nat_0 x1)) (abs (sz_Nat_0 x2)))))
+(push)
+(assert (not (forall ( (A Nat_0) (B Nat_0) (v_2 Nat_0) ) 
+    (=>
+      (and
+        (and (= A (succ_0 B)) (= v_2 zero_0))
+      )
+      (diseqNat_0 v_2 A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Nat_0) (B Nat_0) (v_2 Nat_0) ) 
+    (=>
+      (and
+        (and (= A (succ_0 B)) (= v_2 zero_0))
+      )
+      (diseqNat_0 A v_2)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0) ) 
+    (=>
+      (and
+        (diseqNat_0 C D)
+        (and (= B (succ_0 C)) (= A (succ_0 D)))
+      )
+      (diseqNat_0 B A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0) (E Nat_0) ) 
+    (=>
+      (and
+        (accplus_0 C D A)
+        (and (= A (succ_0 E)) (= B (succ_0 D)))
+      )
+      (accplus_0 C B E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Nat_0) (v_1 Nat_0) (v_2 Nat_0) ) 
+    (=>
+      (and
+        (and true (= v_1 zero_0) (= v_2 A))
+      )
+      (accplus_0 A v_1 v_2)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0) (E Nat_0) (F Nat_0) (G Nat_0) ) 
+    (=>
+      (and
+        (accplus_0 B E A)
+        (accplus_0 D C G)
+        (accplus_0 C E F)
+        (diseqNat_0 B D)
+        (accplus_0 A F G)
+        true
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

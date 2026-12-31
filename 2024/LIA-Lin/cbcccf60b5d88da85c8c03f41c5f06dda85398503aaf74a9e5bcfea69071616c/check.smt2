@@ -1,0 +1,72 @@
+(set-logic ALL)
+
+
+(define-fun |inv| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (<= x0 (* 2 x1)) (= (* 2 x2) (+ x0 x3)) (or (= x3 0) (= x3 1))))
+(define-fun |inv1| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (= x0 0) (>= x1 0) (= x2 0) (= x3 0)))
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (and (= C 0) (= A 0) (>= B 0) (= D 0))
+      )
+      (inv1 A B C D)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) ) 
+    (=>
+      (and
+        (inv1 B A D E)
+        (= C (+ 1 A))
+      )
+      (inv1 B C D E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) ) 
+    (=>
+      (and
+        (inv1 B A D E)
+        (= C (+ 52 A))
+      )
+      (inv B C D E)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) ) 
+    (=>
+      (and
+        (inv B E A C)
+        (and (= F (ite (= C 0) (+ 1 A) A))
+     (= D (+ 1 B))
+     (not (<= (* 2 E) B))
+     (= G (ite (= C 0) 1 0)))
+      )
+      (inv D E F G)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (inv B D C A)
+        (and (>= B (* 2 D)) (not (= C D)))
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

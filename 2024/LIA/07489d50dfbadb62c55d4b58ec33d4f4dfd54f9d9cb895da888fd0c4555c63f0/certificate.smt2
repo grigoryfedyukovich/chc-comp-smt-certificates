@@ -1,0 +1,1 @@
+(define-fun |Inv| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (not (and (and (<= 2 x3) (<= x3 5)) (and (<= 2 x4) (<= x4 5)))) (=> (<= x2 1) (= x3 (- 1))) (=> (<= x2 1) (= x4 (- 1))) (distinct x3 0) (=> (and (<= 2 x3) (<= x3 5)) (= x0 1)) (=> (= x3 4) (= x1 1)) (distinct x4 0) (=> (and (<= 2 x4) (<= x4 5)) (= x0 1)) (=> (= x4 4) (= x1 1))))

@@ -1,0 +1,2 @@
+(define-fun |INV2| ((u0 (_ BitVec 32)) (u1 (_ BitVec 32)) (u2 (_ BitVec 32)) (u3 (_ BitVec 32)) (u4 (_ BitVec 32)) (u5 (_ BitVec 32)) (u6 (_ BitVec 32)) (u7 (_ BitVec 32))) Bool (and (= u0 u3) (or (and (= u1 u4) (= u2 u5)) (and (= u4 (bvadd u1 #x00000001)) (= u5 (bvadd u2 u1)) (or (bvsle u1 u0) (= u1 #x00000000))))))
+(define-fun |INV1| ((u0 (_ BitVec 32)) (u1 (_ BitVec 32)) (u2 (_ BitVec 32)) (u3 (_ BitVec 32)) (u4 (_ BitVec 32)) (u5 (_ BitVec 32)) (u6 (_ BitVec 32)) (u7 (_ BitVec 32))) Bool (and (= u0 u3) (= u1 u4) (= u2 u5)))

@@ -1,0 +1,7 @@
+(define-fun |NT7| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Bool)) Bool true)
+(define-fun |Start| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (not (>= x3 4)))
+(define-fun |NT1| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (not (>= x3 2)))
+(define-fun |NT3| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (not (>= x3 3)))
+(define-fun |NT8| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Bool)) Bool true)
+(define-fun |NT4| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Bool)) Bool true)
+(define-fun |NT5| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (not (>= x3 4)))

@@ -1,0 +1,8 @@
+(define-fun feed ((v T_42) (w E_68)) E_68 (Plus_138 TX_0 (ite ((_ is Term_0) w) (Term_0 v) (Plus_138 v (projPlus_57 w)))))
+(define-fun tokenStep ((v Tok_1) (w E_68)) E_68 (ite (= v Y_3271) (feed TY_0 w) (ite (= v X_127738) (feed TX_0 w) w)))
+(define-fun-rec runTokens ((xs list_417) (s E_68)) E_68 (match xs ((nil_479 s) ((cons_411 h t) (tokenStep h (runTokens t s))))))
+(define-fun |x_127740| ((u0 list_417) (u1 list_417) (u2 list_417)) Bool (forall ((w E_68)) (= (runTokens u0 w) (runTokens u1 (runTokens u2 w)))))
+(define-fun |diseqT_38| ((u0 T_42) (u1 T_42)) Bool (distinct u0 u1))
+(define-fun |lin_1| ((u0 list_417) (u1 E_68)) Bool (= (runTokens u0 (Term_0 TX_0)) (Plus_138 TX_0 u1)))
+(define-fun |diseqE_8| ((u0 E_68) (u1 E_68)) Bool (distinct u0 u1))
+(define-fun |linTerm_1| ((u0 list_417) (u1 T_42)) Bool (forall ((w E_68)) (= (runTokens u0 w) (feed u1 w))))

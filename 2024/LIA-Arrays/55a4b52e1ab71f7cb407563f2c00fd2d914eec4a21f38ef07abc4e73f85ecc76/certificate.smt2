@@ -1,0 +1,8 @@
+(define-fun |__VERIFIER_assert@_ret| ((x0 Int)) Bool true)
+(define-fun |main@_bb| ((x0 Int) (x1 Int) (x2 Int) (x3 (Array Int Int)) (x4 Int) (x5 (Array Int Int))) Bool true)
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |__VERIFIER_assert@_call| ((x0 Int)) Bool true)
+(define-fun |main@_bb4| ((x0 Int) (x1 Int) (x2 (Array Int Int)) (x3 Int) (x4 Int) (x5 (Array Int Int))) Bool (and (= (+ x1 x4) 4) (>= x4 0) (<= x4 5) (=> (> x4 0) (= (select x5 (+ x3 0)) (select x2 (+ x0 4)))) (=> (> x4 1) (= (select x5 (+ x3 1)) (select x2 (+ x0 3)))) (=> (> x4 2) (= (select x5 (+ x3 2)) (select x2 (+ x0 2)))) (=> (> x4 3) (= (select x5 (+ x3 3)) (select x2 (+ x0 1)))) (=> (> x4 4) (= (select x5 (+ x3 4)) (select x2 (+ x0 0))))))
+(define-fun |main@_bb6| ((x0 Int) (x1 (Array Int Int)) (x2 Int) (x3 (Array Int Int)) (x4 Int) (x5 Int)) Bool (and (= (+ x4 x5) 4) (= (select x3 (+ x2 0)) (select x1 (+ x0 4))) (= (select x3 (+ x2 1)) (select x1 (+ x0 3))) (= (select x3 (+ x2 2)) (select x1 (+ x0 2))) (= (select x3 (+ x2 3)) (select x1 (+ x0 1))) (= (select x3 (+ x2 4)) (select x1 (+ x0 0)))))
+(define-fun |__VERIFIER_assert| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Int)) Bool true)
+(define-fun |main@entry| ((x0 Int)) Bool true)

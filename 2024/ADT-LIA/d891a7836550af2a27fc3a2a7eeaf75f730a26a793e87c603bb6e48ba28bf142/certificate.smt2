@@ -1,0 +1,8 @@
+(define-fun-rec weight_%Tree ((a %Tree)) Int (ite ((_ is %Tree-0) a) (+ (weight_%Tree (%Tree-0.0 a)) (%Tree-0.1 a) (weight_%Tree (%Tree-0.2 a))) 0))
+(define-fun |%append| ((x0 ~Mut<%Tree>) (x1 %Tree)) Bool (= (- (weight_%Tree (~ret<%Tree> x0)) (weight_%Tree (~cur<%Tree> x0))) (weight_%Tree x1)))
+(define-fun |%append.0| ((x0 ~Mut<%Tree>) (x1 %Tree)) Bool (= (- (weight_%Tree (~ret<%Tree> x0)) (weight_%Tree (~cur<%Tree> x0))) (weight_%Tree x1)))
+(define-fun |%main| ((x0 Bool)) Bool (not x0))
+(define-fun |%main.6| ((x0 %Tree) (x1 %Tree) (x2 Int) (x3 Int) (x4 Int) (x5 Bool) (x6 Bool)) Bool (= x5 x6))
+(define-fun |%sum.0| ((x0 %Tree) (x1 Int)) Bool (= (weight_%Tree x0) x1))
+(define-fun |%append.4| ((x0 ~Mut<%Tree>) (x1 %Tree) (x2 ~Mut<%Tree>) (x3 ~Mut<%Tree>) (x4 Bool)) Bool (= (+ (- (weight_%Tree (~ret<%Tree> x0)) (weight_%Tree (~cur<%Tree> x0))) (- (weight_%Tree (~ret<%Tree> x2)) (weight_%Tree (~cur<%Tree> x2))) (- (weight_%Tree (~ret<%Tree> x3)) (weight_%Tree (~cur<%Tree> x3)))) (weight_%Tree x1)))
+(define-fun |%sum| ((x0 %Tree) (x1 Int)) Bool (= (weight_%Tree x0) x1))

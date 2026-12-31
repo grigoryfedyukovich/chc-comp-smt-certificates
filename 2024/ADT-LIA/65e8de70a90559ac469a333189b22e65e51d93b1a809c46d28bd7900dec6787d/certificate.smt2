@@ -1,0 +1,5 @@
+(define-fun-rec sz_Nat_0 ((a Nat_0)) Int (ite ((_ is zero_0) a) 0 (+ 1 (abs (sz_Nat_0 (p_0 a))))))
+(define-fun |diseqNat_0| ((x0 Nat_0) (x1 Nat_0)) Bool (distinct (abs (sz_Nat_0 x0)) (abs (sz_Nat_0 x1))))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |add_0| ((x0 Nat_0) (x1 Nat_0) (x2 Nat_0) (x3 Nat_0)) Bool (= (abs (sz_Nat_0 x0)) (+ (abs (sz_Nat_0 x1)) (abs (sz_Nat_0 x2)) (abs (sz_Nat_0 x3)))))
+(define-fun |plus_0| ((x0 Nat_0) (x1 Nat_0) (x2 Nat_0)) Bool (= (abs (sz_Nat_0 x0)) (+ (abs (sz_Nat_0 x1)) (abs (sz_Nat_0 x2)))))

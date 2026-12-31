@@ -1,0 +1,8 @@
+(define-fun-rec sz_Nat_0 ((a Nat_0)) Int (ite ((_ is Z_0) a) 0 (+ 1 (abs (sz_Nat_0 (unS_0 a))))))
+(define-fun |add_0| ((x0 Nat_0) (x1 Nat_0) (x2 Nat_0)) Bool (= (abs (sz_Nat_0 x0)) (+ (abs (sz_Nat_0 x1)) (abs (sz_Nat_0 x2)))))
+(define-fun |lt_0| ((x0 Nat_0) (x1 Nat_0)) Bool (< (abs (sz_Nat_0 x0)) (abs (sz_Nat_0 x1))))
+(define-fun |main_0| ((x0 Bool)) Bool (not x0))
+(define-fun |main_2| ((x0 Bool) (x1 Bool)) Bool (= x0 x1))
+(define-fun |not_0| ((x0 Bool) (x1 Bool)) Bool (not (= x0 x1)))
+(define-fun |ge_0| ((x0 Nat_0) (x1 Nat_0)) Bool (>= (abs (sz_Nat_0 x0)) (abs (sz_Nat_0 x1))))
+(define-fun |main_1| ((x0 Nat_0) (x1 Nat_0) (x2 Bool) (x3 Bool)) Bool (=> (and (>= (abs (sz_Nat_0 x0)) (abs (sz_Nat_0 x1))) (>= (abs (sz_Nat_0 x0)) 1)) (not x3)))

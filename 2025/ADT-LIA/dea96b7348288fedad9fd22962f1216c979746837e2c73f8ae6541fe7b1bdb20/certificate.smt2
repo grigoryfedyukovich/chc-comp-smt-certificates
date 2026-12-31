@@ -1,0 +1,8 @@
+(define-fun-rec mem ((xs list_242) (z Int)) Bool (match xs ((nil_272 false) ((cons_242 h t) (or (= h z) (mem t z))))))
+(define-fun |union_2| ((u0 list_242) (u1 list_242) (u2 list_242)) Bool (=> (forall ((z Int)) (=> (mem u1 z) (mem u2 z))) (= u0 u2)))
+(define-fun |x_55222| ((u0 Bool_339) (u1 Bool_339) (u2 Bool_339)) Bool (= (= u0 true_339) (and (= u1 true_339) (= u2 true_339))))
+(define-fun |diseqlist_242| ((u0 list_242) (u1 list_242)) Bool (distinct u0 u1))
+(define-fun |elem_18| ((u0 Bool_339) (u1 Int) (u2 list_242)) Bool (= (= u0 true_339) (mem u2 u1)))
+(define-fun |subset_0| ((u0 Bool_339) (u1 list_242) (u2 list_242)) Bool (=> (= u0 true_339) (forall ((z Int)) (=> (mem u1 z) (mem u2 z)))))
+(define-fun |barbar_6| ((u0 Bool_339) (u1 Bool_339) (u2 Bool_339)) Bool (= (= u0 true_339) (or (= u1 true_339) (= u2 true_339))))
+(define-fun |x_55217| ((u0 Bool_339) (u1 Int) (u2 Int)) Bool (= (= u0 true_339) (= u1 u2)))

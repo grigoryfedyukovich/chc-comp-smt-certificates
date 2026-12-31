@@ -1,0 +1,6 @@
+(define-fun-rec hyp_seek ((arg list_0) (i Int)) list_0 (match arg ((nil_0 nil_0) ((cons_0 f0 f1) (ite (<= i 1) f1 (hyp_seek f1 (- i 1)))))))
+(define-fun view ((xs list_0) (j Int)) list_0 (ite (<= j 0) xs (hyp_seek xs j)))
+(define-fun-rec hyp_num ((arg Nat_0)) Int (match arg ((Z_0 0) ((S_0 f0) (+ 1 (abs (hyp_num f0)))))))
+(define-fun |diseqlist_0| ((u0 list_0) (u1 list_0)) Bool (distinct u0 u1))
+(define-fun |diseqNat_1| ((u0 Nat_1) (u1 Nat_1)) Bool (distinct u0 u1))
+(define-fun |drop_0| ((u0 list_0) (u1 Nat_0) (u2 list_0)) Bool (and (= u0 (view u2 (abs (hyp_num u1)))) (forall ((z Int)) (=> (> z 0) (= (hyp_seek u0 z) (hyp_seek u2 (+ z (abs (hyp_num u1)))))))))

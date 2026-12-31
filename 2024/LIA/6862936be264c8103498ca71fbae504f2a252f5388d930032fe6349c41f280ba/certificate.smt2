@@ -1,0 +1,6 @@
+(define-fun |f$unknown:2| ((x0 Int) (x1 Int)) Bool (= x0 x1))
+(define-fun |zip$unknown:13| ((x0 Int) (x1 Int)) Bool (= x0 x1))
+(define-fun |unzip$unknown:7| ((x0 Int)) Bool true)
+(define-fun |f$unknown:5| ((x0 Int) (x1 Int)) Bool (= x0 x1))
+(define-fun |unzip$unknown:9| ((x0 Int) (x1 Int) (x2 Int)) Bool (= x0 x1))
+(define-fun |CHC_COMP_FALSE| () Bool false)

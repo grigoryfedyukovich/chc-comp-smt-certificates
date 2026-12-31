@@ -1,0 +1,6 @@
+(define-fun-rec decode ((xs list_147) (after Bool)) list_147 (match xs ((nil_166 nil_166) ((cons_147 h t) (ite (and (not after) (= h ESC_1)) (decode t true) (cons_147 (ite after (ite (= h C_13) R_259 (ite (= h B_25) Q_80 (ite (= h A_36) P_232 h))) h) (decode t false)))))))
+(define-fun |escape_1| ((u0 list_147) (u1 list_147)) Bool (= (decode u0 false) u1))
+(define-fun |diseqToken_1| ((u0 Token_1) (u1 Token_1)) Bool (distinct u0 u1))
+(define-fun |isSpecial_1| ((u0 Bool_213) (u1 Token_1)) Bool (= (= u0 true_213) (or (= u1 ESC_1) (= u1 P_232) (= u1 Q_80) (= u1 R_259))))
+(define-fun |code_1| ((u0 Token_1) (u1 Token_1)) Bool (= u0 (ite (= u1 R_259) C_13 (ite (= u1 Q_80) B_25 (ite (= u1 P_232) A_36 u1)))))
+(define-fun |diseqlist_147| ((u0 list_147) (u1 list_147)) Bool (distinct u0 u1))

@@ -1,0 +1,6 @@
+(define-fun vac () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec hyp_fw ((arg list_245)) (Seq Int) (match arg ((nil_275 vac) ((cons_245 f0 f1) (seq.++ (seq.unit f0) (hyp_fw f1))))))
+(define-fun-rec hyp_bw ((arg list_245)) (Seq Int) (match arg ((nil_275 vac) ((cons_245 f0 f1) (seq.++ (hyp_bw f1) (seq.unit f0))))))
+(define-fun |diseqlist_245| ((u0 list_245) (u1 list_245)) Bool (distinct (hyp_fw u0) (hyp_fw u1)))
+(define-fun |rev_11| ((u0 list_245) (u1 list_245)) Bool (and (= (hyp_fw u0) (hyp_bw u1)) (= (hyp_bw u0) (hyp_fw u1))))
+(define-fun |x_55413| ((u0 list_245) (u1 list_245) (u2 list_245)) Bool (and (= (hyp_fw u0) (seq.++ (hyp_fw u1) (hyp_fw u2))) (= (hyp_bw u0) (seq.++ (hyp_bw u2) (hyp_bw u1)))))

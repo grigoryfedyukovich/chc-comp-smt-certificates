@@ -1,0 +1,7 @@
+(define-fun |main@_bb| ((x0 Int) (x1 Int) (x2 (Array Int Int)) (x3 Int) (x4 (Array Int Int))) Bool true)
+(define-fun |__VERIFIER_assert@_1| ((x0 (Array Int Int)) (x1 (Array Int Int)) (x2 Int)) Bool true)
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |__VERIFIER_assert@_call3| ((x0 (Array Int Int)) (x1 (Array Int Int)) (x2 Int)) Bool true)
+(define-fun |main@_bb2| ((x0 Int) (x1 Int) (x2 Int) (x3 (Array Int Int)) (x4 (Array Int Int)) (x5 Int)) Bool (< x1 6))
+(define-fun |main@entry| ((x0 (Array Int Int)) (x1 (Array Int Int))) Bool true)
+(define-fun |__VERIFIER_assert| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 (Array Int Int)) (x4 (Array Int Int)) (x5 (Array Int Int)) (x6 (Array Int Int)) (x7 Int)) Bool true)

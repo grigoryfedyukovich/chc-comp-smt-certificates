@@ -1,0 +1,19 @@
+step,trace_rule,source_assertion_1based,binder_1based,binder,sort,literal
+1,r0,1,1,A,(_ BitVec 32),#xffffffff
+1,r0,1,2,B,(_ BitVec 32),#x00000000
+1,r0,1,3,C,(_ BitVec 32),#x00000000
+1,r0,1,4,D,(_ BitVec 32),#x00000000
+1,r0,1,5,E,(_ BitVec 32),#x00000000
+1,r0,1,6,F,(_ BitVec 32),#x00000000
+1,r0,1,7,G,(_ BitVec 32),#x00000000
+1,r0,1,8,H,(_ BitVec 32),#x00000000
+1,r0,1,9,I,(_ BitVec 32),#x00000000
+1,r0,1,10,J,(_ BitVec 32),#x00000000
+2,r1,2,1,A,(_ BitVec 32),#x00000000
+2,r1,2,2,B,(_ BitVec 32),#x00000000
+2,r1,2,3,C,(_ BitVec 32),#x00000000
+2,r1,2,4,D,(_ BitVec 32),#x00000000
+2,r1,2,5,E,(_ BitVec 32),#x00000000
+2,r1,2,6,F,(_ BitVec 32),#x00000000
+2,r1,2,7,G,(_ BitVec 32),#x00000000
+2,r1,2,8,H,(_ BitVec 32),#x00000000

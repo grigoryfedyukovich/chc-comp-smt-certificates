@@ -1,0 +1,6 @@
+(define-fun |ackermann@_tail| ((x0 Int) (x1 Int)) Bool true)
+(define-fun |main@entry| () Bool true)
+(define-fun |main@entry.split| () Bool false)
+(define-fun |ackermann@.lr.ph| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (distinct x3 0) (=> (and (<= 0 x2) (= x3 1)) (and (= x0 x2) (= x1 1))) (=> (and (<= 0 x2) (= x3 2)) (or (and (= x1 2) (= x0 x2)) (and (= x1 1) (= x0 (+ (* 2 x2) 1)))))))
+(define-fun |ackermann| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Int) (x4 Int) (x5 Int)) Bool (and (=> (and x0 (not x1) (not x2)) (=> (and (<= 0 x4) (= x3 0)) (= x5 (+ x4 1)))) (=> (and x0 (not x1) (not x2)) (=> (and (<= 0 x4) (= x3 1)) (= x5 (+ x4 2)))) (=> (and x0 (not x1) (not x2)) (=> (and (<= 0 x4) (= x3 2)) (= x5 (+ (* 2 x4) 3))))))
+(define-fun |ackermann@tailrecurse._crit_edge.split| ((x0 Int) (x1 Int) (x2 Int)) Bool (and (=> (and (<= 0 x1) (= x2 0)) (= x0 (+ x1 1))) (=> (and (<= 0 x1) (= x2 1)) (= x0 (+ x1 2))) (=> (and (<= 0 x1) (= x2 2)) (= x0 (+ (* 2 x1) 3)))))

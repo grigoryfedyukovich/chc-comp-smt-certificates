@@ -1,0 +1,6 @@
+(define-fun-rec lastval ((x list_376)) Int (match x ((nil_429 0) ((cons_370 h t) (ite (= t nil_429) h (lastval t))))))
+(define-fun-rec initval ((x list_376)) list_376 (match x ((nil_429 nil_429) ((cons_370 h t) (ite (= t nil_429) nil_429 (cons_370 h (initval t)))))))
+(define-fun-rec undo ((n Int) (x list_376)) list_376 (ite (<= n 0) x (ite (= x nil_429) nil_429 (cons_370 (lastval (undo (- n 1) x)) (initval (undo (- n 1) x))))))
+(define-fun |diseqlist_370| ((u0 list_376) (u1 list_376)) Bool (distinct u0 u1))
+(define-fun |x_114549| ((u0 list_376) (u1 list_376) (u2 list_376)) Bool (=> (and (distinct u2 nil_429) (= (tail_746 u2) nil_429)) (and (distinct u0 nil_429) (= (lastval u0) (head_740 u2)) (= (initval u0) u1))))
+(define-fun |rotate_11| ((u0 list_376) (u1 Int) (u2 list_376)) Bool (or (and (= u0 nil_429) (= u2 nil_429)) (and (>= u1 0) (distinct u0 nil_429) (= u2 (undo u1 u0)))))

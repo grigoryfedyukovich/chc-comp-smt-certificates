@@ -1,0 +1,8 @@
+(define-fun emp () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec items ((l listOfInt)) (Seq Int) (match l ((nillistOfInt emp) ((conslistOfInt x t) (seq.++ (seq.unit x) (items t))))))
+(define-fun-rec inorder ((t treeOfInt)) (Seq Int) (match t ((leaftreeOfInt emp) ((nodetreeOfInt x a b) (seq.++ (inorder a) (seq.unit x) (inorder b))))))
+(define-fun |qrevaflat| ((u0 treeOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (= (items u2) (seq.++ (inorder u0) (items u1))))
+(define-fun |revflat| ((u0 treeOfInt) (u1 listOfInt)) Bool (= (items u1) (inorder u0)))
+(define-fun |adt_new1| ((u0 listOfInt) (u1 listOfInt) (u2 Bool)) Bool (= u2 (= (items u0) (items u1))))
+(define-fun |append| ((u0 listOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (= (items u2) (seq.++ (items u0) (items u1))))
+(define-fun |ff| () Bool false)

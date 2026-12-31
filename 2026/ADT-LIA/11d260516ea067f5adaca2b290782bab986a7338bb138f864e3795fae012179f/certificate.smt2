@@ -1,0 +1,5 @@
+(define-fun-rec found ((a treeOfInt) (z Int)) Bool (match a ((leaftreeOfInt false) ((nodetreeOfInt x l r) (or (= z x) (found l z) (found r z))))))
+(define-fun |less| ((u0 Int) (u1 Int) (u2 Bool)) Bool (= u2 (< u0 u1)))
+(define-fun |ff| () Bool false)
+(define-fun |tcontains| ((u0 treeOfInt) (u1 Int) (u2 Bool)) Bool (= u2 (found u0 u1)))
+(define-fun |tmember| ((u0 treeOfInt) (u1 Int) (u2 Bool)) Bool (=> u2 (found u0 u1)))

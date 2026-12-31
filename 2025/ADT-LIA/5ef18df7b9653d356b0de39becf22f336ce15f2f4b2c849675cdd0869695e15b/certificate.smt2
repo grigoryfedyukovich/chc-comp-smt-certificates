@@ -1,0 +1,6 @@
+(define-fun-rec hyp_nat ((arg Nat_0)) Int (match arg ((Z_0 0) ((Z_1 f0) (+ 1 (abs (hyp_nat f0)))))))
+(define-fun-rec hyp_bin ((arg Bin_0)) Int (match arg ((One_0 1) ((ZeroAnd_0 f0) (+ 0 (* 2 (+ 1 (abs (- (hyp_bin f0) 1)))))) ((OneAnd_0 f0) (+ 1 (* 2 (+ 1 (abs (- (hyp_bin f0) 1)))))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (abs (hyp_nat u0)) (abs (hyp_nat u1))))
+(define-fun |toNat_0| ((u0 Nat_0) (u1 Bin_0)) Bool (= (abs (hyp_nat u0)) (+ 1 (abs (- (hyp_bin u1) 1)))))
+(define-fun |s_0| ((u0 Bin_0) (u1 Bin_0)) Bool (= (+ 1 (abs (- (hyp_bin u0) 1))) (+ (+ 1 (abs (- (hyp_bin u1) 1))) 1)))
+(define-fun |add_0| ((u0 Nat_0) (u1 Nat_0) (u2 Nat_0)) Bool (= (abs (hyp_nat u0)) (+ (abs (hyp_nat u1)) (abs (hyp_nat u2)))))

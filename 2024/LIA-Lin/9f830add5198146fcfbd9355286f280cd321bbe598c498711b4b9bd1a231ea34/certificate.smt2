@@ -1,0 +1,5 @@
+(define-fun |init$unknown:4| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (=> (and (>= x1 0) (< x1 x3)) (>= (- x0 1) 0)))
+(define-fun |init$unknown:6| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (=> (and (>= x1 0) (< x1 x2)) (<= 1 x0)))
+(define-fun |update$unknown:15| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (=> (= x2 1) (=> (and (>= x1 0) (<= x1 x3)) (<= 1 x0))))
+(define-fun |mk_array$unknown:9| ((x0 Int) (x1 Int) (x2 Int)) Bool true)
+(define-fun |update$unknown:12| ((x0 Int) (x1 Int) (x2 Int)) Bool (=> (and (>= x1 0) (< x1 x2)) (<= 1 x0)))

@@ -1,0 +1,6 @@
+(define-fun |main@mult.exit6.split| () Bool false)
+(define-fun |main@entry| () Bool true)
+(define-fun |main@tailrecurse.i| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (>= x3 0) (>= x1 0) (>= x0 0) (= (* x0 x1) (+ x2 (* x3 x0)))))
+(define-fun |main@tailrecurse.outer.i3| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (>= x4 0) (= x0 (* x1 x2)) (= x0 (+ x3 (* x4 x2)))))
+(define-fun |main@tailrecurse.outer.i| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (>= x3 0) (>= x1 0) (>= x0 0) (= (* x0 x1) (+ x2 (* x3 x0)))))
+(define-fun |main@tailrecurse.i5| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (>= x4 0) (= x0 (* x1 x2)) (= x0 (+ x3 (* x4 x2)))))

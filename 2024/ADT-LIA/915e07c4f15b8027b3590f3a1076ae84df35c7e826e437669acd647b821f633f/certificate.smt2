@@ -1,0 +1,6 @@
+(define-fun-rec sz_listOfInt ((a listOfInt)) Int (ite ((_ is conslistOfInt) a) (+ 1 (abs (sz_listOfInt (taillistOfInt a)))) 0))
+(define-fun-rec sz_queueOfInt ((a queueOfInt)) Int (+ 0 (abs (sz_listOfInt (frontqueueOfInt a))) (abs (sz_listOfInt (backqueueOfInt a)))))
+(define-fun |qlen| ((x0 queueOfInt) (x1 Int)) Bool (= (abs (sz_queueOfInt x0)) x1))
+(define-fun |plus| ((x0 Int) (x1 Int) (x2 Int)) Bool (= x2 (+ x0 x1)))
+(define-fun |ff| () Bool false)
+(define-fun |len| ((x0 listOfInt) (x1 Int)) Bool (= (abs (sz_listOfInt x0)) x1))

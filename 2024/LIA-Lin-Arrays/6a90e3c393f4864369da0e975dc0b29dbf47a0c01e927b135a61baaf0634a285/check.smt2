@@ -1,0 +1,86 @@
+(set-logic ALL)
+
+
+(declare-fun |main@linear_search.exit.split| ( ) Bool)
+(declare-fun |main@.lr.ph.i.preheader| ( (Array Int Int) Int ) Bool)
+(declare-fun |main@.lr.ph.i| ( (Array Int Int) Int Int Int Int (Array Int Int) ) Bool)
+
+(define-fun inst1 ( (A (Array Int Int)) (B Int) ) Bool (=>
+      (and
+        true
+      )
+      (main@.lr.ph.i.preheader A B)
+    )
+  )
+(define-fun inst2 ( (A (Array Int Int)) (B Int) (C Int) (D Int) (E (Array Int Int)) (F Int) (G (Array Int Int)) (H Int) (I Bool) (J Bool) (K Int) (L (Array Int Int)) (M Int) (N Int) (O Int) (P Int) (Q (Array Int Int)) ) Bool (=>
+      (and
+        (main@.lr.ph.i.preheader A C)
+        (and (= H (+ P (* 4 F)))
+     (= O (+ 1 D))
+     (= E (store A M 0))
+     (= L (store E M O))
+     (= Q (store G H 3))
+     (not (<= P 0))
+     (or (not J) (not I) (= K 0))
+     (or (not J) (not I) (= N K))
+     (or (not (<= H 0)) (<= P 0))
+     (or (not I) (and J I))
+     (= I true)
+     (= B C))
+      )
+      (main@.lr.ph.i L M N O P Q)
+    )
+  )
+(define-fun inst4 ( (A Int) (B (Array Int Int)) (C Int) (D Int) (E Bool) (F Int) (G Int) (H Bool) (I Int) (J Bool) (K Int) (L Bool) (M Bool) (N Int) (O Bool) (P Bool) (Q Int) (R (Array Int Int)) (S Int) (T Int) (U Int) (V Bool) (W Bool) (X Bool) (Y Bool) (Z Bool) ) Bool (=>
+      (and
+        (main@.lr.ph.i R S K G A B)
+        (let ((a!1 (ite (>= T 0)
+                (or (not (<= U T)) (not (>= U 0)))
+                (and (not (<= U T)) (not (<= 0 U)))))
+      (a!2 (ite (>= I 0)
+                (or (not (<= G I)) (not (>= G 0)))
+                (and (not (<= G I)) (not (<= 0 G))))))
+  (and (= C (+ A (* 4 K)))
+       (= D (select B C))
+       (not (<= A 0))
+       (or (not Y) (and P O) (and L M))
+       (or (not L) (not M) (= N I))
+       (or (not L) (not M) (= T N))
+       (or (not L) (not M) (not H))
+       (or (not L) (not J) (not O))
+       (or (not P) (not O) (= Q K))
+       (or (not P) (not O) (= T Q))
+       (or (not P) (not O) J)
+       (or (not (<= C 0)) (<= A 0))
+       (or (not Y) (= W a!1))
+       (or (not Y) (not (= W X)))
+       (or (not Y) (= U (select R S)))
+       (or (not Y) (not V))
+       (or (not Y) X)
+       (or (not Z) (and Z Y))
+       (or (not L) (= E (= F 20)))
+       (or (not L) (= H a!2))
+       (or (not L) (= F (+ 1 K)))
+       (or (not L) (= I (ite E (- 1) F)))
+       (or (not L) (and L O))
+       (or L (not M))
+       (or (not P) O)
+       (= Z true)
+       (= J (= D 3))))
+      )
+      main@linear_search.exit.split
+    )
+  )
+(define-fun inst5 ( (CHC_COMP_UNUSED Bool) ) Bool (=>
+      (and
+        main@linear_search.exit.split
+        true
+      )
+      false
+    )
+  )
+(assert (inst1 ((as const (Array Int Int)) 0) 0))
+(assert (inst2 ((as const (Array Int Int)) 0) 0 0 (- 1) ((as const (Array Int Int)) 0) (- 1) (store ((as const (Array Int Int)) 7) 5 3) 1 true true 0 ((as const (Array Int Int)) 0) 0 0 0 5 (store (store ((as const (Array Int Int)) 7) 5 3) 1 3)))
+(assert (inst4 5 (store (store ((as const (Array Int Int)) 7) 5 3) 1 3) 5 3 false 0 0 false 0 true 0 false false 0 true true 0 ((as const (Array Int Int)) 0) 0 0 0 false false true true true))
+(assert (inst5 false))
+(check-sat)

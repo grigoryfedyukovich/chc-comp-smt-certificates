@@ -1,0 +1,5 @@
+(define-fun-rec hyp_seek ((arg listOfInt) (i Int)) listOfInt (match arg (((conslistOfInt f0 f1) (ite (<= i 1) f1 (hyp_seek f1 (- i 1)))) (nillistOfInt nillistOfInt))))
+(define-fun view ((xs listOfInt) (j Int)) listOfInt (ite (<= j 0) xs (hyp_seek xs j)))
+(define-fun |adt_new1| ((u0 listOfInt) (u1 listOfInt) (u2 Bool)) Bool (= u2 (= u0 u1)))
+(define-fun |drop| ((u0 Int) (u1 listOfInt) (u2 listOfInt)) Bool (=> (>= u0 0) (and (= u2 (view u1 u0)) (forall ((z Int)) (=> (> z 0) (= (hyp_seek u2 z) (hyp_seek u1 (+ z u0))))))))
+(define-fun |ff| () Bool false)

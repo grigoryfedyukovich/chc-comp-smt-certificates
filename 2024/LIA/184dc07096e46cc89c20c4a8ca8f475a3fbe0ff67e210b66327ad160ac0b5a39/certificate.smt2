@@ -1,0 +1,3 @@
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |INV_REC_g^g| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int) (x6 Int) (x7 Int) (x8 Int) (x9 Int) (x10 Int) (x11 Int)) Bool (and (or (not (<= (+ x11 (* (- 1) x9)) (- 1))) (not (= (+ x8 (* (- 1) x10)) 0)) (not (= (+ x0 (* (- 1) x3)) 0))) (or (not (= (+ x8 (* (- 1) x10)) 0)) (not (>= (+ x11 (* (- 1) x9)) 1)) (not (= (+ x0 (* (- 1) x3)) 0)))))
+(define-fun |INV_REC_g^g_PRE| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int)) Bool (and (or (not (<= (+ x2 (* (- 1) x5)) (- 1))) (not (= (+ x1 (* (- 1) x4)) 0))) (or (not (= (+ x1 (* (- 1) x4)) 0)) (not (>= (+ x2 (* (- 1) x5)) 1)))))

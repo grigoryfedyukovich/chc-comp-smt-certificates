@@ -1,0 +1,5 @@
+(define-fun |fibo| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Int) (x4 Int)) Bool (=> (and x0 (not x1) (not x2)) (and (=> (= x3 0) (= x4 0)) (=> (= x3 1) (= x4 1)) (=> (= x3 2) (= x4 1)) (=> (= x3 3) (= x4 2)) (=> (= x3 4) (= x4 3)) (=> (= x3 5) (= x4 5)) (=> (= x3 6) (= x4 8)) (=> (= x3 7) (= x4 13)) (=> (= x3 8) (= x4 21)) (=> (= x3 9) (= x4 34)) (=> (= x3 10) (= x4 55)))))
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |main@entry| () Bool true)
+(define-fun |fibo@_call| ((x0 Int)) Bool true)
+(define-fun |fibo@.split| ((x0 Int) (x1 Int)) Bool (and (=> (= x1 0) (= x0 0)) (=> (= x1 1) (= x0 1)) (=> (= x1 2) (= x0 1)) (=> (= x1 3) (= x0 2)) (=> (= x1 4) (= x0 3)) (=> (= x1 5) (= x0 5)) (=> (= x1 6) (= x0 8)) (=> (= x1 7) (= x0 13)) (=> (= x1 8) (= x0 21)) (=> (= x1 9) (= x0 34)) (=> (= x1 10) (= x0 55))))

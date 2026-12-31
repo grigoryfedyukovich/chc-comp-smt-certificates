@@ -1,0 +1,7 @@
+(define-fun-rec inc ((xs listOfInt)) listOfInt (match xs ((nillistOfInt nillistOfInt) ((conslistOfInt h t) (conslistOfInt (+ h 1) (inc t))))))
+(define-fun-rec cut ((xs listOfInt) (n Int)) listOfInt (match xs ((nillistOfInt nillistOfInt) ((conslistOfInt h t) (ite (<= n 0) nillistOfInt (conslistOfInt h (cut t (- n 1))))))))
+(define-fun |lmap| ((u0 listOfInt) (u1 listOfInt)) Bool (= u1 (inc u0)))
+(define-fun |f| ((u0 Int) (u1 Int)) Bool (= u1 (+ 1 u0)))
+(define-fun |adt_new1| ((u0 listOfInt) (u1 listOfInt) (u2 Bool)) Bool (= u2 (= u0 u1)))
+(define-fun |take| ((u0 Int) (u1 listOfInt) (u2 listOfInt)) Bool (and (= u2 (cut u1 u0)) (= (inc u2) (cut (inc u1) u0))))
+(define-fun |ff| () Bool false)

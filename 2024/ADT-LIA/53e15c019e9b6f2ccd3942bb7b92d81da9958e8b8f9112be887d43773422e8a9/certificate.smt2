@@ -1,0 +1,6 @@
+(define-fun-rec fw_listOfInt ((a listOfInt)) (Seq Int) (ite ((_ is conslistOfInt) a) (seq.++ (seq.unit (headlistOfInt a)) (fw_listOfInt (taillistOfInt a))) (as seq.empty (Seq Int))))
+(define-fun-rec rv_listOfInt ((a listOfInt)) (Seq Int) (ite ((_ is conslistOfInt) a) (seq.++ (rv_listOfInt (taillistOfInt a)) (seq.unit (headlistOfInt a))) (as seq.empty (Seq Int))))
+(define-fun |qreva| ((x0 listOfInt) (x1 listOfInt) (x2 listOfInt)) Bool (and (= (fw_listOfInt x2) (seq.++ (rv_listOfInt x0) (fw_listOfInt x1))) (= (rv_listOfInt x2) (seq.++ (rv_listOfInt x1) (fw_listOfInt x0)))))
+(define-fun |adt_equals| ((x0 listOfInt) (x1 listOfInt) (x2 Bool)) Bool (=> (= (fw_listOfInt x0) (fw_listOfInt x1)) x2))
+(define-fun |append| ((x0 listOfInt) (x1 listOfInt) (x2 listOfInt)) Bool (and (= (fw_listOfInt x2) (seq.++ (fw_listOfInt x0) (fw_listOfInt x1))) (= (rv_listOfInt x2) (seq.++ (rv_listOfInt x1) (rv_listOfInt x0)))))
+(define-fun |ff| () Bool false)

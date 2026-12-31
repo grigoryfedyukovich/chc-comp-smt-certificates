@@ -1,0 +1,7 @@
+(define-fun emptyval () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec vals ((xs listOfInt)) (Seq Int) (match xs ((nillistOfInt emptyval) ((conslistOfInt h t) (seq.++ (seq.unit h) (vals t))))))
+(define-fun-rec pos ((xs listOfInt)) (Seq Int) (match xs ((nillistOfInt emptyval) ((conslistOfInt h t) (ite (> h 0) (seq.++ (seq.unit h) (pos t)) (pos t))))))
+(define-fun |adt_new1| ((a listOfInt) (b listOfInt) (c Bool)) Bool (or c (distinct (vals a) (vals b))))
+(define-fun |append| ((a listOfInt) (b listOfInt) (c listOfInt)) Bool (and (= (vals c) (seq.++ (vals a) (vals b))) (= (pos c) (seq.++ (pos a) (pos b)))))
+(define-fun |ff| () Bool false)
+(define-fun |filter| ((a listOfInt) (b listOfInt)) Bool (= (vals b) (pos a)))

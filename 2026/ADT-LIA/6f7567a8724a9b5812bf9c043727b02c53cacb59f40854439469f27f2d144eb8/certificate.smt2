@@ -1,0 +1,6 @@
+(define-fun-rec width ((xs list_0)) Int (match xs ((nil_0 0) ((cons_0 h t) (+ 1 (abs (width t)))))))
+(define-fun-rec mag ((x Nat_0)) Int (match x ((Z_0 0) ((S_0 u) (+ 1 (abs (mag u)))))))
+(define-fun |length_0| ((a Nat_0) (b list_0)) Bool (= (mag a) (abs (width b))))
+(define-fun |diseqBool_0| ((a Bool_0) (b Bool_0)) Bool (distinct a b))
+(define-fun |x_2| ((a list_0) (b list_0) (c list_0)) Bool (= (abs (width a)) (+ (abs (width b)) (abs (width c)))))
+(define-fun |even_0| ((a Bool_0) (b Nat_0)) Bool (= (= a true_0) (= (mod (mag b) 2) 0)))

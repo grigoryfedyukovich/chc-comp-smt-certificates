@@ -1,0 +1,55 @@
+(set-logic ALL)
+
+
+(declare-fun |inv| ( Int Int ) Bool)
+
+(define-fun inst1 ( (A Int) (B Int) ) Bool (=>
+      (and
+        (and (= A (- 1)) (= B 1))
+      )
+      (inv B A)
+    )
+  )
+(define-fun inst2 ( (A Int) (B Int) (C Int) (D Int) ) Bool (=>
+      (and
+        (inv D C)
+        (and (= A (ite (<= 0 D) C (* 4 C))) (= B (* (- 2) D)))
+      )
+      (inv B A)
+    )
+  )
+(define-fun inst3 ( (A Int) (B Int) ) Bool (=>
+      (and
+        (inv B A)
+        (and (not (<= B 5143523)) (= 0 (+ B A)))
+      )
+      false
+    )
+  )
+(assert (inst1 (- 1) 1))
+(assert (inst2 (- 1) (- 2) (- 1) 1))
+(assert (inst2 (- 4) 4 (- 1) (- 2)))
+(assert (inst2 (- 4) (- 8) (- 4) 4))
+(assert (inst2 (- 16) 16 (- 4) (- 8)))
+(assert (inst2 (- 16) (- 32) (- 16) 16))
+(assert (inst2 (- 64) 64 (- 16) (- 32)))
+(assert (inst2 (- 64) (- 128) (- 64) 64))
+(assert (inst2 (- 256) 256 (- 64) (- 128)))
+(assert (inst2 (- 256) (- 512) (- 256) 256))
+(assert (inst2 (- 1024) 1024 (- 256) (- 512)))
+(assert (inst2 (- 1024) (- 2048) (- 1024) 1024))
+(assert (inst2 (- 4096) 4096 (- 1024) (- 2048)))
+(assert (inst2 (- 4096) (- 8192) (- 4096) 4096))
+(assert (inst2 (- 16384) 16384 (- 4096) (- 8192)))
+(assert (inst2 (- 16384) (- 32768) (- 16384) 16384))
+(assert (inst2 (- 65536) 65536 (- 16384) (- 32768)))
+(assert (inst2 (- 65536) (- 131072) (- 65536) 65536))
+(assert (inst2 (- 262144) 262144 (- 65536) (- 131072)))
+(assert (inst2 (- 262144) (- 524288) (- 262144) 262144))
+(assert (inst2 (- 1048576) 1048576 (- 262144) (- 524288)))
+(assert (inst2 (- 1048576) (- 2097152) (- 1048576) 1048576))
+(assert (inst2 (- 4194304) 4194304 (- 1048576) (- 2097152)))
+(assert (inst2 (- 4194304) (- 8388608) (- 4194304) 4194304))
+(assert (inst2 (- 16777216) 16777216 (- 4194304) (- 8388608)))
+(assert (inst3 (- 16777216) 16777216))
+(check-sat)

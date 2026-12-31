@@ -1,0 +1,5 @@
+(define-fun-rec cat ((x list_395) (y list_395)) list_395 (match x ((nil_454 y) ((cons_389 h t) (cons_389 h (cat t y))))))
+(define-fun-rec move ((n Int) (x list_395)) list_395 (ite (<= n 0) x (ite (= x nil_454) nil_454 (move (- n 1) (cat (tail_784 x) (cons_389 (head_778 x) nil_454))))))
+(define-fun |x_125924| ((u0 list_395) (u1 list_395) (u2 list_395)) Bool (= u0 (cat u1 u2)))
+(define-fun |diseqlist_389| ((u0 list_395) (u1 list_395)) Bool (distinct u0 u1))
+(define-fun |rotate_12| ((u0 list_395) (u1 Int) (u2 list_395)) Bool (or (and (= u0 nil_454) (= u2 nil_454)) (and (distinct u2 nil_454) (distinct u0 nil_454) (>= u1 0) (= u0 (move u1 u2)) (forall ((j Int)) (=> (>= j 0) (= (move j u0) (move (+ j u1) u2)))))))

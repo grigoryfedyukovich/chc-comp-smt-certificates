@@ -1,0 +1,6 @@
+(define-fun-rec cat ((x listOfInt) (y listOfInt)) listOfInt (match x ((nillistOfInt y) ((conslistOfInt h t) (conslistOfInt h (cat t y))))))
+(define-fun-rec move ((n Int) (x listOfInt)) listOfInt (ite (<= n 0) x (ite (= x nillistOfInt) nillistOfInt (move (- n 1) (cat (taillistOfInt x) (conslistOfInt (headlistOfInt x) nillistOfInt))))))
+(define-fun |adt_equals| ((u0 listOfInt) (u1 listOfInt) (u2 Bool)) Bool (= u2 (= u0 u1)))
+(define-fun |rotate| ((u0 Int) (u1 listOfInt) (u2 listOfInt)) Bool (or (and (= u2 nillistOfInt) (= u1 nillistOfInt)) (and (distinct u1 nillistOfInt) (distinct u2 nillistOfInt) (>= u0 0) (= u2 (move u0 u1)) (forall ((j Int)) (=> (>= j 0) (= (move j u2) (move (+ j u0) u1)))))))
+(define-fun |append| ((u0 listOfInt) (u1 listOfInt) (u2 listOfInt)) Bool (= u2 (cat u0 u1)))
+(define-fun |ff| () Bool false)

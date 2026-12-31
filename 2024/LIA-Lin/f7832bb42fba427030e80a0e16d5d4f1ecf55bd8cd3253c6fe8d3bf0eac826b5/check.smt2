@@ -1,0 +1,97 @@
+(set-logic ALL)
+
+
+(define-fun |inv_main17| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int)) Bool (and (or (not (<= x4 5)) (not (>= (+ (* 8 x4) (* (- 1) x1)) (- 23)))) (or (not (>= x4 7)) (not (<= (+ (* 2 x4) (* (- 1) x1)) (- 1)))) (or (not (<= x4 9)) (not (>= (+ (* 4 x4) (* (- 1) x1)) (- 7)))) (not (<= x4 0)) (not (<= (+ (* 8 x4) (* (- 1) x1)) (- 25))) (or (not (>= x4 2)) (not (<= (+ (* 4 x4) (* (- 1) x1)) (- 9)))) (not (>= (+ (* 2 x4) (* (- 1) x1)) 1))))
+(define-fun |inv_main8| ((x0 Int) (x1 Int) (x2 Int) (x3 Int)) Bool (and (not (<= x2 0)) (or (not (<= x2 5)) (not (>= x2 2))) (or (not (<= x2 15)) (not (>= x2 7))) (not (>= x2 17))))
+(define-fun |inv_main3| ((x0 Int)) Bool true)
+(define-fun |inv_main21| ((x0 Int) (x1 Int) (x2 Int)) Bool (and (not (<= (+ x1 (* (- 1) x2)) (- 1))) (not (>= (+ x1 (* (- 1) x2)) 1))))
+(push)
+(assert (not (forall ( (A Int) ) 
+    (=>
+      (and
+        true
+      )
+      (inv_main3 A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) ) 
+    (=>
+      (and
+        (inv_main17 C G F E D)
+        (and (= B (+ 2 D)) (<= D 9) (= A (+ 4 (* 2 D))))
+      )
+      (inv_main17 C G F B A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) ) 
+    (=>
+      (and
+        (inv_main8 C F D E)
+        (and (= B (+ 4 (* 2 D))) (<= D 9) (= A (+ 2 D)))
+      )
+      (inv_main8 C F B A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) ) 
+    (=>
+      (and
+        (inv_main17 B F E D C)
+        (and (not (<= C 9)) (= A (* 2 C)))
+      )
+      (inv_main21 B F A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (v_1 Int) (v_2 Int) (v_3 Int) ) 
+    (=>
+      (and
+        (inv_main3 A)
+        (and (= v_1 A) (= 1 v_2) (= 0 v_3))
+      )
+      (inv_main8 A v_1 v_2 v_3)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (v_5 Int) (v_6 Int) (v_7 Int) ) 
+    (=>
+      (and
+        (inv_main8 B E C D)
+        (and (not (<= C 9)) (= A (* 2 C)) (= v_5 B) (= 0 v_6) (= 1 v_7))
+      )
+      (inv_main17 B A v_5 v_6 v_7)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) ) 
+    (=>
+      (and
+        (inv_main21 B C A)
+        (not (= C A))
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

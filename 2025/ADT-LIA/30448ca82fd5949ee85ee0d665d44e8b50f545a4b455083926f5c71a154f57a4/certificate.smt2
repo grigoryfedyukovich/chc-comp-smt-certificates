@@ -1,0 +1,8 @@
+(define-fun-rec clean ((xs list_125)) Bool (match xs ((nil_139 true) ((cons_125 h t) (and (or (= h ESC_0) (not (or (= h ESC_0) (= h P_163) (= h Q_54) (= h R_210)))) (clean t))))))
+(define-fun |code_0| ((u0 Token_0) (u1 Token_0)) Bool (= u0 (ite (= u1 R_210) C_10 (ite (= u1 Q_54) B_21 (ite (= u1 P_163) A_30 u1)))))
+(define-fun |isSpecial_0| ((u0 Bool_177) (u1 Token_0)) Bool (= (= u0 true_177) (or (= u1 ESC_0) (= u1 P_163) (= u1 Q_54) (= u1 R_210))))
+(define-fun |formula_1| ((u0 Bool_177) (u1 list_125)) Bool (= (= u0 true_177) (clean u1)))
+(define-fun |not_178| ((u0 Bool_177) (u1 Bool_177)) Bool (distinct u0 u1))
+(define-fun |ok_0| ((u0 Bool_177) (u1 Token_0)) Bool (= (= u0 true_177) (or (= u1 ESC_0) (not (or (= u1 ESC_0) (= u1 P_163) (= u1 Q_54) (= u1 R_210))))))
+(define-fun |escape_0| ((u0 list_125) (u1 list_125)) Bool (clean u0))
+(define-fun |and_177| ((u0 Bool_177) (u1 Bool_177) (u2 Bool_177)) Bool (= (= u0 true_177) (and (= u1 true_177) (= u2 true_177))))

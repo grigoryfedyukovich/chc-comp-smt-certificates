@@ -1,0 +1,5 @@
+(define-fun |%main.9| ((x0 Int) (x1 Int) (x2 Bool) (x3 Bool) (x4 Bool)) Bool (or (not x4) (not (<= (+ x1 (* (- 1) x0)) 0))))
+(define-fun |%main| ((x0 Bool)) Bool (not x0))
+(define-fun |%main.3| ((x0 Int) (x1 Int) (x2 Bool) (x3 Bool)) Bool (or x2 (not x3)))
+(define-fun |%main.5| ((x0 Int) (x1 Int) (x2 Bool) (x3 Bool) (x4 Bool)) Bool (or (not x4) (not (<= (+ x1 (* (- 1) x0)) 0))))
+(define-fun |%main.2| ((x0 Int) (x1 Int) (x2 Bool) (x3 Bool)) Bool (or (not x3) (not (<= (+ x1 (* (- 1) x0)) 0))))

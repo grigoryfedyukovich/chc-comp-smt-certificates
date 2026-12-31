@@ -1,0 +1,5 @@
+(define-fun |top_step| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Bool) (x4 Bool) (x5 Bool) (x6 Bool) (x7 Bool) (x8 Bool) (x9 Bool)) Bool (and (or x1 x4 (not x3) x2) (or (not x6) x3) (or (not x7) (not x8) x4) (or (= x8 x2) x5) (or x1 (not x4) x2 x3) (or (not x2) x1 x4 x3) (or x6 (not x3) x7) (or (not x4) x7) (or (not x5) (not x8)) (or (not x5) x7) (or x6 (not x3) (not x8)) (or (not x5) x1) (or x4 (not x7) (not x6)) (or (not x5) (not x6))))
+(define-fun |MAIN| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Bool) (x4 Bool)) Bool (and (or x1 x0 x2) x4 (or (not x1) (not x2)) (or (not x0) (not x1)) (or (not x0) (not x2))))
+(define-fun |ERR| () Bool false)
+(define-fun |INIT_STATE| () Bool true)
+(define-fun |top_reset| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Bool) (x4 Bool) (x5 Bool) (x6 Bool) (x7 Bool)) Bool x7)

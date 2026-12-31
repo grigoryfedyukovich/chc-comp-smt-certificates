@@ -1,0 +1,6 @@
+(define-fun-rec ok ((x list_194)) Bool (ite ((_ is nil_220) x) true (or (= (tail_388 x) nil_220) (and (<= (head_388 x) (head_388 (tail_388 x))) (ok (tail_388 x))))))
+(define-fun |ordered_18| ((a Bool_265) (b list_194)) Bool (=> (ok b) (= a true_265)))
+(define-fun |and_265| ((a Bool_265) (b Bool_265) (c Bool_265)) Bool (=> (and (= b true_265) (= c true_265)) (= a true_265)))
+(define-fun |bubble_4| ((a pair_82) (b list_194)) Bool (=> (= (projpair_164 a) false_265) (ok b)))
+(define-fun |bubsort_4| ((a list_194) (b list_194)) Bool (ok a))
+(define-fun |leq_41| ((a Bool_265) (b Int) (c Int)) Bool (= (= a true_265) (<= b c)))

@@ -1,0 +1,7 @@
+(define-fun state ((q Bool) (p Bool) (o Bool) (g (_ BitVec 32)) (k (_ BitVec 32)) (l (_ BitVec 32)) (d (_ BitVec 32)) (h (_ BitVec 32))) Bool (and (not o)
+ (=> q (and (bvsge l #x00000000) (= ((_ extract 0 0) d) #b0)
+  (or (= l #x7fffffff)
+   (and (bvsge d #x00000000) (bvsle d (bvadd l #x00000001))
+        (= h (bvsub l (bvlshr d #x00000001)))))))
+ (=> p (and (bvsge l #x00000000) (bvsge g #x00000000)
+  (= (bvadd h g) (bvlshr l #x00000001))))))

@@ -1,0 +1,83 @@
+(set-logic ALL)
+
+
+(define-fun |repeat$unknown:2| ((x0 Int) (x1 Int)) Bool (and (not (<= (+ x0 (* (- 1) x1)) 0)) (not (>= (+ x0 (* (- 1) x1)) 2))))
+(define-fun |succ$unknown:7| ((x0 Int) (x1 Int)) Bool (and (not (<= (+ x1 (* (- 1) x0)) (- 2))) (not (>= (+ x1 (* (- 1) x0)) 0))))
+(define-fun |repeat$unknown:5| ((x0 Int) (x1 Int) (x2 Int)) Bool (and (or (not (<= x1 0)) (not (<= (+ x2 (* (- 1) x0)) (- 1)))) (or (not (>= x1 0)) (not (>= (+ x2 (* (- 1) x0)) 1)))))
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) ) 
+    (=>
+      (and
+        (|repeat$unknown:2| A B)
+        (and (= 0 D) (= E (+ (- 1) C)) (not (= (= 0 D) (= C 0))))
+      )
+      (|repeat$unknown:2| A B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) ) 
+    (=>
+      (and
+        (|succ$unknown:7| A C)
+        (= B 0)
+      )
+      (|repeat$unknown:2| A C)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) ) 
+    (=>
+      (and
+        (|repeat$unknown:2| G F)
+        (|repeat$unknown:5| F C E)
+        (and (= 0 D) (= A G) (= E (+ (- 1) B)) (not (= (= 0 D) (= B 0))))
+      )
+      (|repeat$unknown:5| A C B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (and (not (= 0 D)) (= A C) (not (= (= 0 D) (= B 0))))
+      )
+      (|repeat$unknown:5| A C B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) ) 
+    (=>
+      (and
+        (= A (+ 1 B))
+      )
+      (|succ$unknown:7| A B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) ) 
+    (=>
+      (and
+        (|repeat$unknown:5| C B A)
+        (and (= 0 D) (= B 0) (not (= (= 0 D) (= C A))))
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

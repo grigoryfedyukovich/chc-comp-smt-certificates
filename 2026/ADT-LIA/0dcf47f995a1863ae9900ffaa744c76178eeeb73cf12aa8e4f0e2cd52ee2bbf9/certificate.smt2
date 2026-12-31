@@ -1,0 +1,6 @@
+(define-fun emptyWord () (Seq Int) (as seq.empty (Seq Int)))
+(define-fun-rec word ((xs list_254)) (Seq Int) (match xs ((nil_284 emptyWord) ((cons_254 h t) (seq.++ (seq.unit h) (word t))))))
+(define-fun-rec back ((xs list_254)) (Seq Int) (match xs ((nil_284 emptyWord) ((cons_254 h t) (seq.++ (back t) (seq.unit h))))))
+(define-fun |diseqlist_254| ((u0 list_254) (u1 list_254)) Bool (distinct (word u0) (word u1)))
+(define-fun |x_55891| ((u0 list_254) (u1 list_254) (u2 list_254)) Bool (and (= (word u0) (seq.++ (word u1) (word u2))) (= (back u0) (seq.++ (back u2) (back u1)))))
+(define-fun |rev_16| ((u0 list_254) (u1 list_254)) Bool (and (= (word u0) (back u1)) (= (back u0) (word u1))))

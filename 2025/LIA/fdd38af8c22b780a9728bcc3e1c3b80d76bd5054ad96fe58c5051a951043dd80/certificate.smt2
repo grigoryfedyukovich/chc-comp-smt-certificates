@@ -1,0 +1,5 @@
+(define-fun |main@verifier.error.split| () Bool false)
+(define-fun |main@entry| () Bool true)
+(define-fun |mult@_call| ((@arg0 Int) (@arg1 Int)) Bool true)
+(define-fun |mult| ((u0 Bool) (u1 Bool) (u2 Bool) (u3 Int) (u4 Int) (u5 Int)) Bool (=> (and u0 (not u1) (>= u4 0)) (= u5 (* u3 u4))))
+(define-fun |mult@.split| ((u0 Int) (u1 Int) (u2 Int)) Bool (=> (>= u1 0) (= u0 (* u2 u1))))

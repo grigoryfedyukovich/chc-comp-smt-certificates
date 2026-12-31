@@ -1,0 +1,8 @@
+(define-fun emptyval () (Seq Nat_0) (as seq.empty (Seq Nat_0)))
+(define-fun-rec vals ((xs list_0)) (Seq Nat_0) (match xs ((nil_0 emptyval) ((cons_0 h t) (seq.++ (seq.unit h) (vals t))))))
+(define-fun-rec back ((xs list_0)) Nat_0 (match xs ((nil_0 Z_0) ((cons_0 h t) (ite (= t nil_0) h (back t))))))
+(define-fun |diseqNat_0| ((a Nat_0) (b Nat_0)) Bool (distinct a b))
+(define-fun |x_6| ((a list_0) (b list_0) (c list_0)) Bool (= (vals a) (seq.++ (vals b) (vals c))))
+(define-fun |diseqlist_0| ((a list_0) (b list_0)) Bool (distinct (vals a) (vals b)))
+(define-fun |butlast_0| ((a list_0) (b list_0)) Bool (=> (distinct b nil_0) (= (vals b) (seq.++ (vals a) (seq.unit (back b))))))
+(define-fun |last_0| ((a Nat_0) (b list_0)) Bool (= a (back b)))

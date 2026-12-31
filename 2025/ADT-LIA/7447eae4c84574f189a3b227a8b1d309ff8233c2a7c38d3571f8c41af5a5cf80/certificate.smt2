@@ -1,0 +1,7 @@
+(define-fun-rec hyp_cut ((arg list_0)) list_0 (match arg ((nil_0 nil_0) ((cons_0 f0 f1) (ite (= f1 nil_0) nil_0 (cons_0 f0 (hyp_cut f1)))))))
+(define-fun-rec hyp_last ((arg list_0)) Nat_0 (match arg ((nil_0 Z_0) ((cons_0 f0 f1) (ite (= f1 nil_0) f0 (hyp_last f1))))))
+(define-fun-rec hyp_undo ((arg Nat_0) (xs list_0)) list_0 (match arg (((S_0 f0) (cons_0 (hyp_last (hyp_undo f0 xs)) (hyp_cut (hyp_undo f0 xs)))) (Z_0 xs))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct u0 u1))
+(define-fun |diseqlist_0| ((u0 list_0) (u1 list_0)) Bool (distinct u0 u1))
+(define-fun |rotate_0| ((u0 list_0) (u1 Nat_0) (u2 list_0)) Bool (and (= (= u0 nil_0) (= u2 nil_0)) (=> (distinct u2 nil_0) (= u2 (hyp_undo u1 u0)))))
+(define-fun |x_0| ((u0 list_0) (u1 list_0) (u2 list_0)) Bool (=> (and (distinct u2 nil_0) (= (tail_0 u2) nil_0)) (and (distinct u0 nil_0) (= (hyp_cut u0) u1) (= (hyp_last u0) (head_0 u2)))))

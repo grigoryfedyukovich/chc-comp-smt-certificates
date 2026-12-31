@@ -1,0 +1,85 @@
+(set-logic ALL)
+
+
+(declare-fun |__VERIFIER_assert@_1| ( (Array Int Int) (Array Int Int) Int ) Bool)
+(declare-fun |main@verifier.error.split| ( ) Bool)
+(declare-fun |__VERIFIER_assert@_call3| ( (Array Int Int) (Array Int Int) Int ) Bool)
+(declare-fun |main@_bb2| ( (Array Int Int) (Array Int Int) Int Int Int ) Bool)
+(declare-fun |main@entry| ( (Array Int Int) (Array Int Int) ) Bool)
+(declare-fun |__VERIFIER_assert| ( Bool Bool Bool (Array Int Int) (Array Int Int) (Array Int Int) (Array Int Int) Int ) Bool)
+
+(define-fun inst7 ( (A (Array Int Int)) (B (Array Int Int)) ) Bool (=>
+      (and
+        true
+      )
+      (main@entry A B)
+    )
+  )
+(define-fun inst8 ( (A (Array Int Int)) (B (Array Int Int)) (C Int) (D Int) (E Bool) (F Bool) (G Bool) (H (Array Int Int)) (I (Array Int Int)) (J Int) (K (Array Int Int)) (L (Array Int Int)) (M Bool) (N Bool) (O Int) (P (Array Int Int)) (Q (Array Int Int)) (R Int) (S Int) (T Int) ) Bool (=>
+      (and
+        (main@entry I A)
+        (and (= H (store B S C))
+     (= C (+ 4 D))
+     (= J D)
+     (= T (+ 28 D))
+     (not (<= D 0))
+     (or (not N) (not M) (= K H))
+     (or (not N) (not M) (= L I))
+     (or (not N) (not M) (= P L))
+     (or (not N) (not M) (= Q K))
+     (or (not N) (not M) (= O J))
+     (or (not N) (not M) (= R O))
+     (or (not (<= C 0)) (<= D 0))
+     (or (not (<= J 0)) (<= D 0))
+     (or (not (<= T 0)) (<= D 0))
+     (or (not G) (and G F))
+     (or (not M) (and N M))
+     (or (not N) (and N G))
+     (not E)
+     (= M true)
+     (= B (store A S 0)))
+      )
+      (main@_bb2 P Q R S T)
+    )
+  )
+(define-fun inst10 ( (A (Array Int Int)) (B Int) (C Bool) (D Bool) (E (Array Int Int)) (F Int) (G Int) (H Int) (I Bool) (J Bool) (K Bool) (L Bool) (M Int) (N Bool) (O Bool) (P Bool) (Q Bool) (R Bool) ) Bool (=>
+      (and
+        (main@_bb2 A E G F B)
+        (let ((a!1 (ite (>= G 0)
+                (or (not (<= H G)) (not (>= H 0)))
+                (and (not (<= H G)) (not (<= 0 H)))))
+      (a!2 (ite (>= B 0)
+                (or (not (<= G B)) (not (>= G 0)))
+                (and (not (<= G B)) (not (<= 0 G))))))
+  (and (or (not J) (= I (= G H)) (= I a!1))
+       (or (not L) (not K) (not J))
+       (or (not J) (= H (select E F)))
+       (or (not J) (= M (ite I 1 0)))
+       (or (not J) (and D J))
+       (or (not P) (and O P))
+       (or (not Q) (and Q P))
+       (or (not R) (and R Q))
+       (or (not L) (and L J))
+       (or (not O) (= N (= M 0)))
+       (or (not O) (and O L))
+       (or (not O) N)
+       (= R true)
+       (not C)
+       (= C a!2)))
+      )
+      main@verifier.error.split
+    )
+  )
+(define-fun inst11 ( (CHC_COMP_UNUSED Bool) ) Bool (=>
+      (and
+        main@verifier.error.split
+        true
+      )
+      false
+    )
+  )
+(assert (inst7 ((as const (Array Int Int)) 0) ((as const (Array Int Int)) 0)))
+(assert (inst8 ((as const (Array Int Int)) 0) ((as const (Array Int Int)) 0) 5 1 false true true (store ((as const (Array Int Int)) 0) 0 5) ((as const (Array Int Int)) 0) 1 (store ((as const (Array Int Int)) 0) 0 5) ((as const (Array Int Int)) 0) true true 1 ((as const (Array Int Int)) 0) (store ((as const (Array Int Int)) 0) 0 5) 1 0 29))
+(assert (inst10 ((as const (Array Int Int)) 0) 29 false true (store ((as const (Array Int Int)) 0) 0 5) 0 1 5 false true false true 0 true true true true true))
+(assert (inst11 false))
+(check-sat)

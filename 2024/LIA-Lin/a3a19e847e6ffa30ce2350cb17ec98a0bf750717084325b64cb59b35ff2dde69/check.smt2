@@ -1,0 +1,62 @@
+(set-logic ALL)
+
+
+(define-fun |inv_main3| ((x0 Int)) Bool true)
+(define-fun |inv_main4| ((x0 Int)) Bool (= x0 0))
+(push)
+(assert (not (forall ( (A Int) ) 
+    (=>
+      (and
+        (= A 268435440)
+      )
+      (inv_main3 A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) ) 
+    (=>
+      (and
+        (inv_main3 A)
+        (and (<= 1 A) (<= 0 A) (= B (+ (- 2) A)))
+      )
+      (inv_main3 B)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) ) 
+    (=>
+      (and
+        (inv_main3 A)
+        (and (<= 0 A) (not (<= 1 A)))
+      )
+      (inv_main4 A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) ) 
+    (=>
+      (and
+        (inv_main4 A)
+        (and (not (= B 0))
+     (<= (- 1) B)
+     (<= 0 A)
+     (<= B 1)
+     (or (not (<= 1 B)) (<= 1 A))
+     (or (not (<= B (- 1))) (<= A (- 1)))
+     (= A (+ (* 2 C) B)))
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

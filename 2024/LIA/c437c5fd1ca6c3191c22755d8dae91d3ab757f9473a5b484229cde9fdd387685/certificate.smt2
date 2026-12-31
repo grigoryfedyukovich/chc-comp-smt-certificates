@@ -1,0 +1,5 @@
+(define-fun |fibo2| ((x0 Bool) (x1 Bool) (x2 Bool) (x3 Int) (x4 Int)) Bool (and (or (not x0) (not (<= x3 1)) (not (>= x4 2)) x1) (or (not (>= x4 3)) (not x0) (not (<= x3 3)) x2) (or (not x0) (not (>= x4 1)) (not (<= x3 0)) x1) (or (not x0) (not (<= x4 (- 1))) x2) (or (not x0) (not (>= x3 3)) (not (<= x4 1)) x2) (or (not x0) (not (>= x3 1)) (not (<= x4 0)) x2)))
+(define-fun |main@entry| () Bool true)
+(define-fun |main@entry.split| () Bool false)
+(define-fun |fibo2@_tail| ((x0 Int)) Bool true)
+(define-fun |fibo2@.split| ((x0 Int) (x1 Int)) Bool (and (or (not (<= x0 1)) (not (>= x1 3))) (or (not (<= x1 0)) (not (>= x0 1))) (or (not (<= x1 3)) (not (>= x0 3))) (or (not (<= x0 0)) (not (>= x1 1))) (not (<= x0 (- 1))) (or (not (<= x1 1)) (not (>= x0 2)))))

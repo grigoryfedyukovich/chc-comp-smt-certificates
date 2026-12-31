@@ -1,0 +1,8 @@
+(define-fun-rec sz_list_0 ((a list_0)) Int (ite ((_ is nil_0) a) 0 (+ 1 (abs (sz_list_0 (tail_0 a))))))
+(define-fun-rec sz_Bool_0 ((a Bool_0)) Int (ite ((_ is false_0) a) 0 1))
+(define-fun-rec sz_Nat_0 ((a Nat_0)) Int (ite ((_ is Z_0) a) 0 (+ 1 (abs (sz_Nat_0 (projS_0 a))))))
+(define-fun |x_1| ((x0 Bool_0) (x1 Nat_0) (x2 Nat_0)) Bool true)
+(define-fun |delete_0| ((x0 list_0) (x1 Nat_0) (x2 list_0)) Bool (<= (abs (sz_list_0 x0)) (abs (sz_list_0 x2))))
+(define-fun |x_5| ((x0 Bool_0) (x1 Nat_0) (x2 Nat_0)) Bool (= (abs (sz_Bool_0 x0)) (ite (<= (abs (sz_Nat_0 x1)) (abs (sz_Nat_0 x2))) 1 0)))
+(define-fun |diseqBool_0| ((x0 Bool_0) (x1 Bool_0)) Bool (distinct (abs (sz_Bool_0 x0)) (abs (sz_Bool_0 x1))))
+(define-fun |len_0| ((x0 Nat_0) (x1 list_0)) Bool (= (abs (sz_Nat_0 x0)) (abs (sz_list_0 x1))))

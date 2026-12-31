@@ -1,0 +1,5 @@
+(define-fun tokenStep ((v Tok_4) (w E_71)) E_71 (ite (= v C_90) (Plus_141 (Plus_141 (projPlus_68 w) (projPlus_68 (projPlus_69 w))) (projPlus_69 (projPlus_69 w))) (ite (= v Y_3281) (Plus_141 EY_3 w) (ite (= v X_127941) (Plus_141 EX_3 w) w))))
+(define-fun-rec runTokens ((xs list_420) (s E_71)) E_71 (match xs ((nil_482 s) ((cons_414 h t) (tokenStep h (runTokens t s))))))
+(define-fun |lin_4| ((u0 list_420) (u1 E_71)) Bool (forall ((w E_71)) (= (runTokens u0 w) (Plus_141 u1 w))))
+(define-fun |diseqE_11| ((u0 E_71) (u1 E_71)) Bool (distinct u0 u1))
+(define-fun |x_127942| ((u0 list_420) (u1 list_420) (u2 list_420)) Bool (forall ((w E_71)) (= (runTokens u0 w) (runTokens u1 (runTokens u2 w)))))

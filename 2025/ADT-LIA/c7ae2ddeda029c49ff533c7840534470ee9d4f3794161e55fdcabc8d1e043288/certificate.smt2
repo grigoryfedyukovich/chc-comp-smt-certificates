@@ -1,0 +1,7 @@
+(define-fun-rec width ((l list_224)) Int (match l ((nil_254 0) ((cons_224 h t) (+ 1 (abs (width t)))))))
+(define-fun-rec entries ((l list_224)) (Array Int Int) (match l ((nil_254 ((as const (Array Int Int)) 0)) ((cons_224 h t) (store (entries t) (abs (width t)) h)))))
+(define-fun-rec diff ((x list_224) (y list_224)) Int (match x ((nil_254 0) ((cons_224 h t) (ite (= h (head_448 y)) (diff t (tail_448 y)) (abs (width t)))))))
+(define-fun |diseqlist_224| ((u0 list_224) (u1 list_224)) Bool (not (and (= (abs (width u0)) (abs (width u1))) (let ((i (diff u0 u1))) (=> (and (>= i 0) (< i (abs (width u0)))) (= (select (entries u0) i) (select (entries u1) i)))))))
+(define-fun |x_54160| ((u0 list_224) (u1 list_224) (u2 list_224)) Bool (or false (and (= (abs (width u0)) (+ (abs (width u1)) (abs (width u2)))) (forall ((j Int)) (=> (and (>= j 0) (< j (+ (abs (width u1)) (abs (width u2))))) (= (select (entries u0) j) (ite (< j (abs (width u2))) (select (entries u2) j) (select (entries u1) (- j (abs (width u2)))))))))))
+(define-fun |length_41| ((u0 Int) (u1 list_224)) Bool (= u0 (abs (width u1))))
+(define-fun |rotate_5| ((u0 list_224) (u1 Int) (u2 list_224)) Bool (or false (and (= (abs (width u0)) (abs (width u2))) (or (= (abs (width u2)) 0) (>= u1 0)) (=> (<= u1 (abs (width u2))) (and (= (abs (width u0)) (abs (width u2))) (forall ((j Int)) (=> (and (>= j 0) (< j (abs (width u2)))) (= (select (entries u0) j) (select (entries u2) (ite (>= j u1) (- j u1) (+ (- j u1) (abs (width u2)))))))))))))

@@ -1,0 +1,135 @@
+(set-logic ALL)
+
+
+(define-fun |INV_MAIN_2| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int)) Bool (and (= x1 x4) (or (and (= x3 (+ x0 1)) (= x5 (+ x2 x0)) (or (<= x0 x1) (= x0 0))) (and (= x0 x3) (= x2 x5)))))
+(define-fun |END_QUERY| () Bool false)
+(define-fun |INV_MAIN_1| ((x0 Int) (x1 Int) (x2 Int) (x3 Int) (x4 Int) (x5 Int)) Bool (and (= x0 x3) (= x1 x4) (= x2 x5)))
+(push)
+(assert (not (forall ( (A Int) (B Int) (v_2 Int) (v_3 Int) (v_4 Int) (v_5 Int) ) 
+    (=>
+      (and
+        (and (= A B) (= 1 v_2) (= 1 v_3) (= 1 v_4) (= 1 v_5))
+      )
+      (INV_MAIN_1 v_2 A v_3 v_4 B v_5)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) ) 
+    (=>
+      (and
+        (INV_MAIN_1 E F G H I J)
+        (and (= C (* 5 G)) (= B (+ 1 H)) (= A (* 5 J)) (<= E F) (<= H I) (= D (+ 1 E)))
+      )
+      (INV_MAIN_1 D F C B I A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (INV_MAIN_1 C D E F G H)
+        (and (= A (* 5 E)) (<= C D) (not (<= F G)) (= B (+ 1 C)))
+      )
+      (INV_MAIN_1 B D A F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (INV_MAIN_1 C D E F G H)
+        (and (= A (* 5 H)) (not (<= C D)) (<= F G) (= B (+ 1 F)))
+      )
+      (INV_MAIN_1 C D E B G A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (v_6 Int) (v_7 Int) ) 
+    (=>
+      (and
+        (INV_MAIN_1 A C D B E F)
+        (and (not (<= B E)) (not (<= A C)) (= 0 v_6) (= 1 v_7))
+      )
+      (INV_MAIN_2 v_6 C D v_7 E F)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) ) 
+    (=>
+      (and
+        (INV_MAIN_2 A B E C D F)
+        (and (not (<= A B)) (not (<= C D)) (not (= E F)))
+      )
+      END_QUERY
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) (I Int) (J Int) ) 
+    (=>
+      (and
+        (INV_MAIN_2 G E F J H I)
+        (and (= C (+ F G)) (= B (+ 1 J)) (= A (+ I J)) (<= G E) (<= J H) (= D (+ 1 G)))
+      )
+      (INV_MAIN_2 D E C B H A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (INV_MAIN_2 E C D F G H)
+        (and (= A (+ D E)) (<= E C) (not (<= F G)) (= B (+ 1 E)))
+      )
+      (INV_MAIN_2 B C A F G H)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (A Int) (B Int) (C Int) (D Int) (E Int) (F Int) (G Int) (H Int) ) 
+    (=>
+      (and
+        (INV_MAIN_2 C D E H F G)
+        (and (= A (+ G H)) (not (<= C D)) (<= H F) (= B (+ 1 H)))
+      )
+      (INV_MAIN_2 C D E B F A)
+    )
+  )
+))
+(check-sat)
+(pop)
+(push)
+(assert (not (forall ( (CHC_COMP_UNUSED Bool) ) 
+    (=>
+      (and
+        END_QUERY
+        true
+      )
+      false
+    )
+  )
+))
+(check-sat)
+(pop)

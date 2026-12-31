@@ -1,0 +1,5 @@
+(define-fun |$innerFunc:1-f$unknown:4| ((x0 Int) (x1 Int)) Bool (not (>= (+ x1 (* (- 1) x0)) 2)))
+(define-fun |cps_sum$unknown:10| ((x0 Int) (x1 Int)) Bool (not (>= (+ x1 (* (- 1) x0)) 1)))
+(define-fun |$innerFunc:1-f$unknown:2| ((x0 Int) (x1 Int)) Bool (not (<= (+ x0 (* (- 2) x1)) (- 2))))
+(define-fun |cps_sum$unknown:9| ((x0 Int)) Bool true)
+(define-fun |$innerFunc:2-f$unknown:7| ((x0 Int) (x1 Int)) Bool (not (<= (+ x0 (* (- 1) x1)) (- 1))))

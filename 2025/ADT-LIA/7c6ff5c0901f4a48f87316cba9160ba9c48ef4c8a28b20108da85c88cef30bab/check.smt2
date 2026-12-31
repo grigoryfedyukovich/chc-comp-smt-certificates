@@ -1,0 +1,78 @@
+(declare-datatypes ((Nat_0 0)) (((zero_0) (succ_0 (p_0 Nat_0)))))
+(declare-fun mag (Nat_0) Int)
+(assert (= (mag zero_0) 0))
+(assert (forall ((u Nat_0)) (= (mag (succ_0 u)) (+ 1 (abs (mag u))))))
+(define-fun |diseqNat_0| ((a Nat_0) (b Nat_0)) Bool (distinct (abs (mag a)) (abs (mag b))))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |altmul_0| ((a Nat_0) (b Nat_0) (c Nat_0)) Bool (= (abs (mag a)) (* (abs (mag b)) (abs (mag c)))))
+(define-fun |plus_0| ((a Nat_0) (b Nat_0) (c Nat_0)) Bool (= (abs (mag a)) (+ (abs (mag b)) (abs (mag c)))))
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (v_2 Nat_0)) (=> (and (and (= A (succ_0 B)) (= v_2 zero_0))) (diseqNat_0 v_2 A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (v_2 Nat_0)) (=> (and (and (= A (succ_0 B)) (= v_2 zero_0))) (diseqNat_0 A v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0)) (=> (and (diseqNat_0 C D) (and (= B (succ_0 C)) (= A (succ_0 D)))) (diseqNat_0 B A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0) (E Nat_0)) (=> (and (plus_0 C D E) (and (= A (succ_0 D)) (= B (succ_0 C)))) (plus_0 B A E)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (v_1 Nat_0) (v_2 Nat_0)) (=> (and (and true (= v_1 zero_0) (= v_2 A))) (plus_0 A v_1 v_2)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0) (E Nat_0) (F Nat_0) (G Nat_0) (H Nat_0) (v_8 Nat_0)) (=> (and (plus_0 C F G) (altmul_0 D H G) (plus_0 E v_8 D) (plus_0 F E H) (and (= v_8 (succ_0 zero_0)) (= B (succ_0 H)) (= A (succ_0 G)))) (altmul_0 C B A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (v_2 Nat_0) (v_3 Nat_0)) (=> (and (and (= A (succ_0 B)) (= v_2 zero_0) (= v_3 zero_0))) (altmul_0 v_2 A v_3)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (v_1 Nat_0) (v_2 Nat_0)) (=> (and (and true (= v_1 zero_0) (= v_2 zero_0))) (altmul_0 v_1 v_2 A)))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0)) (=> (and (diseqNat_0 A B) (altmul_0 B D C) (altmul_0 A C D) true) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0) (E Nat_0) (F Nat_0) (G Nat_0)) (=> (and (plus_0 B E A) (plus_0 D C G) (plus_0 C E F) (diseqNat_0 B D) (plus_0 A F G) true) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (C Nat_0) (D Nat_0)) (=> (and (diseqNat_0 A B) (plus_0 B D C) (plus_0 A C D) true) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (v_2 Nat_0)) (=> (and (diseqNat_0 A B) (plus_0 A B v_2) (= v_2 zero_0)) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((A Nat_0) (B Nat_0) (v_2 Nat_0)) (=> (and (diseqNat_0 A B) (plus_0 A v_2 B) (= v_2 zero_0)) CHC_COMP_FALSE))))
+(check-sat)
+(pop 1)
+
+(push 1)
+(assert (not (forall ((CHC_COMP_UNUSED Bool)) (=> (and CHC_COMP_FALSE) false))))
+(check-sat)
+(pop 1)

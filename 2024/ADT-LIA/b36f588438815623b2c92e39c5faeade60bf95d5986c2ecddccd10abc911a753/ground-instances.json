@@ -1,0 +1,1 @@
+{"index_base":1,"source_sha256":"b36f588438815623b2c92e39c5faeade60bf95d5986c2ecddccd10abc911a753","fields":["source_assertion","ordered_arguments_smtlib"],"instances":[[2,"((conslistOfInt 2 nillistOfInt) 2 nillistOfInt true)"],[6,"((conslistOfInt 2 nillistOfInt) 2 nillistOfInt)"],[9,"(true 2 nillistOfInt (conslistOfInt 2 nillistOfInt))"],[10,"(false)"]]}

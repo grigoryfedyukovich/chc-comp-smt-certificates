@@ -1,0 +1,6 @@
+(define-fun-rec asc ((xs list_82)) Bool (match xs ((nil_87 true) ((cons_82 h t) (and (or (= t nil_87) (<= h (head_164 t))) (asc t))))))
+(define-fun |leq_7| ((u0 Bool_108) (u1 Int) (u2 Int)) Bool (= (= u0 true_108) (<= u1 u2)))
+(define-fun |ordered_3| ((u0 Bool_108) (u1 list_82)) Bool (= (= u0 true_108) (asc u1)))
+(define-fun |insert_2| ((u0 list_82) (u1 Int) (u2 list_82)) Bool (and (=> (asc u2) (asc u0)) (or (= (head_164 u0) u1) (and (distinct u2 nil_87) (= (head_164 u0) (head_164 u2))))))
+(define-fun |isort_2| ((u0 list_82) (u1 list_82)) Bool (asc u0))
+(define-fun |and_108| ((u0 Bool_108) (u1 Bool_108) (u2 Bool_108)) Bool (= (= u0 true_108) (and (= u1 true_108) (= u2 true_108))))

@@ -1,0 +1,8 @@
+(define-fun-rec hyp_nat ((arg Nat_0)) Int (match arg ((Z_0 0) ((S_0 f0) (+ 1 (abs (hyp_nat f0)))))))
+(define-fun-rec sizeList ((xs list_0)) Int (match xs ((nil_0 0) ((cons_0 h t) (+ 1 (sizeList t))))))
+(define-fun |diseqNat_0| ((u0 Nat_0) (u1 Nat_0)) Bool (distinct (abs (hyp_nat u0)) (abs (hyp_nat u1))))
+(define-fun |x_1| ((@arg0 Bool_0) (@arg1 Nat_0) (@arg2 Nat_0)) Bool true)
+(define-fun |length_0| ((u0 Nat_0) (u1 list_0)) Bool (= (abs (hyp_nat u0)) (sizeList u1)))
+(define-fun |isort_0| ((u0 list_0) (u1 list_0)) Bool (= (sizeList u0) (sizeList u1)))
+(define-fun |insert_0| ((u0 list_0) (u1 Nat_0) (u2 list_0)) Bool (= (sizeList u0) (+ 1 (sizeList u2))))
+(define-fun |diseqBool_0| ((u0 Bool_0) (u1 Bool_0)) Bool (distinct u0 u1))

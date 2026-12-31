@@ -1,0 +1,5 @@
+(define-fun-rec hyp_list_28 ((arg list_28) (needle Int)) Int (match arg ((nil_28 0) ((cons_28 f0 f1) (+ (ite (= f0 needle) 1 0) (hyp_list_28 f1 needle))))))
+(define-fun |rev_1| ((u0 list_28) (u1 list_28)) Bool (forall ((z Int)) (= (hyp_list_28 u0 z) (hyp_list_28 u1 z))))
+(define-fun |x_1542| ((u0 Bool_28) (u1 Int) (u2 Int)) Bool (= (= u0 true_28) (= u1 u2)))
+(define-fun |count_3| ((u0 Int) (u1 Int) (u2 list_28)) Bool (= u0 (hyp_list_28 u2 u1)))
+(define-fun |x_1546| ((u0 list_28) (u1 list_28) (u2 list_28)) Bool (forall ((z Int)) (= (hyp_list_28 u0 z) (+ (hyp_list_28 u1 z) (hyp_list_28 u2 z)))))

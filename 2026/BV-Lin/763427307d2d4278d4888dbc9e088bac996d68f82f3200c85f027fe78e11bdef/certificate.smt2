@@ -1,0 +1,5 @@
+(define-fun-rec tri ((v (_ BitVec 32))) (_ BitVec 32) (ite (bvsle v #x00000000) v (bvadd v (tri (bvsub v #x00000001)))))
+(define-fun |REC__f| ((a (_ BitVec 32)) (b (_ BitVec 32))) Bool (= b (tri a)))
+(define-fun |REC_f_| ((a (_ BitVec 32)) (b (_ BitVec 32))) Bool (= b (tri a)))
+(define-fun |CHC_COMP_FALSE| () Bool false)
+(define-fun |REC_f_f| ((a (_ BitVec 32)) (b (_ BitVec 32)) (c (_ BitVec 32)) (d (_ BitVec 32))) Bool (and (= b (tri a)) (= d (tri c)) (=> (and (= a (bvadd #x00000001 c)) (bvsge a #x00000001)) (= b (bvadd a d)))))

@@ -1,0 +1,3 @@
+(define-fun |CHC_COMP_FALSE| () Bool (forall ((z Int)) (> z 0)))
+(define-fun |INV_MAIN_1| ((b Int) (unused1 Int) (i Int) (a (Array Int Int)) (j Int) (c (Array Int Int))) Bool (and (and (= i j) (forall ((z Int)) (=> (<= b z) (=> (< z (+ b i)) (= (+ 1 (select a z)) (select c z)))))) (forall ((z Int)) (=> (<= (+ b i) z) (= (select a z) (select c z))))))
+(define-fun |INV_MAIN_2| ((b Int) (n Int) (i Int) (s Int) (a (Array Int Int)) (j Int) (t Int) (c (Array Int Int))) Bool (and (and (and (= i j) (<= 0 i)) (= s t)) (forall ((z Int)) (=> (<= b z) (=> (< z (+ b n)) (= (+ 1 (select a z)) (select c z)))))))

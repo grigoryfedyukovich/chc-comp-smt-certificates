@@ -1,0 +1,6 @@
+(define-fun-rec back ((xs list_63)) Int (match xs ((nil_63 0) ((cons_63 h t) (ite (= t nil_63) h (back t))))))
+(define-fun-rec width ((xs list_63)) Int (match xs ((nil_63 0) ((cons_63 h t) (+ 1 (abs (width t)))))))
+(define-fun |last_7| ((a Int) (b list_63)) Bool (= a (back b)))
+(define-fun |len_12| ((a Int) (b list_63)) Bool (= a (abs (width b))))
+(define-fun |x_3894| ((a Bool_74) (b Int) (c Int)) Bool (= (= a true_74) (and (>= b 0) (< b c))))
+(define-fun |drop_14| ((a list_63) (b Int) (c list_63)) Bool (=> (< b (abs (width c))) (= (back a) (back c))))

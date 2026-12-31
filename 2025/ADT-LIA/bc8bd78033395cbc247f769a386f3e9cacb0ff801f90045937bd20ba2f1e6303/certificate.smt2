@@ -1,0 +1,7 @@
+(define-fun-rec skip ((xs list_126) (useHead Bool)) list_126 (match xs ((nil_140 nil_140) ((cons_126 h t) (ite useHead (cons_126 h (skip t false)) (skip t true))))))
+(define-fun-rec tailLen ((xs list_126)) Int (match xs ((nil_140 0) ((cons_126 h t) (ite (= t nil_140) 0 (+ 1 (abs (tailLen t))))))))
+(define-fun width ((xs list_126)) Int (ite (= xs nil_140) 0 (+ 1 (abs (tailLen xs)))))
+(define-fun |diseqlist_126| ((u0 list_126) (u1 list_126)) Bool (or (distinct (skip u0 true) (skip u1 true)) (distinct (skip u0 false) (skip u1 false))))
+(define-fun |interleave_1| ((u0 list_126) (u1 list_126) (u2 list_126)) Bool (=> (and (>= (width u1) (width u2)) (<= (width u1) (+ 1 (width u2)))) (and (= (skip u0 true) u1) (= (skip u0 false) u2))))
+(define-fun |odds_6| ((u0 list_126) (u1 list_126)) Bool (and (= u0 (skip u1 false)) (<= 0 (- (width u1) (* 2 (width u0)))) (<= (- (width u1) (* 2 (width u0))) 1)))
+(define-fun |evens_6| ((u0 list_126) (u1 list_126)) Bool (and (= u0 (skip u1 true)) (<= 0 (- (* 2 (width u0)) (width u1))) (<= (- (* 2 (width u0)) (width u1)) 1)))

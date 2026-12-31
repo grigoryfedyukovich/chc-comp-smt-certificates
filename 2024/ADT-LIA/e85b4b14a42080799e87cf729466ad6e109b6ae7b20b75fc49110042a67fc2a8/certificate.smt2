@@ -1,0 +1,5 @@
+(define-fun-rec fw_list_0 ((a list_0)) (Seq Nat_0) (ite ((_ is nil_0) a) (as seq.empty (Seq Nat_0)) (seq.++ (seq.unit (head_0 a)) (fw_list_0 (tail_0 a)))))
+(define-fun-rec rv_list_0 ((a list_0)) (Seq Nat_0) (ite ((_ is nil_0) a) (as seq.empty (Seq Nat_0)) (seq.++ (rv_list_0 (tail_0 a)) (seq.unit (head_0 a)))))
+(define-fun |diseqNat_0| ((x0 Nat_0) (x1 Nat_0)) Bool (distinct x0 x1))
+(define-fun |diseqlist_0| ((x0 list_0) (x1 list_0)) Bool (distinct (fw_list_0 x0) (fw_list_0 x1)))
+(define-fun |x_0| ((x0 list_0) (x1 list_0) (x2 list_0)) Bool (and (= (fw_list_0 x0) (seq.++ (fw_list_0 x1) (fw_list_0 x2))) (= (rv_list_0 x0) (seq.++ (rv_list_0 x2) (rv_list_0 x1)))))
